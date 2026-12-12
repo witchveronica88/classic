@@ -4,6 +4,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "중세 · 르네상스",
       "years": "약 500–1600",
+      "image": {
+        "src": "images/eras/medieval-renaissance.jpg",
+        "caption": "한스 멤링 「연주하는 천사들」 (1480년대)"
+      },
       "summary": "교회 음악이 중심이던 시기다. 한 줄 선율의 성가에서 여러 선율이 겹치는 다성음악으로 발전했다.",
       "points": [
         "그레고리오 성가: 반주 없이 한 줄 선율로 부르는 라틴어 성가",
@@ -36,6 +40,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "바로크",
       "years": "1600–1750",
+      "image": {
+        "src": "images/eras/baroque.jpg",
+        "caption": "요하네스 페르메이르 「음악 수업」 (1662–1665경)"
+      },
       "summary": "오페라와 협주곡이 태어나고 대위법이 정점에 이른 시기다. 1600년 무렵 오페라의 탄생을 시작으로, 1750년 바흐의 죽음을 끝으로 본다.",
       "points": [
         "통주저음: 저음 악기와 건반 악기가 화음의 바탕을 계속 깔아 줌",
@@ -79,6 +87,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "고전",
       "years": "1750–1820",
+      "image": {
+        "src": "images/eras/classical.jpg",
+        "caption": "요한 네포무크 델라 크로체(추정) 「모차르트 가족」 (1780–1781)"
+      },
       "summary": "명료한 형식과 균형미의 시대다. 교향곡, 현악 4중주, 피아노 소나타가 표준 장르로 자리 잡았다.",
       "points": [
         "소나타 형식(제시부–발전부–재현부)이 곡 구성의 핵심 틀",
@@ -118,6 +130,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "낭만 전기",
       "years": "1820–1850",
+      "image": {
+        "src": "images/eras/early-romantic.jpg",
+        "caption": "요제프 단하우저 「피아노 앞의 리스트」 (1840)"
+      },
       "summary": "개인의 감정과 문학적 상상력이 중심이 된 시기다. 가곡과 피아노 소품이 꽃피었다.",
       "points": [
         "작곡가의 개성과 감정 표현이 가장 중요한 가치가 됨",
@@ -163,6 +179,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "낭만 후기 · 국민악파",
       "years": "1850–1910",
+      "image": {
+        "src": "images/eras/late-romantic.jpg",
+        "caption": "에드가르 드가 「오페라 극장의 오케스트라」 (1870경)"
+      },
       "summary": "오케스트라와 음악극이 거대해진 시기다. 각 나라의 민속 음악을 살린 국민악파도 등장했다.",
       "points": [
         "오케스트라 편성과 곡 길이가 크게 늘어남",
@@ -220,6 +240,10 @@ window.CLASSIC_STUDY_DATA = {
     {
       "name": "근현대",
       "years": "1900–",
+      "image": {
+        "src": "images/eras/modern.jpg",
+        "caption": "바실리 칸딘스키 「인상 III(콘서트)」 (1911)"
+      },
       "summary": "장조 · 단조 체계가 흔들리며 다양한 실험이 쏟아진 시기다. 하나의 주류 양식 대신 여러 갈래가 함께 흘렀다.",
       "points": [
         "인상주의: 색채감 있는 화음과 음색으로 분위기를 그림",
@@ -279,6 +303,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "힐데가르트 폰 빙엔",
       "era": "중세 · 르네상스",
       "full": "힐데가르트 폰 빙엔(Hildegard von Bingen), 1098–1179, 독일",
+      "photo": {
+        "src": "images/composers/hildegard.jpg"
+      },
       "summary": "중세의 수녀 작곡가. 수녀원장이자 신학자 · 자연학자였다. 이름과 작품이 함께 전해지는 가장 이른 작곡가 중 한 명이다.",
       "life": [
         "1098 독일 라인강 유역의 귀족 가문 출생, 어려서 수도원에 맡겨짐",
@@ -303,6 +330,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "팔레스트리나",
       "era": "중세 · 르네상스",
       "full": "조반니 피에를루이지 다 팔레스트리나(Giovanni Pierluigi da Palestrina), 1525경–1594, 이탈리아",
+      "photo": {
+        "src": "images/composers/palestrina.jpg"
+      },
       "summary": "르네상스 교회음악의 표준. 로마에서 활동하며 맑고 균형 잡힌 다성 교회음악의 모범을 세웠다.",
       "life": [
         "1525경 로마 근교 팔레스트리나 출생, 이름이 출신지에서 유래",
@@ -326,6 +356,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "몬테베르디",
       "era": "바로크",
       "full": "클라우디오 몬테베르디(Claudio Monteverdi), 1567–1643, 이탈리아",
+      "photo": {
+        "src": "images/composers/monteverdi.jpg"
+      },
       "summary": "오페라의 문을 연 작곡가. 르네상스에서 바로크로 넘어가는 다리 역할을 했고, 초기 오페라의 걸작을 남겼다.",
       "life": [
         "1567 이탈리아 크레모나 출생",
@@ -373,6 +406,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "코렐리",
       "era": "바로크",
       "full": "아르칸젤로 코렐리(Arcangelo Corelli), 1653–1713, 이탈리아",
+      "photo": {
+        "src": "images/composers/corelli.jpg"
+      },
       "summary": "바이올린 음악과 합주 협주곡의 틀을 세운 바로크 바이올리니스트. 적은 작품으로 유럽 전역의 본보기가 되었다.",
       "life": [
         "1653 이탈리아 푸시냐노 출생, 볼로냐에서 바이올린을 배움",
@@ -396,6 +432,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "퍼셀",
       "era": "바로크",
       "full": "헨리 퍼셀(Henry Purcell), 1659–1695, 영국",
+      "photo": {
+        "src": "images/composers/purcell.jpg"
+      },
       "summary": "영국 바로크의 대표. 짧은 생애 동안 극음악 · 교회음악 · 궁정음악을 두루 남겼다. 영국 최고의 작곡가로 자주 꼽힌다.",
       "life": [
         "1659 런던 출생, 왕실 예배당 소년 성가대원으로 음악을 시작",
@@ -420,6 +459,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "비발디",
       "era": "바로크",
       "full": "안토니오 비발디(Antonio Vivaldi), 1678–1741, 이탈리아",
+      "photo": {
+        "src": "images/composers/vivaldi.jpg"
+      },
       "summary": "붉은 머리의 사제. 베네치아의 사제이자 바이올리니스트. 독주와 합주가 번갈아 나오는 협주곡 형식을 다듬었고 500곡 안팎의 협주곡을 남겼다.",
       "life": [
         "1678 베네치아 출생, 바이올리니스트인 아버지에게 배움",
@@ -444,6 +486,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "텔레만",
       "era": "바로크",
       "full": "게오르크 필리프 텔레만(Georg Philipp Telemann), 1681–1767, 독일",
+      "photo": {
+        "src": "images/composers/telemann.jpg"
+      },
       "summary": "생전에는 바흐보다 더 유명했던 다작의 작곡가. 프랑스 · 이탈리아 · 폴란드 민속풍을 자유롭게 섞었다.",
       "life": [
         "1681 마그데부르크 출생, 음악을 거의 독학으로 익힘",
@@ -468,6 +513,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "바흐",
       "era": "바로크",
       "full": "요한 제바스티안 바흐(Johann Sebastian Bach), 1685–1750, 독일",
+      "photo": {
+        "src": "images/composers/bach.jpg"
+      },
       "summary": "음악의 아버지. 바로크 대위법의 정점. 교회와 궁정, 도시의 음악가로 일하며 1,000곡이 넘는 작품을 남겼다.",
       "life": [
         "1685 아이제나흐의 음악가 집안 출생, 10세 무렵 부모를 모두 잃고 맏형에게 음악을 배움",
@@ -494,6 +542,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "헨델",
       "era": "바로크",
       "full": "게오르크 프리드리히 헨델(Georg Friedrich Händel), 1685–1759, 독일 → 영국",
+      "photo": {
+        "src": "images/composers/handel.jpg"
+      },
       "summary": "오라토리오의 거장. 독일에서 태어나 영국에서 활동했다. 이탈리아 오페라와 영어 오라토리오로 큰 성공을 거두었다.",
       "life": [
         "1685 독일 할레 출생, 바흐와 같은 해",
@@ -519,6 +570,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "글루크",
       "era": "고전",
       "full": "크리스토프 빌리발트 글루크(Christoph Willibald Gluck), 1714–1787, 독일 → 오스트리아",
+      "photo": {
+        "src": "images/composers/gluck.jpg"
+      },
       "summary": "가수의 화려한 기교 위주로 흐르던 오페라를 극과 가사 중심으로 되돌린 '오페라 개혁'의 주인공.",
       "life": [
         "1714 바이에른 지방 에라스바흐 출생",
@@ -543,6 +597,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "하이든",
       "era": "고전",
       "full": "프란츠 요제프 하이든(Franz Joseph Haydn), 1732–1809, 오스트리아",
+      "photo": {
+        "src": "images/composers/haydn.jpg"
+      },
       "summary": "교향곡과 현악 4중주의 아버지. 고전 양식의 틀을 다졌다. 100곡이 넘는 교향곡과 68곡의 현악 4중주를 남겼다.",
       "life": [
         "1732 오스트리아 로라우의 수레바퀴 장인 집안 출생, 빈 성 슈테판 대성당 소년 합창단원",
@@ -568,6 +625,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "모차르트",
       "era": "고전",
       "full": "볼프강 아마데우스 모차르트(Wolfgang Amadeus Mozart), 1756–1791, 오스트리아",
+      "photo": {
+        "src": "images/composers/mozart.jpg"
+      },
       "summary": "음악의 신동. 오페라부터 교향곡 · 협주곡까지 모든 장르에서 걸작을 남긴 고전 양식의 완성자. 35년 생애에 600곡이 넘는 작품을 썼다.",
       "life": [
         "1756 잘츠부르크 출생, 아버지 레오폴트와 유럽 연주 여행을 다니며 신동으로 이름을 알림 잘츠부르크 대주교 궁정에서 일하다 1781 빈으로 옮겨 자유 음악가가 됨빈에서 피아노 협주곡과 오페라로 전성기를 맞음, 대본가 다 폰테와 오페라 3편을 만듦",
@@ -594,6 +654,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "베토벤",
       "era": "고전",
       "full": "루트비히 판 베토벤(Ludwig van Beethoven), 1770–1827, 독일",
+      "photo": {
+        "src": "images/composers/beethoven.jpg"
+      },
       "summary": "고전과 낭만을 잇는 다리. 고전 형식을 끝까지 밀어붙여 낭만주의의 문을 열었다. 청력을 잃고도 걸작을 써 냈다.",
       "life": [
         "1770 독일 본 출생, 궁정 가수였던 아버지에게 엄격한 음악 교육을 받음",
@@ -621,6 +684,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "파가니니",
       "era": "낭만 전기",
       "full": "니콜로 파가니니(Niccolò Paganini), 1782–1840, 이탈리아",
+      "photo": {
+        "src": "images/composers/paganini.jpg"
+      },
       "summary": "악마의 바이올리니스트. 19세기 최고의 바이올린 비르투오소. 초인적인 기교로 리스트를 비롯한 다음 세대 연주자와 작곡가를 자극했다.",
       "life": [
         "1782 이탈리아 제노바 출생, 아버지에게 혹독한 바이올린 훈련을 받음",
@@ -646,6 +712,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "베버",
       "era": "낭만 전기",
       "full": "카를 마리아 폰 베버(Carl Maria von Weber), 1786–1826, 독일",
+      "photo": {
+        "src": "images/composers/weber.jpg"
+      },
       "summary": "숲과 사냥, 초자연의 세계를 그린 「마탄의 사수」로 독일 낭만 오페라의 문을 열었다.",
       "life": [
         "1786 북독일 오이틴 출생, 순회 극단을 꾸리던 집안에서 자람",
@@ -670,6 +739,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "로시니",
       "era": "낭만 전기",
       "full": "조아키노 로시니(Gioachino Rossini), 1792–1868, 이탈리아",
+      "photo": {
+        "src": "images/composers/rossini.jpg"
+      },
       "summary": "벨칸토 희극 오페라의 왕. 경쾌한 희극 오페라로 19세기 초 유럽을 휩쓸었다. 37세에 오페라 작곡을 그만 둔 것으로도 유명하다.",
       "life": [
         "1792 이탈리아 페사로 출생, 음악가 부모 아래서 자람",
@@ -694,6 +766,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "슈베르트",
       "era": "낭만 전기",
       "full": "프란츠 슈베르트(Franz Schubert), 1797–1828, 오스트리아",
+      "photo": {
+        "src": "images/composers/schubert.jpg"
+      },
       "summary": "가곡의 왕. 31년 생애에 600곡 안팎의 가곡을 남겼다. 시와 음악을 하나로 묶은 독일 가곡의 기준을 세웠다.",
       "life": [
         "1797 빈 근교 출생, 교사였던 아버지 밑에서 자람",
@@ -720,6 +795,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "베를리오즈",
       "era": "낭만 전기",
       "full": "엑토르 베를리오즈(Hector Berlioz), 1803–1869, 프랑스",
+      "photo": {
+        "src": "images/composers/berlioz.jpg"
+      },
       "summary": "표제음악과 관현악법의 혁신가. 오케스트라의 음색을 새롭게 쓴 프랑스 낭만주의의 대표. 이야기를 담은 교향곡으로 충격을 주었다.",
       "life": [
         "1803 프랑스 라코트생탕드레 출생, 파리에서 의학 공부를 그만두고 음악원에 들어감",
@@ -744,6 +822,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "멘델스존",
       "era": "낭만 전기",
       "full": "펠릭스 멘델스존(Felix Mendelssohn), 1809–1847, 독일",
+      "photo": {
+        "src": "images/composers/mendelssohn.jpg"
+      },
       "summary": "낭만 속의 고전주의자. 고전적 균형미와 낭만적 서정을 함께 지닌 신동. 잊혀 가던 바흐를 다시 무대에 올 렸다.",
       "life": [
         "1809 함부르크의 부유한 은행가 집안 출생, 철학자 모제스 멘델스존의 손자",
@@ -769,6 +850,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "쇼팽",
       "era": "낭만 전기",
       "full": "프레데리크 쇼팽(Fryderyk Chopin), 1810–1849, 폴란드 → 프랑스",
+      "photo": {
+        "src": "images/composers/chopin.jpg"
+      },
       "summary": "피아노의 시인. 작품 대부분을 피아노를 위해 썼다. 폴란드 춤곡과 노래하는 선율로 피아노 음악의 폭을 넓혔다.",
       "life": [
         "1810 바르샤바 근교 젤라조바볼라 출생, 프랑스인 아버지와 폴란드인 어머니",
@@ -795,6 +879,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "슈만",
       "era": "낭만 전기",
       "full": "로베르트 슈만(Robert Schumann), 1810–1856, 독일",
+      "photo": {
+        "src": "images/composers/schumann.jpg"
+      },
       "summary": "문학적 낭만주의자. 문학과 음악을 결합한 피아노곡과 가곡으로 낭만주의를 대표한다. 평론가로서 쇼팽과 브람스를 세상에 알렸다.",
       "life": [
         "1810 츠비카우의 출판업자 집안 출생, 법학을 공부하다 음악으로 진로를 바꿈",
@@ -819,6 +906,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "리스트",
       "era": "낭만 전기",
       "full": "프란츠 리스트(Franz Liszt), 1811–1886, 헝가리",
+      "photo": {
+        "src": "images/composers/liszt.jpg"
+      },
       "summary": "피아노의 왕. 19세기 최고의 피아노 비르투오소. 교향시라는 장르를 만들었고 후배들을 아낌없이 도왔다.",
       "life": [
         "1811 헝가리 도보리안(현 오스트리아 라이딩) 출생, 빈에서 체르니에게 배움",
@@ -844,6 +934,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "클라라 슈만",
       "era": "낭만 전기",
       "full": "클라라 슈만(Clara Schumann), 1819–1896, 독일",
+      "photo": {
+        "src": "images/composers/clara-schumann.jpg"
+      },
       "summary": "19세기를 대표한 피아니스트이자 작곡가. 60년 넘게 유럽 무대에서 활동한 최고의 피아니스트였다. 남편 로베르트 슈만과 브람스의 음악을 세상에 알리는 데 큰 역할을 했다.",
       "life": [
         "1819 라이프치히 출생, 피아노 교사인 아버지 프리드리히 비크에게 혹독한 훈련을 받음",
@@ -870,6 +963,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "바그너",
       "era": "낭만 후기 · 국민악파",
       "full": "리하르트 바그너(Richard Wagner), 1813–1883, 독일",
+      "photo": {
+        "src": "images/composers/wagner.jpg"
+      },
       "summary": "음악극의 혁명가. 음악 · 대본 · 무대를 하나로 묶은 '음악극'을 주장했다. 유도동기와 반음계 화성으로 후대에 큰 영향을 남겼다.",
       "life": [
         "1813 라이프치히 출생, 대본까지 직접 쓰는 오페라 작곡가로 성장",
@@ -896,6 +992,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "베르디",
       "era": "낭만 후기 · 국민악파",
       "full": "주세페 베르디(Giuseppe Verdi), 1813–1901, 이탈리아",
+      "photo": {
+        "src": "images/composers/verdi.jpg"
+      },
       "summary": "이탈리아 오페라의 거인. 극적인 선율과 인물 묘사로 이탈리아 오페라의 정점을 찍었다. 이탈리아 통일 운동의 상징이 되기도 했다.",
       "life": [
         "1813 이탈리아 북부 레론콜레 출생, 바그너와 같은 해",
@@ -920,6 +1019,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "프랑크",
       "era": "낭만 후기 · 국민악파",
       "full": "세자르 프랑크(César Franck), 1822–1890, 벨기에 → 프랑스",
+      "photo": {
+        "src": "images/composers/franck.jpg"
+      },
       "summary": "파리의 오르가니스트이자 교육자. 한 주제가 악장을 넘나드는 순환 형식으로 프랑스 기악을 새롭게 했다.",
       "life": [
         "1822 벨기에 리에주 출생, 어려서 피아노 신동으로 연주 여행",
@@ -945,6 +1047,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "브루크너",
       "era": "낭만 후기 · 국민악파",
       "full": "안톤 브루크너(Anton Bruckner), 1824–1896, 오스트리아",
+      "photo": {
+        "src": "images/composers/bruckner.jpg"
+      },
       "summary": "교향곡의 대성당. 오르가니스트 출신의 신앙심 깊은 작곡가. 거대하고 장엄한 교향곡으로 유명하다.",
       "life": [
         "1824 오스트리아 안스펠덴 출생, 장크트플로리안 수도원 소년 성가대원",
@@ -969,6 +1074,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "스메타나",
       "era": "낭만 후기 · 국민악파",
       "full": "베드르지흐 스메타나(Bedřich Smetana), 1824–1884, 체코",
+      "photo": {
+        "src": "images/composers/smetana.jpg"
+      },
       "summary": "체코 국민음악의 아버지. 조국의 강과 역사를 그린 「나의 조국」으로 국민악파를 대표한다.",
       "life": [
         "1824 보헤미아 리토미슐 출생",
@@ -992,6 +1100,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "요한 슈트라우스 2세",
       "era": "낭만 후기 · 국민악파",
       "full": "요한 슈트라우스 2세(Johann Strauss II), 1825–1899, 오스트리아",
+      "photo": {
+        "src": "images/composers/johann-strauss-ii.jpg"
+      },
       "summary": "왈츠의 왕. 빈 왈츠를 무도회장에서 연주회장으로 끌어올렸다. 500곡 안팎의 춤곡과 오페레타를 남겼다.",
       "life": [
         "1825 빈 출생, '왈츠의 아버지' 요한 슈트라우스 1세의 아들. 빈 필하모닉 신년음악회의 마지막 곡 「라데츠키 행진곡」은 아버지의 작품",
@@ -1019,6 +1130,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "브람스",
       "era": "낭만 후기 · 국민악파",
       "full": "요하네스 브람스(Johannes Brahms), 1833–1897, 독일",
+      "photo": {
+        "src": "images/composers/brahms.jpg"
+      },
       "summary": "고전 형식을 지킨 낭만주의자. 베토벤을 잇는 교향곡 작곡가로 평가받는다. 바그너 진영과 대립하며 절대음악의 전통을 이었다.",
       "life": [
         "1833 함부르크의 가난한 음악가 집안 출생, 10대에 선술집 등에서 피아노를 치며 생계를 도왔다고 전해짐",
@@ -1044,6 +1158,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "보로딘",
       "era": "낭만 후기 · 국민악파",
       "full": "알렉산드르 보로딘(Alexander Borodin), 1833–1887, 러시아",
+      "photo": {
+        "src": "images/composers/borodin.jpg"
+      },
       "summary": "낮에는 화학 교수, 밤에는 작곡가. 러시아 5인조의 한 사람으로 동방풍 선율을 남겼다.",
       "life": [
         "1833 상트페테르부르크 출생",
@@ -1068,6 +1185,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "생상스",
       "era": "낭만 후기 · 국민악파",
       "full": "카미유 생상스(Camille Saint-Saëns), 1835–1921, 프랑스",
+      "photo": {
+        "src": "images/composers/saint-saens.jpg"
+      },
       "summary": "프랑스의 만능 음악가. 신동 피아니스트이자 오르가니스트. 고전적인 형식미와 선명한 색채로 거의 모든 장르를 썼다.",
       "life": [
         "1835 파리 출생, 10세에 피아니스트로 정식 데뷔",
@@ -1095,6 +1215,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "비제",
       "era": "낭만 후기 · 국민악파",
       "full": "조르주 비제(Georges Bizet), 1838–1875, 프랑스",
+      "photo": {
+        "src": "images/composers/bizet.jpg"
+      },
       "summary": "「카르멘」의 작곡가. 「카르멘」 하나로 오페라 역사에 이름을 남겼다. 초연의 미지근한 반응 뒤 석 달 만에 세상을 떠났다.",
       "life": [
         "1838 파리 출생, 9세에 파리 음악원 입학",
@@ -1119,6 +1242,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "무소륵스키",
       "era": "낭만 후기 · 국민악파",
       "full": "모데스트 무소륵스키(Modest Mussorgsky), 1839–1881, 러시아",
+      "photo": {
+        "src": "images/composers/mussorgsky.jpg"
+      },
       "summary": "러시아 국민악파 '5인조'. 정규 음악 교육을 거의 받지 않았다. 러시아어 말투와 민중의 삶을 날것 그대로 담은 독창적인 음악을 남겼다.",
       "life": [
         "1839 러시아 카레보의 지주 집안 출생, 근위대 장교로 복무",
@@ -1143,6 +1269,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "차이콥스키",
       "era": "낭만 후기 · 국민악파",
       "full": "표트르 일리치 차이콥스키(Pyotr Ilyich Tchaikovsky), 1840–1893, 러시아",
+      "photo": {
+        "src": "images/composers/tchaikovsky.jpg"
+      },
       "summary": "러시아 낭만주의의 선율가. 서구식 교육을 받은 러시아 작곡가. 풍부한 선율로 교향곡 · 발레 · 협주곡에서 큰 사랑을 받는다.",
       "life": [
         "1840 러시아 봇킨스크 출생, 법률학교 졸업 후 법무부 공무원으로 일함",
@@ -1168,6 +1297,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "드보르자크",
       "era": "낭만 후기 · 국민악파",
       "full": "안토닌 드보르자크(Antonín Dvořák), 1841–1904, 체코",
+      "photo": {
+        "src": "images/composers/dvorak.jpg"
+      },
       "summary": "보헤미아의 선율가. 체코 민속 음악의 정서를 교향곡과 실내악에 녹였다. 미국에 머물며 「신세계로부터」를 썼다.",
       "life": [
         "1841 프라하 근교 넬라호제베스 출생, 아버지는 정육점과 여관을 운영",
@@ -1193,6 +1325,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "그리그",
       "era": "낭만 후기 · 국민악파",
       "full": "에드바르 그리그(Edvard Grieg), 1843–1907, 노르웨이",
+      "photo": {
+        "src": "images/composers/grieg.jpg"
+      },
       "summary": "노르웨이의 국민 작곡가. 노르웨이 민속 음악을 바탕으로 맑고 서정적인 소품과 협주곡을 남겼다.",
       "life": [
         "1843 노르웨이 베르겐 출생",
@@ -1216,6 +1351,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "림스키코르사코프",
       "era": "낭만 후기 · 국민악파",
       "full": "니콜라이 림스키코르사코프(Nikolai Rimsky-Korsakov), 1844–1908, 러시아",
+      "photo": {
+        "src": "images/composers/rimsky-korsakov.jpg"
+      },
       "summary": "관현악법의 대가. 러시아 국민악파 '5인조'의 일원. 해군 장교로 출발해 러시아 최고의 작곡 교사가 되었다.",
       "life": [
         "1844 러시아 티흐빈 출생, 해군 사관학교를 나와 장교로 세계 항해에 나섬",
@@ -1241,6 +1379,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "포레",
       "era": "낭만 후기 · 국민악파",
       "full": "가브리엘 포레(Gabriel Fauré), 1845–1924, 프랑스",
+      "photo": {
+        "src": "images/composers/faure.jpg"
+      },
       "summary": "프랑스 가곡과 서정의 대가. 절제되고 우아한 선율과 섬세한 화성으로 프랑스 음악의 품격을 세웠다. 라벨의 스승이다.",
       "life": [
         "1845 프랑스 남부 파미에 출생, 9세에 파리 니더메예르 학교에 들어가 생상스에게 배움",
@@ -1266,6 +1407,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "엘가",
       "era": "낭만 후기 · 국민악파",
       "full": "에드워드 엘가(Edward Elgar), 1857–1934, 영국",
+      "photo": {
+        "src": "images/composers/elgar.jpg"
+      },
       "summary": "영국 음악 부흥의 주역. 거의 독학으로 작곡을 익혀 40대에 국제적인 명성을 얻었다. 퍼셀 이후 오랜만에 나온 영국의 대작곡가로 꼽힌다.",
       "life": [
         "1857 영국 우스터 근교 출생, 악보 가게를 하던 아버지 밑에서 거의 독학으로 음악을 익힘",
@@ -1292,6 +1436,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "푸치니",
       "era": "낭만 후기 · 국민악파",
       "full": "자코모 푸치니(Giacomo Puccini), 1858–1924, 이탈리아",
+      "photo": {
+        "src": "images/composers/puccini.jpg"
+      },
       "summary": "베르디 이후 이탈리아 오페라의 대가. 감성적인 선율과 영화 같은 장면 전환으로, 지금도 가장 많이 공연되는 오페라 작곡가 중 한 명이다.",
       "life": [
         "1858 루카의 교회음악가 집안 출생",
@@ -1317,6 +1464,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "말러",
       "era": "낭만 후기 · 국민악파",
       "full": "구스타프 말러(Gustav Mahler), 1860–1911, 오스트리아",
+      "photo": {
+        "src": "images/composers/mahler.jpg"
+      },
       "summary": "교향곡에 세계를 담은 작곡가. 당대 최고의 지휘자이자 거대한 교향곡의 작곡가. 삶과 죽음, 자연과 구원을 교향곡에 담았다.",
       "life": [
         "1860 보헤미아 칼리슈테의 유대인 가정 출생",
@@ -1342,6 +1492,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "리하르트 슈트라우스",
       "era": "낭만 후기 · 국민악파",
       "full": "리하르트 슈트라우스(Richard Strauss), 1864–1949, 독일",
+      "photo": {
+        "src": "images/composers/richard-strauss.jpg"
+      },
       "summary": "교향시와 오페라의 마술사. 화려한 관현악법으로 교향시를 꽃피웠고, 오페라로 방향을 바꿔 다시 크게 성공했다. 왈츠로 유명한 요한 슈트라우스 집안과는 관계가 없다.",
       "life": [
         "1864 뮌헨 출생, 궁정 관현악단 호른 주자의 아들",
@@ -1367,6 +1520,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "시벨리우스",
       "era": "낭만 후기 · 국민악파",
       "full": "장 시벨리우스(Jean Sibelius), 1865–1957, 핀란드",
+      "photo": {
+        "src": "images/composers/sibelius.jpg"
+      },
       "summary": "핀란드의 국민 작곡가. 핀란드 신화와 자연을 음악에 담아, 독립 이전 핀란드의 민족 정체성을 상징하게 되었다. 7곡의 교향곡으로 20세기 교향곡의 길을 넓혔다.",
       "life": [
         "1865 핀란드 헤멘린나 출생, 헬싱키와 베를린 · 빈에서 공부",
@@ -1394,6 +1550,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "라흐마니노프",
       "era": "낭만 후기 · 국민악파",
       "full": "세르게이 라흐마니노프(Sergei Rachmaninoff), 1873–1943, 러시아 → 미국",
+      "photo": {
+        "src": "images/composers/rachmaninoff.jpg"
+      },
       "summary": "마지막 러시아 낭만주의자. 전설적인 피아니스트이자 작곡가. 진하고 긴 선율의 피아노 협주곡으로 큰 사랑을 받는다.",
       "life": [
         "1873 러시아 노브고로드 근처 귀족 가문 출생, 모스크바 음악원에서 공부",
@@ -1419,6 +1578,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "드뷔시",
       "era": "근현대",
       "full": "클로드 드뷔시(Claude Debussy), 1862–1918, 프랑스",
+      "photo": {
+        "src": "images/composers/debussy.jpg"
+      },
       "summary": "인상주의 음악의 대표. 장조 · 단조의 틀을 벗어난 화음과 음색으로 빛과 분위기를 그렸다. 정작 본인은 '인상주의'라는 이름을 싫어했다.",
       "life": [
         "1862 파리 근교 생제르맹앙레 출생, 10세에 파리 음악원 입학",
@@ -1444,6 +1606,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "사티",
       "era": "근현대",
       "full": "에릭 사티(Erik Satie), 1866–1925, 프랑스",
+      "photo": {
+        "src": "images/composers/satie.jpg"
+      },
       "summary": "몽마르트르의 괴짜. 단순하고 반복적인 음악과 기발한 유머로 드뷔시 · 라벨, 훗날 미니멀리즘에 영향을 주었다.",
       "life": [
         "1866 노르망디 옹플뢰르 출생",
@@ -1469,6 +1634,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "쇤베르크",
       "era": "근현대",
       "full": "아르놀트 쇤베르크(Arnold Schoenberg), 1874–1951, 오스트리아 → 미국",
+      "photo": {
+        "src": "images/composers/schoenberg.jpg"
+      },
       "summary": "12음 기법의 창시자. 조성을 벗어난 무조음악과 12음 기법을 만들었다. 제자 베르크 · 베베른과 함께 '제2 빈악파'로 불린다.",
       "life": [
         "1874 빈의 유대인 가정 출생, 거의 독학으로 작곡을 익힘",
@@ -1494,6 +1662,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "라벨",
       "era": "근현대",
       "full": "모리스 라벨(Maurice Ravel), 1875–1937, 프랑스",
+      "photo": {
+        "src": "images/composers/ravel.jpg"
+      },
       "summary": "관현악의 마술사. 정교한 형식과 화려한 음색의 대가. 「볼레로」와 무소륵스키 「전람회의 그림」의 관현악 편곡으로 유명하다.",
       "life": [
         "1875 프랑스 바스크 지방 시부르 출생(어머니가 바스크인), 파리에서 자람",
@@ -1518,6 +1689,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "버르토크",
       "era": "근현대",
       "full": "버르토크 벨러(Bartók Béla), 1881–1945, 헝가리 → 미국",
+      "photo": {
+        "src": "images/composers/bartok.jpg"
+      },
       "summary": "민속음악을 연구한 작곡가. 동유럽 농촌을 다니며 민요를 녹음 · 연구했고, 그 리듬과 선율을 현대적인 음악 언어로 바꿨다.",
       "life": [
         "1881 헝가리 왕국 남부(현 루마니아 땅) 출생",
@@ -1543,6 +1717,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "스트라빈스키",
       "era": "근현대",
       "full": "이고르 스트라빈스키(Igor Stravinsky), 1882–1971, 러시아 → 프랑스 → 미국",
+      "photo": {
+        "src": "images/composers/stravinsky.jpg"
+      },
       "summary": "20세기 음악의 카멜레온. 원시주의, 신고전주의, 12음 기법까지 양식을 계속 바꾸며 20세기 음악을 이끌었다.",
       "life": [
         "1882 상트페테르부르크 근교 오라니엔바움 출생, 법학을 공부하며 림스키코르사코프에게 배움 디아길레프의 발레 뤼스를 위해 「불새」, 「페트루슈카」, 「봄의 제전」을 씀",
@@ -1567,6 +1744,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "베르크",
       "era": "근현대",
       "full": "알반 베르크(Alban Berg), 1885–1935, 오스트리아",
+      "photo": {
+        "src": "images/composers/berg.jpg"
+      },
       "summary": "쇤베르크의 제자. 12음 기법 안에서도 낭만적인 서정을 지킨 제2 빈악파 작곡가.",
       "life": [
         "1885 빈 출생",
@@ -1591,6 +1771,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "프로코피예프",
       "era": "근현대",
       "full": "세르게이 프로코피예프(Sergei Prokofiev), 1891–1953, 러시아(소련)",
+      "photo": {
+        "src": "images/composers/prokofiev.jpg"
+      },
       "summary": "날카로운 리듬과 서정의 공존. 재치 있고 날카로운 리듬, 그리고 서정적인 선율을 함께 지닌 소련의 대표 작곡가다.",
       "life": [
         "1891 현 우크라이나 손초우카 출생, 어려서부터 작곡한 신동",
@@ -1615,6 +1798,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "거슈윈",
       "era": "근현대",
       "full": "조지 거슈윈(George Gershwin), 1898–1937, 미국",
+      "photo": {
+        "src": "images/composers/gershwin.jpg"
+      },
       "summary": "재즈와 클래식을 이은 작곡가. 브로드웨이 대중가요 작곡가로 출발해 재즈 어법을 클래식 무대에 올렸다.",
       "life": [
         "1898 뉴욕 브루클린의 러시아계 유대인 이민자 집안 출생",
@@ -1641,6 +1827,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "풀랑크",
       "era": "근현대",
       "full": "프랑시스 풀랑크(Francis Poulenc), 1899–1963, 프랑스",
+      "photo": {
+        "src": "images/composers/poulenc.jpg"
+      },
       "summary": "'6인조'의 한 사람. 장난스러운 재치와 깊은 신앙심이 한 사람 안에 공존하는 음악.",
       "life": [
         "1899 파리의 제약 회사 집안에서 출생",
@@ -1665,6 +1854,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "코플랜드",
       "era": "근현대",
       "full": "에런 코플랜드(Aaron Copland), 1900–1990, 미국",
+      "photo": {
+        "src": "images/composers/copland.jpg"
+      },
       "summary": "넓은 평원과 개척지의 풍경을 소리로 그린 '미국적인 소리'의 작곡가.",
       "life": [
         "1900 뉴욕 브루클린의 이민 가정에서 출생",
@@ -1690,6 +1882,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "쇼스타코비치",
       "era": "근현대",
       "full": "드미트리 쇼스타코비치(Dmitri Shostakovich), 1906–1975, 러시아(소련)",
+      "photo": {
+        "src": "images/composers/shostakovich.jpg"
+      },
       "summary": "체제 속의 교향곡 작곡가. 교향곡 15곡과 현악 4중주 15곡을 남겼다. 체제의 압박 속에서 겉과 속이 다른 이중적인 음악을 썼다는 평을 받는다.",
       "life": [
         "1906 상트페테르부르크 출생, 19세에 졸업 작품인 교향곡 1번으로 국제적 주목을 받음",
@@ -1715,6 +1910,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "메시앙",
       "era": "근현대",
       "full": "올리비에 메시앙(Olivier Messiaen), 1908–1992, 프랑스",
+      "photo": {
+        "src": "images/composers/messiaen.jpg"
+      },
       "summary": "새소리와 신앙의 작곡가. 가톨릭 신앙, 새소리, 독자적인 리듬 이론을 결합한 20세기 프랑스 음악의 거장. 불레즈 등 많은 제자를 길렀다.",
       "life": [
         "1908 프랑스 아비뇽 출생, 1919 파리 음악원 입학",
@@ -1739,6 +1937,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "케이지",
       "era": "근현대",
       "full": "존 케이지(John Cage), 1912–1992, 미국",
+      "photo": {
+        "src": "images/composers/cage.jpg"
+      },
       "summary": "우연과 침묵을 음악으로 끌어들인 실험 음악가. '무엇이 음악인가'를 다시 묻게 했다.",
       "life": [
         "1912 로스앤젤레스 출생",
@@ -1763,6 +1964,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "브리튼",
       "era": "근현대",
       "full": "벤저민 브리튼(Benjamin Britten), 1913–1976, 영국",
+      "photo": {
+        "src": "images/composers/britten.jpg",
+        "credit": "FORTEPAN / Szalay Zoltán, CC BY-SA 3.0"
+      },
       "summary": "20세기 영국 음악의 중심. 퍼셀 이후 가장 중요한 영국 오페라 작곡가로 꼽힌다. 「청소년을 위한 관현악 입문」으로 음악 교육에도 큰 자취를 남겼다.",
       "life": [
         "1913 잉글랜드 동부 로스토프트 출생, 어려서부터 작곡한 신동",
@@ -1789,6 +1994,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "윤이상",
       "era": "근현대",
       "full": "윤이상(Isang Yun), 1917–1995, 한국 → 독일",
+      "photo": {
+        "src": "images/composers/isang-yun.jpg",
+        "credit": "Friedrich Magnussen, CC BY-SA 3.0 DE"
+      },
       "summary": "동서양을 잇는 한국 작곡가. 한국 전통음악의 정신을 서양 현대음악 기법으로 표현해 국제적으로 인정받았다. 주로 독일에서 활동했다.",
       "life": [
         "1917 경남 산청 출생, 통영에서 자람",
@@ -1815,6 +2024,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "번스타인",
       "era": "근현대",
       "full": "레너드 번스타인(Leonard Bernstein), 1918–1990, 미국",
+      "photo": {
+        "src": "images/composers/bernstein.jpg",
+        "credit": "Jack Mitchell, CC BY-SA 4.0"
+      },
       "summary": "지휘자 · 작곡가 · 피아니스트 · 교육자. 뮤지컬과 클래식을 넘나들며 클래식을 대중에게 알렸다.",
       "life": [
         "1918 매사추세츠 로렌스 출생",
@@ -1840,6 +2053,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "피아졸라",
       "era": "근현대",
       "full": "아스토르 피아졸라(Astor Piazzolla), 1921–1992, 아르헨티나",
+      "photo": {
+        "src": "images/composers/piazzolla.jpg"
+      },
       "summary": "탱고에 클래식 화성과 재즈를 섞은 '누에보 탱고'의 창시자. 지금은 클래식 공연장의 단골이다.",
       "life": [
         "1921 아르헨티나 마르델플라타 출생, 어린 시절을 뉴욕에서 보냄",
@@ -1864,6 +2080,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "패르트",
       "era": "근현대",
       "full": "아르보 패르트(Arvo Pärt), 1935–, 에스토니아",
+      "photo": {
+        "src": "images/composers/part.jpg",
+        "credit": "Woesinger, CC BY-SA 2.0"
+      },
       "summary": "종소리처럼 단순한 화음으로 고요와 침묵을 그리는 '틴티나불리' 양식의 작곡가. 오늘날 가장 많이 연주되는 현대 작곡가로 꼽힌다.",
       "life": [
         "1935 에스토니아 파이데 출생",
@@ -1888,6 +2108,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "진은숙",
       "era": "근현대",
       "full": "진은숙(Unsuk Chin), 1961–, 한국 → 독일",
+      "photo": {
+        "src": "images/composers/unsuk-chin.jpg"
+      },
       "summary": "세계가 주목하는 한국 현대음악 작곡가. 윤이상 이후 국제 음악계에서 가장 주목받는 한국인 작곡가로 꼽힌다. 정밀하게 다듬은 음향과 상상력 넘치는 관현악이 특징이다.",
       "life": [
         "1961 출생, 1985 서울대 졸업 작품 「스펙트라」로 네덜란드 가우데아무스 작곡상 1위",
