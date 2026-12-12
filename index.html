@@ -142,7 +142,7 @@ button { cursor: pointer; }
 }
 .primary-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   width: min(100%, 720px);
   margin: 0 auto;
 }
@@ -162,6 +162,12 @@ button { cursor: pointer; }
 }
 .primary-tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .primary-tab[aria-selected="true"] { color: var(--accent); }
+/* 탭이 다섯 개라 휴대폰 폭에서는 짧은 이름을 쓴다 */
+.tab-short { display: none; }
+@media (max-width: 479px) {
+  .tab-long { display: none; }
+  .tab-short { display: inline; }
+}
 
 
 .records,
@@ -465,6 +471,60 @@ details:not([open]) > :not(summary) { display: none; }
 .detail-body > .book-links { margin: 12px 0 0; padding-bottom: 12px; }
 .book-links a { color: var(--accent); text-decoration: none; }
 .book-links a::after { content: " ↗"; }
+/* 시대 대표 그림: 카드 맨 위에 16:9로 깔고, 아래에 작품 이름 */
+.era-figure { margin: 0; }
+.era-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--subtle); }
+.era-figure figcaption { padding: 8px var(--pad) 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
+.era-figure + .fold-head { padding-top: 12px; }
+/* 작곡가 사진: 줄에는 작은 동그라미, 펼치면 큰 사진 */
+.composer-avatar {
+  grid-area: photo;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.composer-photo { margin: 0 0 12px; }
+.composer-photo img { display: block; width: 120px; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--subtle); object-fit: cover; }
+.composer-photo figcaption,
+.photo-credit { margin-top: 4px; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
+/* 홈: 오늘의 시대 · 작곡가 · 음악 */
+#home-view { --stick: 0px; }
+.fold-head .home-eyebrow { margin: 0 0 4px; color: var(--accent); font-size: var(--fs-s); font-weight: 700; line-height: 1.5; }
+.fold-head .home-sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
+.home-composer-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+.home-composer-head > img { width: 88px; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--subtle); object-fit: cover; }
+.home-composer-head.no-photo { grid-template-columns: minmax(0, 1fr); }
+.home-composer-copy { min-width: 0; }
+.fold-head .home-summary { grid-column: 1 / -1; margin: 12px 0 0; }
+.home-link {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px var(--pad);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+.fold-head + .home-link { border-top: 0; }
+.home-link::after { content: "→"; color: var(--muted); font-weight: 400; }
+a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 카드 머리: 시대 · 사전 카드의 제목 줄 (공연 카드의 record-top에 해당) */
 .fold-head { padding: var(--pad); border-bottom: 1px solid var(--line); }
 .fold-title { display: flex; align-items: baseline; gap: 10px; }
@@ -511,8 +571,8 @@ details:not([open]) > :not(summary) { display: none; }
 .era-genres .related-label { display: block; }
 /* 작곡가 줄: [이름][생몰년][＋] — 생몰년은 오른쪽의 작은 회색 글씨 */
 .nested-composer > summary {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: "name years plus";
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "photo name years plus";
 }
 .composer-summary,
 .composer-main,
@@ -679,6 +739,8 @@ details:not([open]) > :not(summary) { display: none; }
   padding: 12px 0;
   background: transparent;
 }
+/* 작곡가 줄은 사진(36px)이 있어서 위아래 여백을 줄여 다른 줄과 높이를 맞춘다 */
+.nested-composer > summary { padding-top: 8px; padding-bottom: 8px; }
 .performer-detail > p { color: var(--text); }
 .piece-copy p,
 .soloist-info p { color: var(--text); line-height: 1.7; }
@@ -847,14 +909,20 @@ details:not([open]) > :not(summary) { display: none; }
     </div>
     <nav class="tab-bar" id="tab-bar" aria-label="클래식 기록 메뉴">
       <div class="primary-tabs" role="tablist">
-        <button class="primary-tab" id="tab-performances" type="button" role="tab" aria-controls="performance-view" aria-selected="true" data-view="performances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2.2"/></svg><span>공연 기록</span></button>
-        <button class="primary-tab" id="tab-eras" type="button" role="tab" aria-controls="study-eras" aria-selected="false" data-view="study" data-study-section="eras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>시대 · 작곡가</span></button>
-        <button class="primary-tab" id="tab-dictionary" type="button" role="tab" aria-controls="study-dictionary" aria-selected="false" data-view="study" data-study-section="dictionary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5.3 8.3 4.8 5 5v13c3.3-.2 5.5.3 7 1.5 1.5-1.2 3.7-1.7 7-1.5V5c-3.3-.2-5.5.3-7 1.5z"/><path d="M12 6.5v13"/></svg><span>클래식 사전</span></button>
+        <button class="primary-tab" id="tab-home" type="button" role="tab" aria-controls="home-view" aria-selected="true" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>홈</span></button>
+        <button class="primary-tab" id="tab-eras" type="button" role="tab" aria-controls="study-eras" aria-selected="false" data-view="study" data-study-section="eras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span class="tab-long">시대 · 작곡가</span><span class="tab-short">시대</span></button>
+        <button class="primary-tab" id="tab-dictionary" type="button" role="tab" aria-controls="study-dictionary" aria-selected="false" data-view="study" data-study-section="dictionary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5.3 8.3 4.8 5 5v13c3.3-.2 5.5.3 7 1.5 1.5-1.2 3.7-1.7 7-1.5V5c-3.3-.2-5.5.3-7 1.5z"/><path d="M12 6.5v13"/></svg><span class="tab-long">클래식 사전</span><span class="tab-short">사전</span></button>
         <button class="primary-tab" id="tab-listen" type="button" role="tab" aria-controls="study-listen" aria-selected="false" data-view="study" data-study-section="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg><span>듣기</span></button>
+        <button class="primary-tab" id="tab-performances" type="button" role="tab" aria-controls="performance-view" aria-selected="false" data-view="performances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2.2"/></svg><span class="tab-long">공연 기록</span><span class="tab-short">기록</span></button>
       </div>
     </nav>
 
-    <section class="view-panel" id="performance-view" role="tabpanel" aria-labelledby="tab-performances">
+    <section class="view-panel" id="home-view" role="tabpanel" aria-labelledby="tab-home">
+      <div class="group-head home-date"><h2 id="home-date"></h2></div>
+      <div class="study-cards" id="home-cards"></div>
+    </section>
+
+    <section class="view-panel" id="performance-view" role="tabpanel" aria-labelledby="tab-performances" hidden>
     <section class="stats-card" aria-label="관람 요약">
       <div class="stats" id="stats"></div>
       <div class="stat-list" id="stat-list" hidden></div>
@@ -1125,6 +1193,7 @@ details:not([open]) > :not(summary) { display: none; }
   <script>
     (function () {
       var primaryTabs = document.querySelectorAll('.primary-tab');
+      var homeView = document.getElementById('home-view');
       var performanceView = document.getElementById('performance-view');
       var studyView = document.getElementById('study-view');
       var studyData = window.CLASSIC_STUDY_DATA;
@@ -1289,6 +1358,75 @@ details:not([open]) > :not(summary) { display: none; }
         return { section: section, body: body };
       }
 
+      // 예전 데이터는 "곡, 곡" 한 줄 글이었다.
+      function listenItemsOf(era) {
+        return typeof era.listen === 'string' ? era.listen.split(', ').map(function (text) { return { text: text, url: '' }; }) : era.listen;
+      }
+
+      function createListenList(items) {
+        var list = createElement('ul', 'listen-list');
+        items.forEach(function (item) {
+          var row = createElement('li');
+          if (item.url) {
+            var link = createElement('a', 'listen-link', item.text);
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            row.appendChild(link);
+          } else {
+            row.appendChild(document.createTextNode(item.text));
+          }
+          if (item.why) row.appendChild(createElement('span', 'listen-why', item.why));
+          list.appendChild(row);
+        });
+        return list;
+      }
+
+      // 시대 대표 그림: 16:9 그림 아래에 작품 이름
+      function createEraFigure(era) {
+        if (!era.image || !era.image.src) return null;
+        var figure = createElement('figure', 'era-figure');
+        var img = createElement('img');
+        img.src = era.image.src;
+        img.alt = era.image.caption || era.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 960;
+        img.height = 540;
+        figure.appendChild(img);
+        if (era.image.caption) figure.appendChild(createElement('figcaption', '', era.image.caption));
+        return figure;
+      }
+
+      // 작곡가 사진. 사진이 없으면 이름 첫 글자를 둔다.
+      function createComposerAvatar(composer) {
+        if (!composer.photo || !composer.photo.src) {
+          var empty = createElement('span', 'composer-avatar', composer.short.charAt(0));
+          empty.setAttribute('aria-hidden', 'true');
+          return empty;
+        }
+        var img = createElement('img', 'composer-avatar');
+        img.src = composer.photo.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 36;
+        img.height = 36;
+        return img;
+      }
+
+      function createComposerImage(composer, className, width) {
+        if (!composer.photo || !composer.photo.src) return null;
+        var img = createElement('img', className || '');
+        img.src = composer.photo.src;
+        img.alt = composer.full.split('(')[0] + ' 사진';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = width;
+        img.height = Math.round(width * 5 / 4);
+        return img;
+      }
+
       function renderStudy() {
         var eraOverviews = document.getElementById('era-overviews');
         var dictionaryList = document.getElementById('dictionary-list');
@@ -1298,6 +1436,8 @@ details:not([open]) > :not(summary) { display: none; }
           group.id = 'era-' + (eraIndex + 1);
           group.tabIndex = -1;
           group.setAttribute('data-era-card', era.name);
+          var eraFigure = createEraFigure(era);
+          if (eraFigure) group.appendChild(eraFigure);
           group.appendChild(createFoldHead(era.name, era.years, era.summary, String(eraIndex + 1).padStart(2, '0')));
 
           if (era.background && era.background.length) {
@@ -1317,25 +1457,9 @@ details:not([open]) > :not(summary) { display: none; }
           features.body.appendChild(genres);
           group.appendChild(features.section);
 
-          // 예전 데이터는 "곡, 곡" 한 줄 글이었다.
-          var listenItems = typeof era.listen === 'string' ? era.listen.split(', ').map(function (text) { return { text: text, url: '' }; }) : era.listen;
+          var listenItems = listenItemsOf(era);
           var listen = createFoldSection('먼저 들어 볼 곡', listenItems.length + '곡');
-          var listenList = createElement('ul', 'listen-list');
-          listenItems.forEach(function (item) {
-            var row = createElement('li');
-            if (item.url) {
-              var link = createElement('a', 'listen-link', item.text);
-              link.href = item.url;
-              link.target = '_blank';
-              link.rel = 'noopener noreferrer';
-              row.appendChild(link);
-            } else {
-              row.appendChild(document.createTextNode(item.text));
-            }
-            if (item.why) row.appendChild(createElement('span', 'listen-why', item.why));
-            listenList.appendChild(row);
-          });
-          listen.body.appendChild(listenList);
+          listen.body.appendChild(createListenList(listenItems));
           group.appendChild(listen.section);
 
           var eraComposerCount = studyData.composers.filter(function (composer) { return composer.era === era.name; }).length;
@@ -1404,6 +1528,7 @@ details:not([open]) > :not(summary) { display: none; }
           var row = createElement('span', 'composer-summary');
           var fullKoreanName = composer.full.split('(')[0];
           var lifespanMatch = composer.full.match(/(?:\d{4}(?:경)?–(?:\d{4}|),?)/);
+          row.appendChild(createComposerAvatar(composer));
           var nameBlock = createElement('span', 'composer-main');
           var nameLine = createElement('span', 'composer-name-line');
           nameLine.appendChild(createElement('strong', '', fullKoreanName));
@@ -1414,6 +1539,13 @@ details:not([open]) > :not(summary) { display: none; }
           card.appendChild(summary);
 
           var body = createElement('div', 'study-card-body');
+          var photo = createComposerImage(composer, '', 120);
+          if (photo) {
+            var figure = createElement('figure', 'composer-photo');
+            figure.appendChild(photo);
+            if (composer.photo.credit) figure.appendChild(createElement('figcaption', '', '사진: ' + composer.photo.credit));
+            body.appendChild(figure);
+          }
           // 한글 이름은 제목 줄에 있으니 펼친 쪽에는 원어 이름 · 나라만 쓴다.
           var originMatch = composer.full.match(/^[^(]+\((.+)\), \d{4}(?:경)?–(?:\d{4})?, (.+)$/);
           body.appendChild(createElement('p', 'composer-detail-name', originMatch ? originMatch[1] + ' · ' + originMatch[2] : composer.full));
@@ -1733,6 +1865,11 @@ details:not([open]) > :not(summary) { display: none; }
           activatePrimaryTab(document.getElementById('tab-performances'));
           return;
         }
+        if (kind === 'record') {
+          activatePrimaryTab(document.getElementById('tab-performances'));
+          revealTarget(Array.prototype.filter.call(records, function (record) { return recordKey(record) === value; })[0]);
+          return;
+        }
         if (kind === 'composer' || kind === 'work') {
           var workParts = kind === 'work' ? value.split('::') : [value];
           var composer = findComposer(workParts[0]);
@@ -1940,6 +2077,131 @@ details:not([open]) > :not(summary) { display: none; }
         console.error(error);
       }
 
+      // 홈: 한국 날짜로 오늘의 시대 · 작곡가 · 음악을 고른다. 같은 날에는 늘 같은 것이 나온다.
+      var homeDate = '';
+
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+      // 길이와 서로소인 보폭으로 건너뛰며 돌아서, length일 동안 같은 것이 두 번 나오지 않는다.
+      function rotateIndex(day, length) {
+        if (!length) return 0;
+        var step = Math.max(1, Math.round(length * 0.38));
+        while (gcd(step, length) !== 1) step += 1;
+        return (day * step) % length;
+      }
+
+      function createHomeLink(label, kind, value) {
+        var button = createElement('button', 'home-link', label);
+        button.type = 'button';
+        button.setAttribute('data-link-kind', kind);
+        button.setAttribute('data-link-value', value);
+        return button;
+      }
+
+      function createHomeHead(eyebrow, title, badge) {
+        var head = createElement('div', 'fold-head');
+        head.appendChild(createElement('p', 'home-eyebrow', eyebrow));
+        var titleRow = createElement('div', 'fold-title');
+        titleRow.appendChild(createElement('h3', '', title));
+        if (badge) titleRow.appendChild(createElement('span', 'card-badge', badge));
+        head.appendChild(titleRow);
+        return head;
+      }
+
+      function createHomeEraCard(era) {
+        var card = createElement('section', 'fold-card home-card');
+        var figure = createEraFigure(era);
+        if (figure) {
+          figure.querySelector('img').loading = 'eager';
+          card.appendChild(figure);
+        }
+        var head = createHomeHead('오늘의 시대', era.name, era.years);
+        head.appendChild(createElement('p', '', era.summary));
+        card.appendChild(head);
+        var items = listenItemsOf(era);
+        var listen = createFoldSection('먼저 들어 볼 곡', items.length + '곡');
+        listen.body.appendChild(createListenList(items));
+        card.appendChild(listen.section);
+        card.appendChild(createHomeLink('시대 카드 보기', 'era', era.name));
+        return card;
+      }
+
+      function createHomeComposerCard(composer) {
+        var card = createElement('section', 'fold-card home-card');
+        var head = createElement('div', 'fold-head home-composer-head');
+        var photo = createComposerImage(composer, '', 88);
+        if (photo) {
+          photo.loading = 'eager';
+          head.appendChild(photo);
+        } else {
+          head.classList.add('no-photo');
+        }
+        var copy = createHomeHead('오늘의 작곡가', composer.full.split('(')[0], '');
+        copy.className = 'home-composer-copy';
+        var origin = composer.full.match(/\), (\d{4}(?:경)?–(?:\d{4})?), (.+)$/);
+        copy.appendChild(createElement('p', 'home-sub', (origin ? origin[1] + ' · ' + origin[2] + ' · ' : '') + composer.era));
+        head.appendChild(copy);
+        head.appendChild(createElement('p', 'home-summary', composer.summary));
+        card.appendChild(head);
+        var points = createFoldSection('듣기 포인트', composer.listening.length + '가지');
+        appendList(points.body, composer.listening);
+        card.appendChild(points.section);
+        card.appendChild(createHomeLink('작곡가 카드 보기', 'composer', composer.short));
+        return card;
+      }
+
+      function createHomeMusicCard(pick) {
+        var card = createElement('section', 'fold-card home-card');
+        var head = createHomeHead('오늘의 음악', pick.track.title, pick.book.number + '권');
+        head.appendChild(createElement('p', 'home-sub', '난처한 클래식 ' + pick.book.number + '권 ' + pick.book.name + ' · ' + pick.track.label + (pick.track.page ? ' · ' + pick.track.page : '')));
+        card.appendChild(head);
+        card.appendChild(createExternalLink('home-link', '유튜브에서 듣기', pick.track.url));
+        var trackIndex = -1;
+        pick.book.tracks.forEach(function (track, index) { if (trackIndex === -1 && track.no === pick.track.no) trackIndex = index; });
+        card.appendChild(trackIndex === -1 ? createHomeLink('듣기 탭에서 보기', 'book', pick.book.id) : createHomeLink('듣기 탭에서 보기', 'track', trackElementId(pick.book, trackIndex)));
+        return card;
+      }
+
+      function createHomeRecordCard(record) {
+        var card = createElement('section', 'fold-card home-card');
+        var head = createHomeHead('다가오는 공연', record.querySelector('h3').textContent.trim(), record.querySelector('.status').textContent);
+        var dateLabel = record.querySelector('.date-block').getAttribute('aria-label') || record.getAttribute('data-date');
+        var place = record.querySelector('.place');
+        head.appendChild(createElement('p', 'home-sub', dateLabel + (place ? ' · ' + place.textContent.trim() : '')));
+        card.appendChild(head);
+        card.appendChild(createHomeLink('공연 기록 보기', 'record', recordKey(record)));
+        return card;
+      }
+
+      function renderHome(today) {
+        homeDate = today;
+        var parts = today.split('-').map(Number);
+        var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        var day = Math.floor(date.getTime() / 86400000);
+        document.getElementById('home-date').textContent = parts[1] + '월 ' + parts[2] + '일 ' + '일월화수목금토'.charAt(date.getUTCDay()) + '요일';
+        var cards = document.getElementById('home-cards');
+        cards.textContent = '';
+        if (studyData.eras.length) cards.appendChild(createHomeEraCard(studyData.eras[day % studyData.eras.length]));
+        if (studyData.composers.length) cards.appendChild(createHomeComposerCard(studyData.composers[rotateIndex(day, studyData.composers.length)]));
+        // 오늘의 음악은 난처한 클래식 클래식 권(비틀스 권 제외)의 핵심 곡에서 고른다
+        var pool = [];
+        listeningData.books.forEach(function (book) {
+          if (book.name === '비틀스') return;
+          (book.key || []).forEach(function (track) { if (track.url) pool.push({ book: book, track: track }); });
+        });
+        if (pool.length) cards.appendChild(createHomeMusicCard(pool[rotateIndex(day + 3, pool.length)]));
+        var upcoming = Array.prototype.filter.call(records, function (record) { return record.getAttribute('data-status') === 'upcoming'; }).sort(function (a, b) {
+          return a.getAttribute('data-date').localeCompare(b.getAttribute('data-date'));
+        });
+        if (upcoming.length) cards.appendChild(createHomeRecordCard(upcoming[0]));
+      }
+
+      homeView.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-link-kind]');
+        if (!link) return;
+        navigateStudy(link.getAttribute('data-link-kind'), link.getAttribute('data-link-value'));
+      });
+
       // 시대 · 사전은 탭으로 카드 하나씩 보여 준다. 고른 탭은 이 브라우저에 기억한다.
       function setupCardTabs(nav, list, attr, storageKey, labels) {
         var cards = Array.prototype.slice.call(list.querySelectorAll('[' + attr + ']'));
@@ -2010,10 +2272,10 @@ details:not([open]) > :not(summary) { display: none; }
           item.setAttribute('aria-selected', selected ? 'true' : 'false');
           item.tabIndex = selected ? 0 : -1;
         });
+        homeView.hidden = view !== 'home';
         performanceView.hidden = view !== 'performances';
         studyView.hidden = view !== 'study';
         if (section) studyPanels.forEach(function (panel) { panel.hidden = panel.getAttribute('data-study-panel') !== section; });
-        storageSet('classic-view', section || view);
       }
 
       primaryTabs.forEach(function (button, index) {
@@ -2319,6 +2581,15 @@ details:not([open]) > :not(summary) { display: none; }
       function refreshTemporalState() {
         updateRecordStatuses();
         placeRecords();
+        // 날짜가 바뀌었을 때만 홈을 다시 그린다(펼쳐 둔 줄이 닫히지 않게)
+        var today = getTodayInKorea();
+        if (today !== homeDate) {
+          try {
+            renderHome(today);
+          } catch (error) {
+            console.error(error);
+          }
+        }
       }
 
       refreshTemporalState();
@@ -2354,12 +2625,15 @@ details:not([open]) > :not(summary) { display: none; }
 
       var initialHash = decodeURIComponent(window.location.hash.slice(1));
       var hashComposer = studyData.composers.filter(function (composer) { return composerTargetId(composer.short) === initialHash; })[0];
+      // 앱은 늘 홈에서 시작한다. 주소 뒤 #으로 탭을 고른 경우만 그 탭을 연다.
       if (hashComposer) {
         navigateStudy('composer', hashComposer.short);
-      } else {
-        var savedView = initialHash || storageGet('classic-view');
-        if (savedView === 'study' || savedView === 'eras') activateStudySection('eras');
-        else if (savedView === 'dictionary' || savedView === 'listen') activateStudySection(savedView);
+      } else if (initialHash === 'study' || initialHash === 'eras') {
+        activateStudySection('eras');
+      } else if (initialHash === 'dictionary' || initialHash === 'listen') {
+        activateStudySection(initialHash);
+      } else if (initialHash === 'performances' || initialHash === 'records') {
+        activatePrimaryTab(document.getElementById('tab-performances'));
       }
 
       function showToast(message) {
