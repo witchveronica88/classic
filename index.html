@@ -129,8 +129,8 @@ button { cursor: pointer; }
 }
 .icon-button {
   display: inline-grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--line);
@@ -304,7 +304,8 @@ details:not([open]) > :not(summary) { display: none; }
 .piece-performer::after { margin-left: auto; }
 .piece-performer .role-label { margin-right: 0; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
 .piece-performer .role-label::after { content: " · "; }
-.piece-performer .performer-name { color: var(--text); font-size: var(--fs-m); font-weight: 700; }
+/* '경기필하모닉오케스트라'처럼 한 낱말이 칸보다 길 때만 낱말 안에서 줄을 바꾼다(글자 크게에서 넘치지 않게) */
+.piece-performer .performer-name { min-width: 0; color: var(--text); font-size: var(--fs-m); font-weight: 700; overflow-wrap: anywhere; }
 .piece-summary-copy { min-width: 0; }
 .piece-title { display: block; font-size: var(--fs-m); font-weight: 700; }
 .piece-credit { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
@@ -462,6 +463,8 @@ details:not([open]) > :not(summary) { display: none; }
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: 3px;
+  padding: 12px 0;
+  margin: -12px 0;
 }
 .track-title { flex: 1; min-width: 0; }
 .track-link { color: var(--text); font-size: var(--fs-m); line-height: 1.5; text-decoration: none; }
@@ -563,7 +566,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .listen-why { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; line-height: 1.6; }
 .dot-list { margin-top: 4px; }
 .dot-list > * { display: inline; }
-.dot-list .study-link { display: inline; min-height: 0; padding: 0; font-size: var(--fs-m); font-weight: 500; }
+.dot-list .study-link { display: inline; min-height: 0; padding: 0; font-size: var(--fs-m); font-weight: 400; }
 .dot-list .genre-text { color: var(--text); }
 .fold-card .detail-body > ul li + li,
 .study-card-body li + li { margin-top: 8px; }
@@ -836,11 +839,13 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .stat-row .stat-sub { flex: 1 1 0; color: var(--muted); font-size: var(--fs-s); }
 .stat-row .stat-sub.stat-stars { flex: none; overflow: visible; color: var(--star); letter-spacing: 1px; }
 .stat-row .stat-date { flex: none; margin-left: auto; color: var(--muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat-row:hover strong { color: var(--accent); }
+@media (hover: hover) {
+  .stat-row:hover strong { color: var(--accent); }
+}
 .stat-empty { margin: 0; padding: 16px var(--pad); color: var(--muted); }
 .stat:first-child { border-left: 0; }
 .stat strong { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.stat strong small { margin-left: 2px; color: var(--muted); font-size: var(--fs-s); font-weight: 500; }
+.stat strong small { margin-left: 2px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
 .stat span { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-s); }
 .record-rating { display: inline-block; margin: 0 0 8px 6px; color: var(--star); font-size: var(--fs-s); letter-spacing: 1px; vertical-align: top; line-height: 24px; }
 .note-detail .detail-body { padding-top: 12px; }
