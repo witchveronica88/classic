@@ -500,6 +500,8 @@ details:not([open]) > :not(summary) { display: none; }
 .photo-credit { margin-top: 4px; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
 /* 홈: 오늘의 시대 · 작곡가 · 음악 */
 #home-view { --stick: 0px; }
+.home-col { display: grid; min-width: 0; gap: 16px; align-content: start; }
+.home-col:empty { display: none; }
 .fold-head .home-eyebrow { margin: 0 0 4px; color: var(--accent); font-size: var(--fs-s); font-weight: 700; line-height: 1.5; }
 .fold-head .home-sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
 .home-composer-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 16px; align-items: center; }
@@ -898,6 +900,41 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   .record-top { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
   .date-block { padding-right: 12px; }
 }
+/* 넓은 화면(태블릿 가로 · 컴퓨터): 아래 탭 줄은 왼쪽 메뉴가 되고,
+   시대 · 사전 · 듣기의 고르는 단추는 카드 왼쪽 목차가 된다. 휴대폰 · 태블릿 세로는 그대로다. */
+@media (min-width: 1000px) {
+  body { padding-left: 200px; }
+  .wrap { width: min(100%, 1080px); padding: 24px 32px 32px; }
+  .brand-row { position: fixed; top: 0; left: 0; z-index: 7; width: 200px; margin: 0; padding: 24px 0 16px; }
+  .tab-bar { top: 0; right: auto; width: 200px; padding: 88px 12px 0; border-top: 0; border-right: 1px solid var(--line); }
+  .primary-tabs { display: flex; flex-direction: column; gap: 4px; width: auto; }
+  .primary-tab { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: 12px; font-size: var(--fs-m); }
+  .primary-tab[aria-selected="true"] { background: var(--accent-soft); }
+
+  #study-view { --stick: 0px; }
+  .study-panel { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .study-panel > .chip-tabs { top: 24px; flex-direction: column; margin: 0; padding: 0; overflow: visible; background: none; }
+  .study-panel .chip-tab { min-height: 44px; border-radius: 12px; text-align: left; white-space: normal; }
+  #study-eras .era-figure img { aspect-ratio: 21 / 9; }
+
+  #home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+  #performance-view { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+  #performance-view > .stats-card { grid-row: span 2; position: sticky; top: 24px; max-height: calc(100dvh - 48px); margin: 0; overflow-y: auto; }
+  /* 좁은 왼쪽 칸이라 요약 목록은 이름 한 줄, 보조 글 · 날짜 한 줄로 나눈다 */
+  #performance-view .stat-row { flex-wrap: wrap; row-gap: 0; }
+  #performance-view .stat-row strong { flex: 1 0 100%; }
+  #performance-view > .record-group { grid-column: 2; }
+  #performance-view .stats { grid-template-columns: minmax(0, 1fr); }
+  #performance-view .stat { border-top: 1px solid var(--line); border-left: 0; }
+  #performance-view .stat:first-child { border-top: 0; }
+  #performance-view .stat[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--accent); }
+
+  .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 16px; }
+  .composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 68px; }
+  .to-top { right: 24px; bottom: 24px; }
+  .toast { left: calc(50% + 100px); bottom: 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   summary::after { transition: none; }
@@ -1208,6 +1245,8 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
       var toast = document.getElementById('toast');
       var toastTimer;
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 넓은 화면(왼쪽 메뉴 · 왼쪽 목차) 기준. CSS의 @media (min-width: 1000px)와 같다.
+      var wideLayout = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: false };
 
       function storageGet(key) {
         try { return window.localStorage.getItem(key); } catch (error) { return null; }
@@ -2184,9 +2223,14 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
         var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
         var day = Math.floor(date.getTime() / 86400000);
         document.getElementById('home-date').textContent = parts[1] + '월 ' + parts[2] + '일 ' + '일월화수목금토'.charAt(date.getUTCDay()) + '요일';
-        var cards = document.getElementById('home-cards');
-        cards.textContent = '';
-        if (studyData.eras.length) cards.appendChild(createHomeEraCard(studyData.eras[day % studyData.eras.length]));
+        // 넓은 화면에서는 시대 카드(그림)를 왼쪽 칸에, 나머지 카드를 오른쪽 칸에 쌓는다. 좁은 화면에서는 두 칸이 위아래로 이어진다.
+        var homeCards = document.getElementById('home-cards');
+        homeCards.textContent = '';
+        var eraColumn = createElement('div', 'home-col');
+        var cards = createElement('div', 'home-col');
+        homeCards.appendChild(eraColumn);
+        homeCards.appendChild(cards);
+        if (studyData.eras.length) eraColumn.appendChild(createHomeEraCard(studyData.eras[day % studyData.eras.length]));
         if (studyData.composers.length) cards.appendChild(createHomeComposerCard(studyData.composers[rotateIndex(day, studyData.composers.length)]));
         // 오늘의 음악은 난처한 클래식 클래식 권(비틀스 권 제외)의 핵심 곡에서 고른다
         var pool = [];
@@ -2236,12 +2280,14 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
         buttons.forEach(function (button, index) {
           button.addEventListener('click', function () {
             select(button.getAttribute('data-card-name'));
-            if (list.getBoundingClientRect().top < nav.offsetHeight) nav.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' });
+            // 휴대폰에서는 위에 붙은 단추 줄에 카드가 가려 있으면, 넓은 화면(왼쪽 목차)에서는 카드 위쪽을 지나쳐 있으면 처음으로 올린다
+            var hidden = wideLayout.matches ? 0 : nav.offsetHeight;
+            if (list.getBoundingClientRect().top < hidden) nav.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' });
           });
           button.addEventListener('keydown', function (event) {
             var nextIndex = index;
-            if (event.key === 'ArrowRight') nextIndex = (index + 1) % buttons.length;
-            else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + buttons.length) % buttons.length;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % buttons.length;
+            else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + buttons.length) % buttons.length;
             else if (event.key === 'Home') nextIndex = 0;
             else if (event.key === 'End') nextIndex = buttons.length - 1;
             else return;
