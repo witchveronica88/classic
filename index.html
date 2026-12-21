@@ -974,6 +974,22 @@ body.dq-open { overflow: hidden; }
 .dq-opts .no { color: var(--muted); text-decoration: line-through; }
 .dq-msg { margin: 16px 0 0; font-size: var(--fs-m); font-weight: 700; }
 .dq-note { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-s); }
+.dq-opts.dq-long { grid-template-columns: minmax(0, 1fr); }
+.dq-opts.dq-long button { text-align: left; }
+/* 풀이: 정답 쪽 설명과 고른 답 설명을 회색 판(12px)에 나눠 담는다 */
+.dq-ex { display: grid; gap: 8px; margin-top: 12px; }
+.dq-ex-box { min-width: 0; padding: 12px 16px; border-radius: 12px; background: var(--subtle); font-size: var(--fs-s); line-height: 1.7; }
+.dq-ex-box p { margin: 4px 0 0; }
+.dq-ex-k { display: block; color: var(--muted); font-weight: 700; }
+.dq-ex-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: var(--fs-m); line-height: 1.6; }
+.dq-ex-h b { font-weight: 700; }
+.dq-ex-m { color: var(--muted); font-size: var(--fs-s); }
+.dq-ex-r { margin-top: 12px; }
+.dq-ex-l { display: block; color: var(--muted); font-weight: 700; }
+.dq-ex-ul { margin: 4px 0 0; padding-left: 16px; }
+.dq-ex-ul li + li { margin-top: 4px; }
+.dq-ex-ul li.on { font-weight: 700; }
+.dq-era { margin-left: 8px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
 .dq-see { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .dq-see-l { color: var(--muted); font-size: var(--fs-s); }
 .dq-ref { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-m); cursor: pointer; }
@@ -1311,7 +1327,7 @@ button.dq-item { cursor: pointer; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- study-data.js를 고치면 ?v= 숫자를 올린다. 휴대폰에 남은 예전 파일 대신 새 파일을 받게 한다. -->
-  <script src="study-data.js?v=7"></script>
+  <script src="study-data.js?v=8"></script>
   <!-- listening-data.js도 고치면 ?v= 숫자를 올린다. -->
   <script src="listening-data.js?v=2"></script>
   <script>
@@ -2434,7 +2450,8 @@ button.dq-item { cursor: pointer; }
           var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">' + esc(q.ask) + '</p>';
           if (q.img) h += '<figure class="dq-img"><img src="' + esc(q.img.src) + '" alt=""' + (q.img.w ? ' width="' + q.img.w + '" height="' + q.img.h + '"' : '') + '>'
             + (q.img.credit ? '<figcaption><a href="' + esc(q.img.page || '') + '" target="_blank" rel="noopener">출처: ' + esc(q.img.credit) + '</a></figcaption>' : '') + '</figure>';
-          h += '<p class="dq-sent">' + sentHtml(q, false) + '</p><div class="dq-opts">'
+          var long = q.opts.some(function (o) { return o.length > 16; });
+          h += '<p class="dq-sent">' + sentHtml(q, false) + '</p><div class="dq-opts' + (long ? ' dq-long' : '') + '">'
             + it.order.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><div class="dq-after"></div>';
           return h;
         }
@@ -2450,8 +2467,9 @@ button.dq-item { cursor: pointer; }
             };
           });
         }
-        function refLink(ref, label) {
-          return ref ? '<div class="dq-see"><span class="dq-see-l">함께 보기</span><button type="button" class="dq-ref">' + esc(label) + '</button></div>' : '';
+        function seeLinks(list) {
+          return list.length ? '<div class="dq-see"><span class="dq-see-l">함께 보기</span>'
+            + list.map(function (u) { return '<button type="button" class="dq-ref">' + esc(u.label) + '</button>'; }).join('') + '</div>' : '';
         }
         function showChoice(it) {
           var q = it.q, ok = S.pick === q.ans;
@@ -2461,9 +2479,12 @@ button.dq-item { cursor: pointer; }
             else if (o === S.pick) x.classList.add('no');
           });
           var bl = box.querySelector('.dq-blank'); if (bl) bl.textContent = q.ans;
+          /* 풀이: cfg.explain(q, 고른 답, esc) → {html, see: [{label, ref}]}. 함께 보기는 정답 → 고른 답 차례 */
+          var ex = cfg.explain ? cfg.explain(q, S.pick, esc) : null;
+          var see = [q.unit].concat(ex && ex.see || []).filter(function (u) { return u && u.ref; });
           box.querySelector('.dq-after').innerHTML = '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>'
-            + (q.after ? '<p class="dq-note">' + esc(q.after) + '</p>' : '') + refLink(q.unit.ref, q.unit.label) + nextBtn();
-          var r = box.querySelector('.dq-ref'); if (r) r.onclick = function () { leaveTo(q.unit.ref); };
+            + (ex ? ex.html : q.after ? '<p class="dq-note">' + esc(q.after) + '</p>' : '') + seeLinks(see) + nextBtn();
+          Array.prototype.forEach.call(box.querySelectorAll('.dq-ref'), function (b, i) { b.onclick = function () { leaveTo(see[i].ref); }; });
           bindNext();
         }
         function orderHtml(it) {
@@ -2472,11 +2493,15 @@ button.dq-item { cursor: pointer; }
           h += list.map(function (x) {
             var n = done ? it.right.indexOf(x) : S.picks.indexOf(x);
             return '<button type="button" class="' + (n >= 0 ? 'on' : '') + '" data-k="' + it.shown.indexOf(x) + '"><span class="dq-num">' + (n >= 0 ? n + 1 : '') + '</span><span class="dq-ord-t">'
-              + (done ? '<span class="dq-yr">' + esc(x.year) + '</span>' : '') + esc(x.text) + '</span>' + (done && x.ref ? I.go : '') + '</button>';
+              + (done ? '<span class="dq-yr">' + esc(x.year) + (x.era ? '<span class="dq-era">' + esc(x.era) + '</span>' : '') + '</span>' : '') + esc(x.text) + '</span>' + (done && x.ref ? I.go : '') + '</button>';
           }).join('') + '</div>';
           if (done) {
             var ok = S.picks.every(function (x, i) { return x === it.right[i]; });
-            h += '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>' + nextBtn();
+            h += '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>';
+            /* 틀리면 내가 누른 차례를 바른 차례 아래에 둔다 */
+            if (!ok) h += '<div class="dq-ex"><div class="dq-ex-box"><span class="dq-ex-k">고른 순서</span><ol class="dq-ol">'
+              + S.picks.map(function (x) { return '<li>' + esc(x.text) + ' <span class="dq-ex-m">' + esc(x.year) + '</span></li>'; }).join('') + '</ol></div></div>';
+            h += nextBtn();
           }
           return h;
         }
@@ -2611,17 +2636,22 @@ button.dq-item { cursor: pointer; }
         return { menuHtml: menuHtml, refresh: refreshMenu, open: open, openLog: openLog, isOpen: isOpen };
       }
 
-      /* 보기 고르기 세 가지(문제와 보기는 모두 study-data.js에서): 대표곡 → 작곡가, 작곡가 설명 → 작곡가, 사전 풀이 → 용어.
-         작곡가 보기는 같은 시대 → 다른 작곡가 차례로 고르되, 같은 이름의 곡(교향곡 9번 · 레퀴엠 등)이 있는 작곡가는 뺀다. 문제마다 늘 같은 보기다 */
+      /* 보기 고르기(문제 · 보기 · 풀이는 모두 study-data.js에서 가져오고 지어내지 않는다)
+         대표곡 → 작곡가 / 작곡가 소개 · 생애 한 줄 → 작곡가 / 시대 특징 · 작곡가 → 시대 / 사전 정의 ↔ 용어, 작품 번호 / 악기 · 편성 · 성부 설명 → 이름.
+         작곡가 보기는 같은 시대 → 다른 작곡가 차례로 고르되, 같은 이름의 곡(교향곡 9번 · 레퀴엠 등)이 있는 작곡가는 뺀다.
+         시대 보기는 이웃 시대 → 다른 시대 차례. 문제마다 늘 같은 보기다 */
       function quizSeeded(s) {
         var h = 2166136261;
         for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
         return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
       }
-      function quizPick(id, ans, tiers, text) {
-        var rnd = quizSeeded(id), have = [ans];
+      function quizBare(x) { return x.replace(/\s*\(.*?\)/g, ''); }
+      /* inText(보기, 문제 글): 문제 글에 이미 나온 보기는 뺀다 */
+      function quizInText(x, text) { return text.indexOf(quizBare(x)) !== -1; }
+      function quizPick(id, ans, tiers, text, inText) {
+        var rnd = quizSeeded(id), have = [ans], hit = inText || quizInText;
         tiers.forEach(function (list) {
-          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i && text.indexOf(x.replace(/\s*\(.*?\)/g, '')) === -1; }).sort();
+          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i && !hit(x, text); }).sort();
           while (c.length && have.length < 4) have.push(c.splice(Math.floor(rnd() * c.length), 1)[0]);
         });
         return have;
@@ -2634,41 +2664,166 @@ button.dq-item { cursor: pointer; }
           studyData.composers.filter(ok).map(function (b) { return b.short; })
         ], text);
       }
+      var quizComposer = {}, quizEra = {}, quizTerm = {}, quizDict = {};
+      studyData.composers.forEach(function (c) { quizComposer[c.short] = c; });
+      studyData.eras.forEach(function (e) { quizEra[e.name] = e; });
+      studyData.terms.forEach(function (t) { quizTerm[t.name] = t; });
+      /* 시대 이름은 낱말로 나눠 본다('빈 고전파'에는 '고전'이, '르네상스(약 1400–1600)'에는 '중세 · 르네상스'가 든 셈) */
+      function eraWords(name) { return name.split(/\s*·\s*|\s+/).filter(function (w) { return w.length > 1 && w !== '전기' && w !== '후기'; }); }
+      function eraInText(name, text) { return eraWords(name).some(function (w) { return text.indexOf(w) !== -1; }); }
+      function eraOpts(id, name, text) {
+        var names = studyData.eras.map(function (e) { return e.name; }), at = names.indexOf(name);
+        return quizPick(id, name, [names.filter(function (n, i) { return Math.abs(i - at) === 1; }), names], text, eraInText);
+      }
+      function composerYears(c) { var m = /\), ([^,]+), (.+)$/.exec(c.full); return m ? { years: m[1], nation: m[2] } : { years: '', nation: '' }; }
+
       var quizItems = [];
       studyData.composers.forEach(function (c) {
         c.works.forEach(function (w, wi) {
           var parts = w.split(' — '), title = parts[0];
           if (title.indexOf(c.short) !== -1) return;
           var id = 'w:' + c.id + ':' + wi;
-          quizItems.push({ id: id, group: '대표곡', unit: { label: c.short, ref: { kind: 'work', value: c.short + '::' + wi } },
+          quizItems.push({ id: id, kind: 'work', c: c, wi: wi, group: '대표곡', unit: { label: c.short, ref: { kind: 'work', value: c.short + '::' + wi } },
             ask: '이 곡의 작곡가', text: title, ans: c.short, opts: composerOpts(id, c, workBase(title), title), after: parts.slice(1).join(' — ') });
         });
         if (c.summary && c.summary.indexOf(c.short) === -1) {
           var id = 'a:' + c.id;
-          quizItems.push({ id: id, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
+          quizItems.push({ id: id, kind: 'about', c: c, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
             ask: '이 설명에 맞는 작곡가', text: c.summary, ans: c.short, opts: composerOpts(id, c, '', c.summary) });
         }
+        /* 생애 한 줄: 이름이 든 줄, 출생 · 사망만 적은 짧은 줄은 뺀다 */
+        var names = [c.short].concat(c.full.split('(')[0].split(' ').filter(function (w) { return w.length > 1; }));
+        (c.life || []).forEach(function (line, li) {
+          if (line.length < 20 || /(출생|세상을 떠남)$/.test(line) && line.length < 30) return;
+          if (names.some(function (n) { return line.indexOf(n) !== -1; })) return;
+          var id = 'l:' + c.id + ':' + li;
+          quizItems.push({ id: id, kind: 'life', c: c, li: li, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
+            ask: '이 생애 이야기에 맞는 작곡가', text: line, ans: c.short, opts: composerOpts(id, c, '', line) });
+        });
+        if (quizEra[c.era]) {
+          var id = 'ce:' + c.id;
+          quizItems.push({ id: id, kind: 'composer-era', c: c, group: '시대', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
+            ask: '이 작곡가가 속한 시대', text: c.short, ans: c.era, opts: eraOpts(id, c.era, c.short) });
+        }
+      });
+      studyData.eras.forEach(function (e) {
+        e.points.forEach(function (p, pi) {
+          if (eraInText(e.name, p)) return;
+          var id = 'ep:' + e.name + ':' + pi;
+          quizItems.push({ id: id, kind: 'era-point', e: e, pi: pi, group: '시대', unit: { label: e.name, ref: { kind: 'era', value: e.name } },
+            ask: '이 특징이 나타난 시대', text: p, ans: e.name, opts: eraOpts(id, e.name, p) });
+        });
       });
       studyData.terms.forEach(function (t) {
-        if (t.description.indexOf(t.name.replace(/\s*\(.*?\)/g, '')) !== -1) return;
+        if (t.description.indexOf(quizBare(t.name)) !== -1) return;
         var id = 't:' + t.name;
-        quizItems.push({ id: id, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
+        quizItems.push({ id: id, kind: 'term', t: t, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
           ask: '이 설명에 맞는 용어', text: t.description, ans: t.name,
           opts: quizPick(id, t.name, [studyData.terms.filter(function (x) { return x.category === t.category; }).map(function (x) { return x.name; }), studyData.terms.map(function (x) { return x.name; })], t.description) });
+        /* 거꾸로: 용어 → 뜻. 다른 보기의 뜻에 이 용어 이름이 들어 있으면 뺀다 */
+        var did = 'd:' + t.name, bare = quizBare(t.name);
+        var ownDesc = function (list) { return list.filter(function (x) { return x.description.indexOf(bare) === -1; }).map(function (x) { return x.description; }); };
+        quizItems.push({ id: did, kind: 'term-meaning', t: t, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
+          ask: '이 용어의 뜻', text: t.name, ans: t.description,
+          opts: quizPick(did, t.description, [ownDesc(studyData.terms.filter(function (x) { return x.category === t.category; })), ownDesc(studyData.terms)], t.name) });
       });
-      /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄만 */
+      /* 사전의 작품 번호(Op. · BWV · K. …)와 악기 · 편성 · 성부. 문제 글에서는 괄호 속 덧말(예 · 원어)을 빼 답이 드러나지 않게 한다 */
+      var catNames = studyData.reading.catalogues.map(function (x) { return x[0]; });
+      studyData.reading.catalogues.forEach(function (x) {
+        var text = quizBare(x[1]);
+        quizDict[x[0]] = { name: x[0], def: x[1], detail: x[2] || '', where: '작품 번호' };
+        if (text.indexOf(quizBare(x[0])) !== -1) return;
+        var id = 'k:' + x[0];
+        quizItems.push({ id: id, kind: 'dict', d: quizDict[x[0]], group: '용어', unit: { label: x[0], ref: { kind: 'dictionary-item', value: '읽는 법 · 기타::' + x[0] } },
+          ask: '이 설명에 맞는 작품 번호', text: text, ans: x[0], opts: quizPick(id, x[0], [catNames], text) });
+      });
+      var instAsk = { '오케스트라의 네 무리': '이 설명에 맞는 악기군', '편성 이름': '이 설명에 맞는 편성', '성악 성부': '이 설명에 맞는 성부' };
+      var instSections = studyData.instruments.sections.filter(function (s) { return s.title !== '시대별 오케스트라 규모'; });
+      var instAll = [].concat.apply([], instSections.map(function (s) { return s.items.map(function (x) { return x[0]; }); }));
+      instSections.forEach(function (s) {
+        var same = s.items.map(function (x) { return x[0]; });
+        s.items.forEach(function (x) {
+          var text = quizBare(x[1]);
+          quizDict[x[0]] = { name: x[0], def: x[1], detail: x[2] || '', where: s.title };
+          if (text.indexOf(quizBare(x[0])) !== -1) return;
+          var id = 'i:' + x[0];
+          quizItems.push({ id: id, kind: 'dict', d: quizDict[x[0]], group: '악기 · 편성', unit: { label: x[0], ref: { kind: 'dictionary-item', value: '연주와 편성::' + x[0] } },
+            ask: instAsk[s.title] || '이 설명에 맞는 악기', text: text, ans: x[0], opts: quizPick(id, x[0], [same, instAll], text) });
+        });
+      });
+
+      /* 풀이: 답을 고르면 정답 쪽 설명(풀이)과, 틀렸으면 고른 답의 설명을 회색 판에 나란히 보여 준다 */
+      function quizExplain(q, pick, esc) {
+        function who(name, meta) { return '<p class="dq-ex-h"><b>' + esc(name) + '</b>' + (meta ? '<span class="dq-ex-m">' + esc(meta) + '</span>' : '') + '</p>'; }
+        function row(label, body) { return body ? '<div class="dq-ex-r"><span class="dq-ex-l">' + esc(label) + '</span>' + body + '</div>' : ''; }
+        function para(s) { return s ? '<p>' + esc(s) + '</p>' : ''; }
+        function list(items, on) { return items.length ? '<ul class="dq-ex-ul">' + items.map(function (s) { return '<li' + (s === on ? ' class="on"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ul>' : ''; }
+        function box(label, inner) { return '<div class="dq-ex-box"><span class="dq-ex-k">' + esc(label) + '</span>' + inner + '</div>'; }
+        function cMeta(c) { var y = composerYears(c); return [c.era, y.years, y.nation].filter(Boolean).join(' · '); }
+        function titles(c, n) { return c.works.slice(0, n).map(function (w) { return w.split(' — ')[0]; }); }
+        function composerCard(c, more) { return who(c.short, cMeta(c)) + para(c.summary) + (more || ''); }
+        function eraCard(e) { return who(e.name, e.years) + para(e.summary); }
+        var main = '', other = '', see = [];
+        if (q.kind === 'work') {
+          main = who(q.c.short, cMeta(q.c)) + row('이 곡', para(q.after)) + row('작곡가', para(q.c.summary));
+        } else if (q.kind === 'about') {
+          main = who(q.c.short, cMeta(q.c)) + row('대표곡', list(titles(q.c, 3))) + row('생애', list(q.c.life || []));
+        } else if (q.kind === 'life') {
+          main = who(q.c.short, cMeta(q.c)) + para(q.c.summary) + row('생애', list(q.c.life || [], q.text));
+        } else if (q.kind === 'composer-era') {
+          var e = quizEra[q.ans], y = composerYears(q.c);
+          main = who(e.name, e.years) + para(e.summary)
+            + row(q.c.short + (y.years ? ' (' + y.years + ')' : ''), para(q.c.summary))
+            + row('이 시대 작곡가', '<p>' + e.composers.map(function (n) { return n === q.c.short ? '<b>' + esc(n) + '</b>' : esc(n); }).join(', ') + '</p>');
+        } else if (q.kind === 'era-point') {
+          main = eraCard(q.e) + row('이 시대의 특징', list(q.e.points, q.text)) + row('장르', para(q.e.genres));
+        } else if (q.kind === 'term' || q.kind === 'term-meaning') {
+          main = who(q.t.name, q.t.category) + row('자세한 설명', para(q.t.detail)) + row('들어 볼 곡', para(q.t.listen));
+        } else if (q.kind === 'dict') {
+          main = who(q.d.name, q.d.where) + (q.d.def !== q.text ? para(q.d.def) : '') + row('자세한 설명', para(q.d.detail));
+        }
+        if (pick && pick !== q.ans) {
+          if (quizComposer[pick] && (q.kind === 'work' || q.kind === 'about' || q.kind === 'life')) {
+            var pc = quizComposer[pick];
+            other = composerCard(pc, row('대표곡', list(titles(pc, 2))));
+            see.push({ label: pick, ref: { kind: 'composer', value: pick } });
+          } else if (quizEra[pick]) {
+            other = eraCard(quizEra[pick]);
+            see.push({ label: pick, ref: { kind: 'era', value: pick } });
+          } else if (q.kind === 'term') {
+            var pt = quizTerm[pick];
+            if (pt) { other = who(pt.name, pt.category) + para(pt.description); see.push({ label: pick, ref: { kind: 'term', value: pick } }); }
+          } else if (q.kind === 'term-meaning') {
+            var pm = studyData.terms.filter(function (x) { return x.description === pick; })[0];
+            if (pm) { other = who(pm.name, pm.category) + para(pm.description); see.push({ label: pm.name, ref: { kind: 'term', value: pm.name } }); }
+          } else if (quizDict[pick]) {
+            var pd = quizDict[pick];
+            other = who(pd.name, pd.where) + para(pd.def);
+            see.push({ label: pick, ref: { kind: 'dictionary-item', value: (pd.where === '작품 번호' ? '읽는 법 · 기타::' : '연주와 편성::') + pick } });
+          }
+        }
+        return { html: '<div class="dq-ex">' + (main ? box('풀이', main) : '') + (other ? box('고른 답', other) : '') + '</div>', see: see };
+      }
+
+      /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄 + 작곡가가 태어난 해. 해 차례로 늘어놓는다 */
       var quizOrderPool = [];
       studyData.timeline.forEach(function (t) {
         var m = /^(\d{3,4})(경)?$/.exec(String(t[0]));
-        if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: t[1], ref: { kind: 'era-timeline', value: t[2] } });
+        if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: t[1], era: t[2], ref: { kind: 'era-timeline', value: t[2] } });
       });
+      studyData.composers.forEach(function (c) {
+        var m = /^(\d{3,4})(경)?–/.exec(composerYears(c).years);
+        if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: c.short + ' 출생', era: c.era, ref: { kind: 'composer', value: c.short } });
+      });
+      quizOrderPool.sort(function (a, b) { return a.key - b.key; });
       var dailyQuiz = makeDailyQuiz({
         prefix: 'classic-quiz',
         today: getTodayInKorea,
         items: quizItems,
         orderPool: quizOrderPool,
-        orderName: '음악사 연표 순서',
-        weakTitle: '많이 틀린 작곡가·용어',
+        orderName: '음악사 순서',
+        weakTitle: '많이 틀린 항목',
+        explain: quizExplain,
         go: function (ref) { navigateStudy(ref.kind, ref.value); },
         menu: function () { return document.querySelector('#home-cards .dq-menu'); }
       });
