@@ -2618,21 +2618,21 @@ button.dq-item { cursor: pointer; }
         for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
         return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
       }
-      function quizPick(id, ans, tiers) {
+      function quizPick(id, ans, tiers, text) {
         var rnd = quizSeeded(id), have = [ans];
         tiers.forEach(function (list) {
-          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i; }).sort();
+          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i && text.indexOf(x.replace(/\s*\(.*?\)/g, '')) === -1; }).sort();
           while (c.length && have.length < 4) have.push(c.splice(Math.floor(rnd() * c.length), 1)[0]);
         });
         return have;
       }
       function workBase(title) { return title.replace(/\s*\(.*$/, '').replace(/\s*[A-G][♭♯]?(장조|단조)/, '').trim(); }
-      function composerOpts(id, c, base) {
+      function composerOpts(id, c, base, text) {
         var ok = function (b) { return !base || !b.works.some(function (w) { return workBase(w.split(' — ')[0]) === base; }); };
         return quizPick(id, c.short, [
           studyData.composers.filter(function (b) { return b.era === c.era && ok(b); }).map(function (b) { return b.short; }),
           studyData.composers.filter(ok).map(function (b) { return b.short; })
-        ]);
+        ], text);
       }
       var quizItems = [];
       studyData.composers.forEach(function (c) {
@@ -2641,12 +2641,12 @@ button.dq-item { cursor: pointer; }
           if (title.indexOf(c.short) !== -1) return;
           var id = 'w:' + c.id + ':' + wi;
           quizItems.push({ id: id, group: '대표곡', unit: { label: c.short, ref: { kind: 'work', value: c.short + '::' + wi } },
-            ask: '이 곡의 작곡가', text: title, ans: c.short, opts: composerOpts(id, c, workBase(title)), after: parts.slice(1).join(' — ') });
+            ask: '이 곡의 작곡가', text: title, ans: c.short, opts: composerOpts(id, c, workBase(title), title), after: parts.slice(1).join(' — ') });
         });
         if (c.summary && c.summary.indexOf(c.short) === -1) {
           var id = 'a:' + c.id;
           quizItems.push({ id: id, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
-            ask: '이 설명에 맞는 작곡가', text: c.summary, ans: c.short, opts: composerOpts(id, c, '') });
+            ask: '이 설명에 맞는 작곡가', text: c.summary, ans: c.short, opts: composerOpts(id, c, '', c.summary) });
         }
       });
       studyData.terms.forEach(function (t) {
@@ -2654,7 +2654,7 @@ button.dq-item { cursor: pointer; }
         var id = 't:' + t.name;
         quizItems.push({ id: id, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
           ask: '이 설명에 맞는 용어', text: t.description, ans: t.name,
-          opts: quizPick(id, t.name, [studyData.terms.filter(function (x) { return x.category === t.category; }).map(function (x) { return x.name; })]) });
+          opts: quizPick(id, t.name, [studyData.terms.filter(function (x) { return x.category === t.category; }).map(function (x) { return x.name; }), studyData.terms.map(function (x) { return x.name; })], t.description) });
       });
       /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄만 */
       var quizOrderPool = [];
