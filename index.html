@@ -498,7 +498,7 @@ details:not([open]) > :not(summary) { display: none; }
 .composer-photo img { display: block; width: 120px; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--subtle); object-fit: cover; }
 .composer-photo figcaption,
 .photo-credit { margin-top: 4px; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
-/* 홈: 오늘의 시대 · 작곡가 · 음악 */
+/* 홈: 오늘의 퀴즈 버튼 둘 · 오늘의 시대 · 작곡가 · 음악 */
 #home-view { --stick: 0px; }
 .home-col { display: grid; min-width: 0; gap: 16px; align-content: start; }
 .home-col:empty { display: none; }
@@ -942,6 +942,88 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   .flash { animation: none; }
 }
 
+/* 오늘의 퀴즈: 홈 맨 위 반씩 나눈 버튼 둘(오늘의 퀴즈 · 퀴즈 기록)과, 누르면 여는 전체 화면 창(하루 5문제 / 퀴즈 기록) */
+.dq-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dq-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
+.dq-btn svg { flex: none; color: var(--muted); }
+.dq-btn.dq-go { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
+.dq-btn.dq-go svg, .dq-btn.dq-done svg { color: var(--accent); }
+.dq-tx { display: flex; flex-direction: column; min-width: 0; }
+.dq-t { font-weight: 700; }
+.dq-n { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.dq-btn:not(.dq-go) .dq-n { color: var(--muted); }
+#dq { position: fixed; inset: 0; z-index: 80; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+#dq:focus { outline: none; }
+body.dq-open { overflow: hidden; }
+.dq-in { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
+.dq-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dq-title { flex: 1; min-width: 0; font-size: var(--fs-l); font-weight: 700; }
+.dq-count { color: var(--muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.dq-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.dq-card { padding: var(--pad); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); line-height: 1.7; }
+.dq-tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: var(--fs-s); font-weight: 700; }
+.dq-ask { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-s); }
+.dq-sent { margin: 0 0 16px; font-size: var(--fs-m); line-height: 1.9; }
+.dq-blank { display: inline-block; min-width: 3em; padding: 0 8px; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; text-align: center; line-height: 1.6; }
+.dq-img { margin: 0 0 12px; }
+.dq-img img { display: block; width: 100%; max-height: 50vh; object-fit: contain; border-radius: 8px; background: var(--subtle); }
+.dq-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dq-opts button, .dq-ord button { min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.5; cursor: pointer; }
+.dq-opts button:disabled, .dq-ord button:disabled { cursor: default; }
+.dq-opts .ok { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.dq-opts .no { color: var(--muted); text-decoration: line-through; }
+.dq-msg { margin: 16px 0 0; font-size: var(--fs-m); font-weight: 700; }
+.dq-note { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-s); }
+.dq-see { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dq-see-l { color: var(--muted); font-size: var(--fs-s); }
+.dq-ref { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-m); cursor: pointer; }
+.dq-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--card); font: inherit; font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
+.dq-ord { display: grid; gap: 8px; }
+.dq-ord button { display: flex; align-items: flex-start; gap: 12px; padding: 12px; text-align: left; }
+.dq-ord button > svg { flex: none; margin-top: 4px; color: var(--muted); }
+.dq-ord-t { flex: 1; min-width: 0; }
+.dq-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-ord .on .dq-num { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-yr { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-res-t { margin: 8px 0 16px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
+.dq-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-sum div { min-width: 0; padding: 12px 8px; border-left: 1px solid var(--line); text-align: center; }
+.dq-sum div:first-child { border-left: 0; }
+.dq-sum b { display: block; font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.dq-sum span { color: var(--muted); font-size: var(--fs-s); }
+.dq-h { margin: 24px 0 8px; font-size: var(--fs-m); font-weight: 700; }
+.dq-empty { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-s); }
+.dq-list { overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-day, .dq-item { display: flex; gap: 12px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-s); line-height: 1.6; text-align: left; }
+.dq-list > :first-child, .dq-items > :first-child { border-top: 0; }
+.dq-day { align-items: center; min-height: 48px; cursor: pointer; }
+.dq-day b { flex: 1; min-width: 0; font-weight: 700; }
+.dq-day span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dq-day svg { flex: none; color: var(--muted); }
+.dq-day[aria-expanded="true"] { background: var(--disclosure-bg); }
+.dq-day[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dq-items { border-top: 1px solid var(--line); }
+.dq-item { align-items: flex-start; }
+button.dq-item { cursor: pointer; }
+.dq-item > svg { flex: none; margin-top: 4px; margin-left: auto; color: var(--muted); }
+.dq-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
+.dq-mark.ok { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-body { flex: 1; min-width: 0; }
+.dq-body b { font-weight: 700; }
+.dq-meta { display: block; margin-top: 4px; color: var(--muted); }
+.dq-ol { margin: 4px 0 0; padding-left: 24px; }
+.dq-ol li { margin-top: 4px; }
+.dq-meter { padding: 12px 16px; border-top: 1px solid var(--line); font-size: var(--fs-s); line-height: 1.5; }
+.dq-mt { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.dq-mn { flex: 1; min-width: 0; }
+.dq-mc { color: var(--muted); white-space: nowrap; }
+.dq-mv { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-bar { height: 8px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+.dq-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+@media (hover: hover) {
+  .dq-btn:not(.dq-go):hover, .dq-day:hover, button.dq-item:hover, .dq-opts button:not(:disabled):hover, .dq-ord button:not(:disabled):hover { background: var(--disclosure-bg); }
+  .dq-close:hover { color: var(--text); }
+}
   </style>
 </head>
 <body>
@@ -2121,7 +2203,477 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
         console.error(error);
       }
 
-      // 홈: 한국 날짜로 오늘의 시대 · 작곡가 · 음악을 고른다. 같은 날에는 늘 같은 것이 나온다.
+      /* ---------- 오늘의 퀴즈 (티노트 '오늘의 퀴즈'와 같은 방식) ----------
+         하루 5문제 = 보기 고르기 4 + 연대기 순서 1. 같은 날에는 같은 문제, 다음 날 새 문제.
+         맞히면 1·3·7·21·60일 뒤에, 틀리면 다음 날 복습으로 다시 나온다(하루 복습 2문제까지).
+         기록(문제별 결과, 날짜별 기록 400일, 순서 문제 결과)은 이 기기 localStorage에만 둔다.
+         cfg: prefix(저장 키 앞머리), today()(YYYY-MM-DD), items([{id, group, unit:{label, ref}, ask, text, ans, opts, img?, after?}]),
+              orderPool([{key, year, text, ref}]), orderName, weakTitle, go(ref), menu(홈 버튼 자리) */
+      function makeDailyQuiz(cfg) {
+        var CH = 4, MAX_REVIEW = 2, GAP = [1, 3, 7, 21, 60], LOG_DAYS = 400, MIN_ANALYSIS = 10;
+        var K = { rec: cfg.prefix + '-v1', day: cfg.prefix + '-day-v1', log: cfg.prefix + '-log-v1', ord: cfg.prefix + '-order-v1' };
+        var mem = {};
+        var store = (function () {
+          try { var t = '__dq'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; }
+          catch (e) { return { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); } }; }
+        }());
+        function load(k) { try { var v = JSON.parse(store.getItem(k) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
+        function save(k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        function today() { return cfg.today(); }
+        function addDays(iso, n) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
+        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        var ITEMS = cfg.items, POOL = cfg.orderPool || [];
+        var byId = {}; ITEMS.forEach(function (q) { byId[q.id] = q; });
+        function evKey(x) { return x.year + '|' + x.text; }
+        var byEv = {}; POOL.forEach(function (x) { byEv[evKey(x)] = x; });
+
+        /* 문제별 기록 {id: {b: 연달아 맞힌 단계, d: 다시 나올 날, n: 푼 횟수, w: 틀린 횟수}} */
+        function record(id, ok) {
+          var all = load(K.rec), r = all[id] || { b: 0, n: 0, w: 0 };
+          r.n++; if (!ok) r.w++;
+          r.b = ok ? Math.min(r.b + 1, GAP.length - 1) : 0;
+          r.d = addDays(today(), GAP[r.b]);
+          all[id] = r; save(K.rec, all);
+        }
+        /* 순서 문제 기록 {'연도|사건\n…': {e: [[연도,사건]×3 바른 차례], n, w, ok, d: 틀렸으면 다시 나올 날}} */
+        function recordOrder(right, ok) {
+          var all = load(K.ord), e = right.map(function (x) { return [x.year, x.text]; });
+          var k = e.map(function (x) { return x.join('|'); }).join('\n'), r = all[k] || { e: e, n: 0, w: 0 };
+          r.n++; if (!ok) r.w++; r.ok = ok ? 1 : 0;
+          if (ok) delete r.d; else r.d = addDays(today(), 1);
+          all[k] = r; save(K.ord, all);
+        }
+        /* 날짜별 기록 {'2026-12-21': {n: 5, a: [{i, t: 'c', id, ok, p: 고른 답} | {i, t: 'o', e, ok}]}} */
+        function logAnswer(x) {
+          var log = load(K.log), d = log[S.day] && Array.isArray(log[S.day].a) ? log[S.day] : { a: [] };
+          d.n = S.items.length; x.i = S.i;
+          d.a = d.a.filter(function (y) { return y && y.i !== x.i; }).concat([x]).sort(function (a, b) { return a.i - b.i; });
+          log[S.day] = d;
+          var days = Object.keys(log).sort();
+          days.slice(0, Math.max(0, days.length - LOG_DAYS)).forEach(function (k) { delete log[k]; });
+          save(K.log, log);
+        }
+
+        function orderItem(right, review) {
+          var shown = shuffle(right.slice());
+          if (shown.every(function (x, i) { return x === right[i]; })) shown = [shown[1], shown[2], shown[0]];
+          return { t: 'o', right: right, shown: shown, r: review ? 1 : 0 };
+        }
+        function sortKey(a, b) { return a.key - b.key; }
+        function dueOrder() {
+          var all = load(K.ord), t = today();
+          var keys = Object.keys(all).filter(function (k) { return all[k].d && all[k].d <= t; }).sort(function (a, b) { return all[a].d < all[b].d ? -1 : 1; });
+          for (var i = 0; i < keys.length; i++) {
+            var right = (all[keys[i]].e || []).map(function (e) { return byEv[e[0] + '|' + e[1]]; });
+            if (right.length === 3 && right.every(Boolean)) return orderItem(right.sort(sortKey), true);
+          }
+          return null;
+        }
+        /* 순서 문제: 연대기에서 가까운 줄 셋(앞뒤 30줄 안, 연도가 모두 다르게) */
+        function makeOrder() {
+          if (POOL.length < 3) return null;
+          for (var t = 0; t < 60; t++) {
+            var c = Math.floor(Math.random() * POOL.length), near = [];
+            for (var j = Math.max(0, c - 30); j < Math.min(POOL.length, c + 31); j++) if (j !== c) near.push(POOL[j]);
+            var pick = [POOL[c]].concat(shuffle(near).slice(0, 2));
+            var ks = pick.map(function (x) { return Math.floor(x.key); });
+            if (pick.length < 3 || ks[0] === ks[1] || ks[1] === ks[2] || ks[0] === ks[2]) continue;
+            return orderItem(pick.sort(sortKey), false);
+          }
+          return null;
+        }
+        /* 처음 보는 문제는 분야(group)를 돌아가며 고른다 */
+        function freshPick(list, n) {
+          var groups = {}, order = [];
+          shuffle(list.slice()).forEach(function (q) { if (!groups[q.group]) { groups[q.group] = []; order.push(q.group); } groups[q.group].push(q); });
+          shuffle(order);
+          var out = [];
+          while (out.length < n && order.some(function (g) { return groups[g].length; })) {
+            order.forEach(function (g) { if (out.length < n && groups[g].length) out.push(groups[g].shift()); });
+          }
+          return out;
+        }
+        function buildDay() {
+          var rec = load(K.rec), t = today();
+          var byDate = function (a, b) { return rec[a.id].d < rec[b.id].d ? -1 : rec[a.id].d > rec[b.id].d ? 1 : 0; };
+          var seen = ITEMS.filter(function (q) { return rec[q.id]; });
+          var due = seen.filter(function (q) { return rec[q.id].d <= t; }).sort(byDate);
+          var later = seen.filter(function (q) { return rec[q.id].d > t; }).sort(byDate);
+          var fresh = ITEMS.filter(function (q) { return !rec[q.id]; });
+          var od = dueOrder(), maxRev = MAX_REVIEW - (od ? 1 : 0);
+          var items = due.slice(0, maxRev).map(function (q) { return { t: 'c', q: q, r: 1 }; });
+          freshPick(fresh, CH - items.length).forEach(function (q) { items.push({ t: 'c', q: q, r: 0 }); });
+          due.slice(maxRev).concat(later).slice(0, Math.max(0, CH - items.length)).forEach(function (q) { items.push({ t: 'c', q: q, r: 1 }); });
+          shuffle(items);
+          var o = od || makeOrder();
+          if (o) items.splice(Math.min(items.length, 2), 0, o);
+          return { day: t, items: items, i: 0, right: 0, answered: false, picks: [], pick: null };
+        }
+        function saveDay() {
+          var items = S.items.map(function (it) {
+            return it.t === 'c' ? { t: 'c', id: it.q.id, r: it.r } : { t: 'o', s: it.shown.map(evKey), r: it.r };
+          });
+          save(K.day, { day: S.day, i: S.i + (S.answered ? 1 : 0), right: S.right, items: items });
+        }
+        function loadDay() {
+          var v = load(K.day);
+          if (v.day !== today() || !Array.isArray(v.items)) return null;
+          var items = [];
+          v.items.forEach(function (x) {
+            if (x && x.t === 'c' && byId[x.id]) items.push({ t: 'c', q: byId[x.id], r: x.r ? 1 : 0 });
+            else if (x && x.t === 'o' && Array.isArray(x.s)) {
+              var shown = x.s.map(function (k) { return byEv[k]; });
+              if (shown.length === 3 && shown.every(Boolean)) items.push({ t: 'o', shown: shown, right: shown.slice().sort(sortKey), r: x.r ? 1 : 0 });
+            }
+          });
+          if (!items.length) return null;
+          return { day: v.day, items: items, i: Math.min(Math.max(+v.i || 0, 0), items.length), right: +v.right || 0, answered: false, picks: [], pick: null };
+        }
+        var S = null;
+        function state() {
+          if (!S || S.day !== today()) { S = loadDay(); if (!S) { S = buildDay(); saveDay(); } }
+          return S;
+        }
+        /* 푼 문제 수: 보기 문제는 문제마다, 순서 문제는 세 사건 묶음마다 마지막 결과로 센다 */
+        function counts() {
+          var rec = load(K.rec), ord = load(K.ord);
+          var seen = ITEMS.filter(function (q) { return rec[q.id]; });
+          var wrong = seen.filter(function (q) { return !(rec[q.id].b > 0); });
+          var ords = Object.keys(ord).map(function (k) { return ord[k]; }).filter(function (r) { return r && Array.isArray(r.e); });
+          var ordWrong = ords.filter(function (r) { return !r.ok; });
+          return { rec: rec, wrong: wrong, ordWrong: ordWrong, nSeen: seen.length + ords.length, nWrong: wrong.length + ordWrong.length, nRight: seen.length - wrong.length + ords.length - ordWrong.length };
+        }
+
+        /* ---------- 홈 버튼 둘(반씩): 오늘의 퀴즈 · 퀴즈 기록 ---------- */
+        var I = {
+          ask: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>',
+          done: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+          log: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>',
+          close: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+          down: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+          go: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+          ok: '<span class="dq-mark ok" role="img" aria-label="정답"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>',
+          no: '<span class="dq-mark" role="img" aria-label="오답"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>'
+        };
+        function menuHtml() {
+          var t = state(), n = t.items.length, k = t.i + (t.answered ? 1 : 0), done = k >= n, c = counts();
+          var sub = done ? t.right + ' / ' + n + ' 정답' : k > 0 ? '이어서 풀기 ' + k + ' / ' + n : n + '문제';
+          var logSub = c.nWrong ? '틀린 문제 ' + c.nWrong + '개' : c.nSeen ? '푼 문제 ' + c.nSeen + '개' : '기록 없음';
+          return '<button type="button" class="dq-btn' + (done ? ' dq-done' : ' dq-go') + '" data-dq="open">' + (done ? I.done : I.ask)
+            + '<span class="dq-tx"><span class="dq-t">오늘의 퀴즈</span><span class="dq-n">' + esc(sub) + '</span></span></button>'
+            + '<button type="button" class="dq-btn" data-dq="log">' + I.log + '<span class="dq-tx"><span class="dq-t">퀴즈 기록</span><span class="dq-n">' + esc(logSub) + '</span></span></button>';
+        }
+        function refreshMenu() { var m = cfg.menu(); if (m) m.innerHTML = menuHtml(); }
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-dq]');
+          if (!b) return;
+          if (b.getAttribute('data-dq') === 'open') open(); else openLog();
+        });
+
+        /* ---------- 전체 화면 창: 뒤로 가기 · Esc · ✕로 닫힌다 ---------- */
+        var box = null, lastFocus = null, after = null, drawFn = null;
+        function isOpen() { return !!(box && box.parentNode); }
+        function mount(label, fn) {
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'dq'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.tabIndex = -1;
+            box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+          }
+          if (!isOpen()) {
+            lastFocus = document.activeElement;
+            document.body.appendChild(box); document.body.classList.add('dq-open');
+            try { history.pushState({ dq: 1 }, ''); } catch (e) {}
+          }
+          box.setAttribute('aria-label', label);
+          drawFn = fn; fn(); box.focus();
+        }
+        function hide() {
+          if (!isOpen()) return;
+          if (S && S.answered) { S.i++; S.answered = false; S.picks = []; S.pick = null; saveDay(); }
+          box.parentNode.removeChild(box); document.body.classList.remove('dq-open');
+          refreshMenu();
+          if (after) { var f = after; after = null; f(); }
+          else if (lastFocus && document.contains(lastFocus)) try { lastFocus.focus(); } catch (e) {}
+        }
+        window.addEventListener('popstate', function () { if (isOpen()) hide(); });
+        function close(fn) {
+          if (!isOpen()) return;
+          after = fn || null;
+          if (history.state && history.state.dq) history.back(); else hide();
+        }
+        function leaveTo(ref) { if (ref) close(function () { cfg.go(ref); }); }
+        function head(title, count) {
+          return '<div class="dq-head"><span class="dq-title">' + title + '</span>' + (count ? '<span class="dq-count">' + count + '</span>' : '')
+            + '<button type="button" class="dq-close" aria-label="닫기">' + I.close + '</button></div>';
+        }
+        function bindClose() { box.querySelector('.dq-close').onclick = function () { close(); }; }
+
+        /* ---------- 오늘의 퀴즈 ---------- */
+        function open() { state(); if (S.items.length) mount('오늘의 퀴즈', draw); }
+        function draw() {
+          var done = S.i >= S.items.length, it = S.items[S.i];
+          box.innerHTML = '<div class="dq-in">' + head('오늘의 퀴즈', done ? '' : (S.i + 1) + ' / ' + S.items.length)
+            + (done ? resultHtml() : '<div class="dq-card">' + (it.t === 'o' ? orderHtml(it) : choiceHtml(it)) + '</div>') + '</div>';
+          box.scrollTop = 0; bindClose();
+          if (done) bindResult(); else if (it.t === 'o') bindOrder(it); else bindChoice(it);
+        }
+        function nextBtn() { return '<button type="button" class="dq-next">' + (S.i + 1 < S.items.length ? '다음 문제' : '결과 보기') + '</button>'; }
+        function bindNext() {
+          var n = box.querySelector('.dq-next');
+          if (n) { n.onclick = function () { S.i++; S.answered = false; S.picks = []; S.pick = null; saveDay(); draw(); }; n.focus({ preventScroll: true }); }
+        }
+        function sentHtml(q, filled) {
+          var at = q.text.indexOf('____');
+          if (at < 0) return esc(q.text);
+          return esc(q.text.slice(0, at)) + '<span class="dq-blank">' + (filled ? esc(q.ans) : '?') + '</span>' + esc(q.text.slice(at + 4));
+        }
+        function choiceHtml(it) {
+          var q = it.q;
+          if (!it.order) it.order = shuffle(q.opts.slice());
+          var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">' + esc(q.ask) + '</p>';
+          if (q.img) h += '<figure class="dq-img"><img src="' + esc(q.img.src) + '" alt=""' + (q.img.w ? ' width="' + q.img.w + '" height="' + q.img.h + '"' : '') + '>'
+            + (q.img.credit ? '<figcaption><a href="' + esc(q.img.page || '') + '" target="_blank" rel="noopener">출처: ' + esc(q.img.credit) + '</a></figcaption>' : '') + '</figure>';
+          h += '<p class="dq-sent">' + sentHtml(q, false) + '</p><div class="dq-opts">'
+            + it.order.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><div class="dq-after"></div>';
+          return h;
+        }
+        function bindChoice(it) {
+          var q = it.q;
+          Array.prototype.forEach.call(box.querySelectorAll('.dq-opts button'), function (b) {
+            b.onclick = function () {
+              if (S.answered) return;
+              var pick = it.order[+b.getAttribute('data-i')], ok = pick === q.ans;
+              S.answered = true; S.pick = pick; if (ok) S.right++;
+              record(q.id, ok); logAnswer({ t: 'c', id: q.id, ok: ok ? 1 : 0, p: pick }); saveDay();
+              showChoice(it);
+            };
+          });
+        }
+        function refLink(ref, label) {
+          return ref ? '<div class="dq-see"><span class="dq-see-l">함께 보기</span><button type="button" class="dq-ref">' + esc(label) + '</button></div>' : '';
+        }
+        function showChoice(it) {
+          var q = it.q, ok = S.pick === q.ans;
+          Array.prototype.forEach.call(box.querySelectorAll('.dq-opts button'), function (x) {
+            var o = it.order[+x.getAttribute('data-i')]; x.disabled = true;
+            if (o === q.ans) { x.classList.add('ok'); x.textContent = '✓ ' + o; }
+            else if (o === S.pick) x.classList.add('no');
+          });
+          var bl = box.querySelector('.dq-blank'); if (bl) bl.textContent = q.ans;
+          box.querySelector('.dq-after').innerHTML = '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>'
+            + (q.after ? '<p class="dq-note">' + esc(q.after) + '</p>' : '') + refLink(q.unit.ref, q.unit.label) + nextBtn();
+          var r = box.querySelector('.dq-ref'); if (r) r.onclick = function () { leaveTo(q.unit.ref); };
+          bindNext();
+        }
+        function orderHtml(it) {
+          var done = S.answered, list = done ? it.right : it.shown;
+          var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">오래된 순서</p><div class="dq-ord">';
+          h += list.map(function (x) {
+            var n = done ? it.right.indexOf(x) : S.picks.indexOf(x);
+            return '<button type="button" class="' + (n >= 0 ? 'on' : '') + '" data-k="' + it.shown.indexOf(x) + '"><span class="dq-num">' + (n >= 0 ? n + 1 : '') + '</span><span class="dq-ord-t">'
+              + (done ? '<span class="dq-yr">' + esc(x.year) + '</span>' : '') + esc(x.text) + '</span>' + (done && x.ref ? I.go : '') + '</button>';
+          }).join('') + '</div>';
+          if (done) {
+            var ok = S.picks.every(function (x, i) { return x === it.right[i]; });
+            h += '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>' + nextBtn();
+          }
+          return h;
+        }
+        function bindOrder(it) {
+          Array.prototype.forEach.call(box.querySelectorAll('.dq-ord button'), function (b) {
+            b.onclick = function () {
+              var x = it.shown[+b.getAttribute('data-k')];
+              if (S.answered) { leaveTo(x.ref); return; }
+              var n = S.picks.indexOf(x);
+              if (n >= 0) S.picks.splice(n, 1); else S.picks.push(x);
+              if (S.picks.length === 3) {
+                var ok = S.picks.every(function (y, i) { return y === it.right[i]; });
+                S.answered = true; if (ok) S.right++;
+                recordOrder(it.right, ok); logAnswer({ t: 'o', e: it.right.map(function (y) { return [y.year, y.text]; }), ok: ok ? 1 : 0 }); saveDay();
+              }
+              draw();
+            };
+          });
+          bindNext();
+        }
+        function resultHtml() {
+          var log = load(K.log), a = (log[S.day] && log[S.day].a) || [];
+          return '<p class="dq-res-t">' + S.items.length + '문제 중 ' + S.right + '문제 정답</p>'
+            + (a.length ? '<div class="dq-list">' + a.map(function (x) { return logItem(x); }).join('') + '</div>' : '')
+            + '<button type="button" class="dq-next">닫기</button>';
+        }
+        function bindResult() {
+          bindItems();
+          var c = box.querySelector('.dq-next'); c.onclick = function () { close(); }; c.focus({ preventScroll: true });
+        }
+
+        /* ---------- 퀴즈 기록: 숫자 셋 → 분석 → 지난 퀴즈(날짜별) → 틀린 문제 ---------- */
+        function qLine(q) {
+          var at = q.text.indexOf('____');
+          return at < 0 ? esc(q.text) + ' · <b>' + esc(q.ans) + '</b>' : esc(q.text.slice(0, at)) + '<b>' + esc(q.ans) + '</b>' + esc(q.text.slice(at + 4));
+        }
+        function choiceRow(q, mark, extra) {
+          var meta = [q.unit.label].concat(extra || []).join(' · ');
+          return '<button type="button" class="dq-item" data-q="' + esc(q.id) + '">' + mark + '<span class="dq-body">' + qLine(q)
+            + '<span class="dq-meta">' + esc(meta) + '</span></span>' + (q.unit.ref ? I.go : '') + '</button>';
+        }
+        function orderRow(e, mark, extra) {
+          return '<div class="dq-item">' + mark + '<span class="dq-body">' + esc(cfg.orderName) + '<ol class="dq-ol">'
+            + e.map(function (r) { return '<li><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</li>'; }).join('') + '</ol>'
+            + (extra && extra.length ? '<span class="dq-meta">' + esc(extra.join(' · ')) + '</span>' : '') + '</span></div>';
+        }
+        function logItem(x) {
+          var mark = x.ok ? I.ok : I.no;
+          if (x.t === 'c') { var q = byId[x.id]; return q ? choiceRow(q, mark, !x.ok && x.p && x.p !== q.ans ? ['고른 답 ' + x.p] : []) : ''; }
+          return x.t === 'o' && Array.isArray(x.e) ? orderRow(x.e, mark, []) : '';
+        }
+        function dayName(k) {
+          if (k === today()) return '오늘';
+          var p = k.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+          return (p[0] !== today().slice(0, 4) ? p[0] + '년 ' : '') + (+p[1]) + '월 ' + (+p[2]) + '일 (' + '일월화수목금토'[d.getUTCDay()] + ')';
+        }
+        function analysisHtml(log, days) {
+          var all = [];
+          days.forEach(function (k) { log[k].a.forEach(function (x) { if (x) all.push({ day: k, x: x }); }); });
+          if (all.length < MIN_ANALYSIS) return '';
+          function rate(a) { return Math.round(a.filter(function (y) { return y.x.ok; }).length * 100 / a.length); }
+          function pct(a) { return a.length ? rate(a) + '%' : '–'; }
+          var d7 = addDays(today(), -6), d14 = addDays(today(), -13);
+          var h = '<h3 class="dq-h">정답률</h3><div class="dq-sum"><div><b>' + pct(all) + '</b><span>전체</span></div><div><b>'
+            + pct(all.filter(function (y) { return y.day >= d7; })) + '</b><span>최근 7일</span></div><div><b>'
+            + pct(all.filter(function (y) { return y.day >= d14 && y.day < d7; })) + '</b><span>그 전 7일</span></div></div>';
+          var groups = [], by = {}, units = {};
+          function g(name) { if (!by[name]) { by[name] = { name: name, a: [] }; groups.push(by[name]); } return by[name]; }
+          ITEMS.forEach(function (q) { g(q.group); });
+          g(cfg.orderName);
+          all.forEach(function (y) {
+            if (y.x.t === 'o') { g(cfg.orderName).a.push(y); return; }
+            var q = byId[y.x.id]; if (!q) return;
+            g(q.group).a.push(y);
+            var u = units[q.unit.label] = units[q.unit.label] || { q: q, n: 0, wrong: 0 };
+            u.n++; if (!y.x.ok) u.wrong++;
+          });
+          h += '<h3 class="dq-h">분야별 정답률</h3><div class="dq-list">' + groups.filter(function (x) { return x.a.length; }).map(function (x) {
+            var r = rate(x.a);
+            return '<div class="dq-meter"><div class="dq-mt"><span class="dq-mn">' + esc(x.name) + ' <span class="dq-mc">' + x.a.length + '문제</span></span><span class="dq-mv">' + r + '%</span></div><div class="dq-bar" aria-hidden="true"><i style="width:' + r + '%"></i></div></div>';
+          }).join('') + '</div>';
+          var weak = Object.keys(units).map(function (k) { return units[k]; }).filter(function (u) { return u.wrong; })
+            .sort(function (a, b) { return b.wrong - a.wrong || b.wrong / b.n - a.wrong / a.n; }).slice(0, 3);
+          if (weak.length) {
+            h += '<h3 class="dq-h">' + esc(cfg.weakTitle) + '</h3><div class="dq-list">' + weak.map(function (u) {
+              return '<button type="button" class="dq-item" data-q="' + esc(u.q.id) + '"><span class="dq-body"><b>' + esc(u.q.unit.label) + '</b><span class="dq-meta">' + u.n + '문제 중 ' + u.wrong + '문제 오답</span></span>' + (u.q.unit.ref ? I.go : '') + '</button>';
+            }).join('') + '</div>';
+          }
+          return h;
+        }
+        function logHtml() {
+          var c = counts(), log = load(K.log);
+          var days = Object.keys(log).filter(function (k) { return log[k] && Array.isArray(log[k].a) && log[k].a.length; }).sort().reverse();
+          var h = '<div class="dq-in">' + head('퀴즈 기록');
+          if (!c.nSeen && !days.length) return h + '<p class="dq-empty">기록 없음</p></div>';
+          h += '<div class="dq-sum"><div><b>' + c.nSeen + '</b><span>푼 문제</span></div><div><b>' + c.nRight + '</b><span>맞힌 문제</span></div><div><b>' + c.nWrong + '</b><span>틀린 문제</span></div></div>';
+          h += analysisHtml(log, days);
+          if (days.length) {
+            h += '<h3 class="dq-h">지난 퀴즈</h3><div class="dq-list">';
+            days.forEach(function (k, di) {
+              var d = log[k], n = d.n || d.a.length, right = d.a.filter(function (x) { return x.ok; }).length;
+              h += '<button type="button" class="dq-day" aria-expanded="' + (di === 0) + '"><b>' + esc(dayName(k)) + '</b><span>'
+                + (d.a.length >= n ? right + ' / ' + n + ' 정답' : d.a.length + ' / ' + n + ' 풀이') + '</span>' + I.down + '</button><div class="dq-items"' + (di === 0 ? '' : ' hidden') + '>'
+                + d.a.map(logItem).join('') + '</div>';
+            });
+            h += '</div>';
+          }
+          h += '<h3 class="dq-h">틀린 문제</h3>';
+          if (c.nWrong) {
+            var list = c.wrong.map(function (q) { return { w: c.rec[q.id].w || 1, q: q }; })
+              .concat(c.ordWrong.map(function (r) { return { w: r.w || 1, r: r }; }))
+              .sort(function (a, b) { return b.w - a.w; });
+            h += '<div class="dq-list">' + list.map(function (x) {
+              var times = x.w > 1 ? [x.w + '번 오답'] : [];
+              return x.q ? choiceRow(x.q, '', times) : orderRow(x.r.e, '', times);
+            }).join('') + '</div>';
+          } else h += '<p class="dq-empty">없음</p>';
+          return h + '</div>';
+        }
+        function bindItems() {
+          Array.prototype.forEach.call(box.querySelectorAll('button.dq-item[data-q]'), function (b) {
+            b.onclick = function () { var q = byId[b.getAttribute('data-q')]; if (q) leaveTo(q.unit.ref); };
+          });
+        }
+        function drawLog() {
+          box.innerHTML = logHtml(); box.scrollTop = 0; bindClose(); bindItems();
+          Array.prototype.forEach.call(box.querySelectorAll('.dq-day'), function (b) {
+            b.onclick = function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; };
+          });
+        }
+        function openLog() { mount('퀴즈 기록', drawLog); }
+        return { menuHtml: menuHtml, refresh: refreshMenu, open: open, openLog: openLog, isOpen: isOpen };
+      }
+
+      /* 보기 고르기 세 가지(문제와 보기는 모두 study-data.js에서): 대표곡 → 작곡가, 작곡가 설명 → 작곡가, 사전 풀이 → 용어.
+         작곡가 보기는 같은 시대 → 다른 작곡가 차례로 고르되, 같은 이름의 곡(교향곡 9번 · 레퀴엠 등)이 있는 작곡가는 뺀다. 문제마다 늘 같은 보기다 */
+      function quizSeeded(s) {
+        var h = 2166136261;
+        for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+      }
+      function quizPick(id, ans, tiers) {
+        var rnd = quizSeeded(id), have = [ans];
+        tiers.forEach(function (list) {
+          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i; }).sort();
+          while (c.length && have.length < 4) have.push(c.splice(Math.floor(rnd() * c.length), 1)[0]);
+        });
+        return have;
+      }
+      function workBase(title) { return title.replace(/\s*\(.*$/, '').replace(/\s*[A-G][♭♯]?(장조|단조)/, '').trim(); }
+      function composerOpts(id, c, base) {
+        var ok = function (b) { return !base || !b.works.some(function (w) { return workBase(w.split(' — ')[0]) === base; }); };
+        return quizPick(id, c.short, [
+          studyData.composers.filter(function (b) { return b.era === c.era && ok(b); }).map(function (b) { return b.short; }),
+          studyData.composers.filter(ok).map(function (b) { return b.short; })
+        ]);
+      }
+      var quizItems = [];
+      studyData.composers.forEach(function (c) {
+        c.works.forEach(function (w, wi) {
+          var parts = w.split(' — '), title = parts[0];
+          if (title.indexOf(c.short) !== -1) return;
+          var id = 'w:' + c.id + ':' + wi;
+          quizItems.push({ id: id, group: '대표곡', unit: { label: c.short, ref: { kind: 'work', value: c.short + '::' + wi } },
+            ask: '이 곡의 작곡가', text: title, ans: c.short, opts: composerOpts(id, c, workBase(title)), after: parts.slice(1).join(' — ') });
+        });
+        if (c.summary && c.summary.indexOf(c.short) === -1) {
+          var id = 'a:' + c.id;
+          quizItems.push({ id: id, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
+            ask: '이 설명에 맞는 작곡가', text: c.summary, ans: c.short, opts: composerOpts(id, c, '') });
+        }
+      });
+      studyData.terms.forEach(function (t) {
+        if (t.description.indexOf(t.name.replace(/\s*\(.*?\)/g, '')) !== -1) return;
+        var id = 't:' + t.name;
+        quizItems.push({ id: id, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
+          ask: '이 설명에 맞는 용어', text: t.description, ans: t.name,
+          opts: quizPick(id, t.name, [studyData.terms.filter(function (x) { return x.category === t.category; }).map(function (x) { return x.name; })]) });
+      });
+      /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄만 */
+      var quizOrderPool = [];
+      studyData.timeline.forEach(function (t) {
+        var m = /^(\d{3,4})(경)?$/.exec(String(t[0]));
+        if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: t[1], ref: { kind: 'era-timeline', value: t[2] } });
+      });
+      var dailyQuiz = makeDailyQuiz({
+        prefix: 'classic-quiz',
+        today: getTodayInKorea,
+        items: quizItems,
+        orderPool: quizOrderPool,
+        orderName: '음악사 연표 순서',
+        weakTitle: '많이 틀린 작곡가·용어',
+        go: function (ref) { navigateStudy(ref.kind, ref.value); },
+        menu: function () { return document.querySelector('#home-cards .dq-menu'); }
+      });
+
+      // 홈: 맨 위 오늘의 퀴즈 버튼 둘, 한국 날짜로 오늘의 시대 · 작곡가 · 음악을 고른다. 같은 날에는 늘 같은 것이 나온다.
       var homeDate = '';
 
       function gcd(a, b) { return b ? gcd(b, a % b) : a; }
@@ -2230,6 +2782,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
         var cards = createElement('div', 'home-col');
         homeCards.appendChild(eraColumn);
         homeCards.appendChild(cards);
+        var quizMenu = createElement('div', 'dq-menu');
+        quizMenu.innerHTML = dailyQuiz.menuHtml();
+        eraColumn.appendChild(quizMenu);
         if (studyData.eras.length) eraColumn.appendChild(createHomeEraCard(studyData.eras[day % studyData.eras.length]));
         if (studyData.composers.length) cards.appendChild(createHomeComposerCard(studyData.composers[rotateIndex(day, studyData.composers.length)]));
         // 오늘의 음악은 난처한 클래식 클래식 권(비틀스 권 제외)의 핵심 곡에서 고른다
