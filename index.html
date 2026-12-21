@@ -86,7 +86,7 @@ button { cursor: pointer; }
 .wrap {
   width: min(100%, 720px);
   margin: 0 auto;
-  padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+  padding: 0 16px calc(128px + env(safe-area-inset-bottom));
   overflow-x: clip;
 }
 .view-panel { min-width: 0; }
@@ -881,18 +881,23 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .flash { animation: flash 1.6s ease; }
 @keyframes flash { 0%, 40% { box-shadow: inset 0 0 0 2px var(--accent); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
 
-.to-top {
+/* 떠 있는 버튼: 휴대폰은 아래 탭 줄 위 오른쪽 16px(태블릿 세로는 내용 칸 오른쪽 끝), 넓은 화면은 오른쪽 아래 구석 24px */
+.float-nav {
   position: fixed;
   right: max(16px, calc(50% - 360px + 16px));
   bottom: calc(72px + env(safe-area-inset-bottom));
   z-index: 7;
-  box-shadow: var(--shadow);
-  opacity: 0;
+  display: flex;
+  gap: 8px;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity .2s ease, transform .2s ease;
 }
-.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+.float-btn { pointer-events: auto; box-shadow: var(--shadow); cursor: pointer; -webkit-tap-highlight-color: transparent; animation: float-in .2s ease; }
+.float-btn[hidden] { display: none; }
+.float-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes float-in { from { opacity: 0; transform: translateY(8px); } }
+@media (hover: hover) {
+  .float-btn:hover { background: var(--disclosure-bg); color: var(--accent); }
+}
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 440px) {
@@ -932,13 +937,14 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 
   .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 16px; }
   .composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 68px; }
-  .to-top { right: 24px; bottom: 24px; }
+  .float-nav { right: 24px; bottom: 24px; }
+  .wrap { padding-bottom: 80px; }
   .toast { left: calc(50% + 100px); bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   summary::after { transition: none; }
-  .to-top { transition: none; }
+  .float-btn { animation: none; }
   .flash { animation: none; }
 }
 
@@ -1323,7 +1329,11 @@ button.dq-item { cursor: pointer; }
 
   </main>
 
-  <button class="icon-button to-top" id="to-top" type="button" aria-label="맨 위로">↑</button>
+  <!-- 떠 있는 버튼(오른쪽 아래): 왼쪽부터 뒤로 · 맨 위로. 홈은 아래 탭 줄에 늘 있어 따로 두지 않는다 -->
+  <div class="float-nav">
+    <button class="icon-button float-btn" id="nav-back" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
+    <button class="icon-button float-btn" id="to-top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- study-data.js를 고치면 ?v= 숫자를 올린다. 휴대폰에 남은 예전 파일 대신 새 파일을 받게 한다. -->
@@ -2076,6 +2086,7 @@ button.dq-item { cursor: pointer; }
       }
 
       function navigateStudy(kind, value) {
+        if (backNav) backNav.push();
         goToStudyTarget(kind, value);
       }
 
@@ -3371,18 +3382,21 @@ button.dq-item { cursor: pointer; }
         if (details.getBoundingClientRect().top < 0) details.scrollIntoView({ block: 'start', behavior: 'instant' });
       }, true);
 
+      // 맨 위로: 300px쯤 내려 읽으면 나타나고, 누르면 맨 위로 부드럽게 올라간다. 맨 위에서는 숨는다.
       toTop.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       });
 
       var scrollFrame;
+      function updateToTop() { toTop.hidden = window.scrollY <= 300; }
       window.addEventListener('scroll', function () {
         if (scrollFrame) return;
         scrollFrame = window.requestAnimationFrame(function () {
           scrollFrame = 0;
-          toTop.classList.toggle('show', window.scrollY > 640);
+          updateToTop();
         });
       }, { passive: true });
+      updateToTop();
 
       var initialHash = decodeURIComponent(window.location.hash.slice(1));
       var hashComposer = studyData.composers.filter(function (composer) { return composerTargetId(composer.short) === initialHash; })[0];
@@ -3396,6 +3410,83 @@ button.dq-item { cursor: pointer; }
       } else if (initialHash === 'performances' || initialHash === 'records') {
         activatePrimaryTab(document.getElementById('tab-performances'));
       }
+
+      /* 뒤로: 사이트 안에서 옮겨 다닌 곳을 한 단계씩 거꾸로 돌아간다(50단계까지).
+         한 단계 = 아래 탭을 바꿈 · 시대/사전/듣기의 고르는 단추를 바꿈 · 링크로 옮겨 감(함께 보기, 검색 결과, 홈 카드, 퀴즈 풀이의 함께 보기 등 navigateStudy).
+         옮기기 직전의 화면(아래 탭, 고른 단추, 펼쳐 둔 줄, 스크롤 위치, 검색어)을 기억했다가 그대로 되돌린다. 검색 결과에서 글로 갔으면 검색 결과로 돌아온다.
+         단계마다 브라우저 기록을 하나씩 쌓아, 휴대폰 뒤로 가기(안드로이드 버튼 · 가장자리 밀기)도 같은 한 단계로 돌아온다.
+         퀴즈 창이 열려 있으면 뒤로 가기는 그 창부터 닫고(퀴즈 쪽 처리), 돌아갈 곳이 없으면 평소처럼 사이트를 나간다. */
+      var backNav = (function () {
+        var MAX = 50, stack = [], st0 = history.state, depth = st0 && typeof st0.cl === 'number' ? st0.cl : 0;
+        var navBack = document.getElementById('nav-back');
+        var chipNavs = [['era-tabs', selectEraCard], ['dictionary-tabs', selectDictionaryCard], ['book-tabs', selectBookCard]];
+        if (!st0) try { history.replaceState({ cl: 0 }, ''); } catch (e) {}
+        function snapshot() {
+          var tab = document.querySelector('.primary-tab[aria-selected="true"]');
+          return {
+            tab: tab ? tab.id : 'tab-home',
+            chips: chipNavs.map(function (c) { var b = document.querySelector('#' + c[0] + ' [aria-selected="true"]'); return b ? b.getAttribute('data-card-name') : null; }),
+            open: Array.prototype.slice.call(document.querySelectorAll('details[open]')),
+            y: window.scrollY,
+            q: studyView.hidden ? '' : studySearch.value.trim()
+          };
+        }
+        function restore(s) {
+          activatePrimaryTab(document.getElementById(s.tab) || document.getElementById('tab-home'));
+          chipNavs.forEach(function (c, i) { if (s.chips[i]) c[1](s.chips[i]); });
+          Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) {
+            var on = s.open.indexOf(d) !== -1;
+            if (d.open !== on) d.open = on;
+          });
+          if (s.q) { studySearch.value = s.q; updateStudySearch(); } else closeStudySearch();
+          window.scrollTo({ top: s.y, behavior: 'instant' });
+          updateToTop();
+        }
+        function update() { navBack.hidden = !stack.length; }
+        function push() {
+          stack.push({ d: ++depth, s: snapshot() });
+          if (stack.length > MAX) stack.shift();
+          try { history.pushState({ cl: depth }, ''); } catch (e) {}
+          update();
+        }
+        window.addEventListener('popstate', function () {
+          var st = history.state;
+          if (st && st.dq) return;
+          var d = st && typeof st.cl === 'number' ? st.cl : 0, prev = depth, snap = null;
+          depth = d;
+          // 퀴즈 창을 닫아 돌아왔거나(같은 단계) 앞으로 가기를 누른 경우는 화면을 그대로 둔다
+          if (d >= prev) { update(); return; }
+          while (stack.length && stack[stack.length - 1].d > d) snap = stack.pop().s;
+          if (snap) restore(snap);
+          // 기억한 화면이 없는 단계(새로 고침 전에 쌓인 기록, 50단계를 넘은 기록)면 사이트를 나간다
+          else if (!stack.length) try { history.go(-(d + 1)); } catch (e) {}
+          update();
+        });
+        // 뒤로 단추는 화면을 바로 되돌리고 브라우저 기록도 한 칸 맞춰 물린다(브라우저가 오래된 기록을 지웠어도 50단계를 다 돌아갈 수 있게)
+        navBack.addEventListener('click', function () {
+          var last = stack.pop();
+          if (!last) return;
+          depth = last.d - 1;
+          update();
+          // 이 누름이 끝난 뒤에 되돌린다(바깥을 누르면 검색 결과를 닫는 처리에 되돌린 검색 결과가 닫히지 않게)
+          window.setTimeout(function () { restore(last.s); }, 0);
+          try { history.back(); } catch (e) {}
+        });
+        // 아래 탭 · 고르는 단추는 원래 동작보다 먼저(capture) 지금 화면을 기억한다. 이미 고른 것을 다시 누르면 단계가 아니다
+        document.querySelector('.primary-tabs').addEventListener('click', function (event) {
+          var tab = event.target.closest('.primary-tab');
+          if (tab && tab.getAttribute('aria-selected') !== 'true') push();
+        }, true);
+        chipNavs.forEach(function (c) {
+          var nav = document.getElementById(c[0]);
+          if (nav) nav.addEventListener('click', function (event) {
+            var chip = event.target.closest('.chip-tab');
+            if (chip && chip.getAttribute('aria-selected') !== 'true') push();
+          }, true);
+        });
+        update();
+        return { push: push };
+      }());
 
       function showToast(message) {
         toast.textContent = message;
