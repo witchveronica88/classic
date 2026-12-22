@@ -503,6 +503,15 @@ details:not([open]) > :not(summary) { display: none; }
 /* 홈: 오늘의 퀴즈 버튼 둘 · 오늘의 시대 · 작곡가 · 음악 */
 #home-view { --stick: 0px; }
 .home-col { display: grid; min-width: 0; gap: 16px; align-content: start; }
+/* 이어서 보기: 홈 퀴즈 버튼 아래, 최근 펼쳐 본 카드 3개(이름 16 + 회색 갈래 14 + 꺾쇠) */
+.recent-card[hidden] { display: none; }
+.recent-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px var(--pad); border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.recent-card .fold-head + .recent-row { border-top: 0; }
+.recent-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.recent-name { font-size: var(--fs-m); line-height: 1.4; overflow-wrap: anywhere; }
+.recent-meta { color: var(--muted); font-size: var(--fs-s); line-height: 1.4; }
+.recent-row svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .recent-row:hover .recent-name { color: var(--accent); } }
 .home-col:empty { display: none; }
 .fold-head .home-eyebrow { margin: 0 0 4px; color: var(--accent); font-size: var(--fs-s); font-weight: 700; line-height: 1.5; }
 .fold-head .home-sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
@@ -1010,6 +1019,17 @@ body.dq-open { overflow: hidden; }
 .dq-ord .on .dq-num { border-color: var(--accent); background: var(--accent); color: var(--card); }
 .dq-yr { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
 .dq-res-t { margin: 8px 0 16px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
+/* 퀴즈 기록 맨 위 최근 7일: 다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리, 오늘은 굵은 글자 */
+.dq-week { margin-bottom: 12px; padding: 12px 16px 16px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-wt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: var(--fs-s); }
+.dq-streak b { color: var(--text); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
+.dq-wk li { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-s); }
+.dq-wk i { display: grid; width: 32px; height: 32px; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; }
+.dq-wk .dq-w-part i { border: 2px solid var(--accent); }
+.dq-wk .dq-w-ok i { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-wk .dq-w-today { color: var(--text); font-weight: 700; }
+.dq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dq-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 .dq-sum div { min-width: 0; padding: 12px 8px; border-left: 1px solid var(--line); text-align: center; }
 .dq-sum div:first-child { border-left: 0; }
@@ -2017,6 +2037,7 @@ button.dq-item { cursor: pointer; }
 
       function goToStudyTarget(kind, value) {
         closeStudySearch();
+        if (recent) recent.add(kind, value);
         if (kind === 'performance') {
           activatePrimaryTab(document.getElementById('tab-performances'));
           return;
@@ -2607,11 +2628,28 @@ button.dq-item { cursor: pointer; }
           }
           return h;
         }
+        /* 최근 7일: 그날 퀴즈를 다 풀었으면 채운 동그라미 + ✓, 조금 풀었으면 테두리만 진하게. 연속은 다 푼 날이 이어진 수(오늘 아직이면 어제까지) */
+        function weekHtml(log) {
+          function cnt(k) { var d = log[k]; return d && Array.isArray(d.a) ? d.a.filter(Boolean).length : 0; }
+          function done(k) { var d = log[k], c = cnt(k); return c > 0 && c >= (d.n || c); }
+          var t = today(), streak = 0, k = done(t) ? t : addDays(t, -1);
+          while (done(k) && streak < LOG_DAYS) { streak++; k = addDays(k, -1); }
+          var cells = '';
+          for (var i = 6; i >= 0; i--) {
+            var dk = addDays(t, -i), p = dk.split('-'), wd = '일월화수목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+            var st = done(dk) ? 'ok' : cnt(dk) ? 'part' : '';
+            cells += '<li class="' + (st ? 'dq-w-' + st : '') + (i ? '' : ' dq-w-today') + '">'
+              + '<i aria-hidden="true">' + (st === 'ok' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '') + '</i>'
+              + '<span aria-hidden="true">' + (i ? wd : '오늘') + '</span><span class="dq-sr">' + (i ? (+p[1]) + '월 ' + (+p[2]) + '일' : '오늘') + ' ' + (st === 'ok' ? '완료' : st ? '일부' : '없음') + '</span></li>';
+          }
+          return '<div class="dq-week"><div class="dq-wt"><span>최근 7일</span><span class="dq-streak">연속 <b>' + streak + '</b>일</span></div><ol class="dq-wk">' + cells + '</ol></div>';
+        }
         function logHtml() {
           var c = counts(), log = load(K.log);
           var days = Object.keys(log).filter(function (k) { return log[k] && Array.isArray(log[k].a) && log[k].a.length; }).sort().reverse();
           var h = '<div class="dq-in">' + head('퀴즈 기록');
           if (!c.nSeen && !days.length) return h + '<p class="dq-empty">기록 없음</p></div>';
+          h += weekHtml(log);
           h += '<div class="dq-sum"><div><b>' + c.nSeen + '</b><span>푼 문제</span></div><div><b>' + c.nRight + '</b><span>맞힌 문제</span></div><div><b>' + c.nWrong + '</b><span>틀린 문제</span></div></div>';
           h += analysisHtml(log, days);
           if (days.length) {
@@ -2866,6 +2904,108 @@ button.dq-item { cursor: pointer; }
         menu: function () { return document.querySelector('#home-cards .dq-menu'); }
       });
 
+      /* ---------- 이어서 보기 ----------
+         펼쳐 본 카드(검색 · 링크 · 퀴즈로 간 것 포함) 최근 3개를 이 기기에만 기억하고 홈 퀴즈 버튼 아래에 보여 준다.
+         cfg.prefix: 저장 이름 앞부분, cfg.norm(kind, value): 기억할 카드면 {kind, value, name, meta}, 아니면 null,
+         cfg.fromCard(details): 펼친 줄이 기억할 카드면 [kind, value]. 줄은 data-link-kind라 누르면 사이트의 링크 이동을 그대로 쓴다. */
+      function makeRecent(cfg) {
+        var KEY = cfg.prefix + '-recent-v1', SHOW = 3, KEEP = 10, mem = null;
+        function load() {
+          if (mem) return mem;
+          try {
+            var v = JSON.parse(localStorage.getItem(KEY) || '[]');
+            mem = Array.isArray(v) ? v.filter(function (r) { return r && typeof r.kind === 'string' && typeof r.value === 'string'; }) : [];
+          } catch (e) { mem = []; }
+          return mem;
+        }
+        function add(kind, value) {
+          var n = kind && value ? cfg.norm(kind, String(value)) : null;
+          if (!n) return;
+          mem = [{ kind: n.kind, value: n.value }].concat(load().filter(function (r) { return r.kind !== n.kind || r.value !== n.value; })).slice(0, KEEP);
+          try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+          render();
+        }
+        function render() {
+          var box = document.getElementById('recent-card');
+          if (!box) return;
+          var rows = [], seen = {};
+          load().forEach(function (r) {
+            if (rows.length >= SHOW) return;
+            var n = cfg.norm(r.kind, r.value);
+            if (n && !seen[n.kind + '|' + n.value]) { seen[n.kind + '|' + n.value] = 1; rows.push(n); }
+          });
+          box.textContent = '';
+          box.hidden = !rows.length;
+          if (!rows.length) return;
+          var head = document.createElement('div');
+          head.className = 'fold-head';
+          head.innerHTML = '<div class="fold-title"><h3>이어서 보기</h3></div>';
+          box.appendChild(head);
+          rows.forEach(function (n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'recent-row';
+            b.setAttribute('data-link-kind', n.kind);
+            b.setAttribute('data-link-value', n.value);
+            var copy = document.createElement('span');
+            copy.className = 'recent-copy';
+            var name = document.createElement('span');
+            name.className = 'recent-name';
+            name.textContent = n.name;
+            var meta = document.createElement('span');
+            meta.className = 'recent-meta';
+            meta.textContent = n.meta;
+            copy.appendChild(name);
+            copy.appendChild(meta);
+            b.appendChild(copy);
+            b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>');
+            box.appendChild(b);
+          });
+        }
+        function card() {
+          var s = document.createElement('section');
+          s.className = 'fold-card recent-card';
+          s.id = 'recent-card';
+          s.hidden = true;
+          s.setAttribute('aria-label', '이어서 보기');
+          return s;
+        }
+        // 접힌 카드 제목을 눌러 펼칠 때 기억한다(누르는 순간에는 아직 닫혀 있다)
+        document.addEventListener('click', function (event) {
+          var summary = event.target.closest ? event.target.closest('summary') : null;
+          var d = summary && summary.parentElement;
+          if (!d || d.open) return;
+          var r = cfg.fromCard(d);
+          if (r) add(r[0], r[1]);
+        }, true);
+        return { add: add, render: render, card: card };
+      }
+      var recent = makeRecent({
+        prefix: 'classic',
+        norm: function (kind, value) {
+          if (kind === 'composer' || kind === 'work') {
+            var c = findComposer(value.split('::')[0]);
+            return c ? { kind: 'composer', value: c.short, name: c.full.split('(')[0].trim(), meta: '작곡가 · ' + c.era.replace(/ · /g, '·') } : null;
+          }
+          if (kind === 'term') {
+            var t = studyData.terms.filter(function (x) { return x.name === value; })[0];
+            if (!t) return null;
+            kind = 'dictionary-item';
+            value = dictionaryCategoryForTerm(t.category) + '::' + t.name;
+          }
+          if (kind === 'dictionary-item') {
+            var parts = value.split('::'), name = parts.slice(1).join('::');
+            return parts.length > 1 && findDictionaryCard(name, parts[0]) ? { kind: kind, value: value, name: name, meta: '사전 · ' + parts[0] } : null;
+          }
+          return null;
+        },
+        fromCard: function (d) {
+          if (d.hasAttribute('data-composer-card')) return ['composer', d.getAttribute('data-composer-card')];
+          if (d.hasAttribute('data-dictionary-card') && d.getAttribute('data-category')) return ['dictionary-item', d.getAttribute('data-category') + '::' + d.getAttribute('data-dictionary-card')];
+          return null;
+        }
+      });
+
       // 홈: 맨 위 오늘의 퀴즈 버튼 둘, 한국 날짜로 오늘의 시대 · 작곡가 · 음악을 고른다. 같은 날에는 늘 같은 것이 나온다.
       var homeDate = '';
 
@@ -2978,6 +3118,8 @@ button.dq-item { cursor: pointer; }
         var quizMenu = createElement('div', 'dq-menu');
         quizMenu.innerHTML = dailyQuiz.menuHtml();
         eraColumn.appendChild(quizMenu);
+        eraColumn.appendChild(recent.card());
+        recent.render();
         if (studyData.eras.length) eraColumn.appendChild(createHomeEraCard(studyData.eras[day % studyData.eras.length]));
         if (studyData.composers.length) cards.appendChild(createHomeComposerCard(studyData.composers[rotateIndex(day, studyData.composers.length)]));
         // 오늘의 음악은 난처한 클래식 클래식 권(비틀스 권 제외)의 핵심 곡에서 고른다
