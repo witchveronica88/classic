@@ -27,14 +27,16 @@
   --accent-soft: #F3E3E6;
   --star: #B7791F;
   --shadow: 0 6px 20px rgba(31, 27, 24, .12);
-  --radius: 16px;
+  --radius: 12px;
   --rule: #CDBFAE;
-  --pad: 20px;
-  /* 글자 크기는 네 단계만 쓴다 (모든 저장소 공통 디자인 규칙) */
-  --fs-xl: 24px; /* 큰 숫자(날짜 · 통계) */
+  --pad: 16px;
+  /* 글자 크기는 여섯 단계만 쓴다 (모든 저장소 공통 디자인 규칙) */
+  --fs-xl: 20px; /* 화면 제목 · 큰 숫자(날짜 · 통계) */
   --fs-l: 18px;  /* 카드 제목, 소제목(섹션 제목), 맨 위 앱 이름 */
   --fs-m: 16px;  /* 본문, 입력창 */
   --fs-s: 14px;  /* 보조 글(설명, 메모, 표, 탭) */
+  --fs-xs: 12px; /* 아주 작은 글(그래프 안 숫자, 작은 표시 · 배지). 본문 · 설명에는 안 씀 */
+  --fs-xxs: 10px; /* 아주 작은 덧붙임(단위 · 각주처럼 꼭 읽지 않아도 되는 글). 버튼 글자에는 안 씀 */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -152,8 +154,8 @@ button { cursor: pointer; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 6px 4px;
+  gap: 4px;
+  padding: 4px;
   border: 0;
   background: none;
   color: var(--muted);
@@ -284,7 +286,7 @@ summary::after {   /* 펼침 표시: ＋, 펼치면 － */
   content: "";
   width: 11px;
   height: 11px;
-  margin-right: 2px;
+  margin-right: 4px;
   background: linear-gradient(var(--muted), var(--muted)) center / 11px 1.5px no-repeat,
               linear-gradient(var(--muted), var(--muted)) center / 1.5px 11px no-repeat;
   transition: background-size .16s ease;
@@ -407,7 +409,7 @@ details:not([open]) > :not(summary) { display: none; }
 .record-group + .record-group { margin-top: 32px; }
 .group-empty {
   margin: 0;
-  padding: 20px 16px;
+  padding: 24px 16px;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   color: var(--muted);
@@ -430,8 +432,8 @@ details:not([open]) > :not(summary) { display: none; }
 .chip-tabs::-webkit-scrollbar { display: none; }
 .chip-tab {
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
@@ -516,7 +518,7 @@ details:not([open]) > :not(summary) { display: none; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px var(--pad);
+  padding: 12px var(--pad);
   border: 0;
   border-top: 1px solid var(--line);
   background: var(--card);
@@ -532,13 +534,13 @@ details:not([open]) > :not(summary) { display: none; }
 a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 카드 머리: 시대 · 사전 카드의 제목 줄 (공연 카드의 record-top에 해당) */
 .fold-head { padding: var(--pad); border-bottom: 1px solid var(--line); }
-.fold-title { display: flex; align-items: baseline; gap: 10px; }
+.fold-title { display: flex; align-items: baseline; gap: 8px; }
 .fold-title h3 { min-width: 0; margin: 0; font-size: var(--fs-l); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
 .fold-head p { margin: 8px 0 0; line-height: 1.7; }
 .era-index { color: var(--accent); font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; }
 .card-badge {
   margin-left: auto;
-  padding: 2px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--subtle);
   color: var(--muted);
@@ -559,13 +561,13 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .fold-list { padding: 0 var(--pad) 8px; }
 .fold-intro { margin: 8px 0; color: var(--muted); line-height: 1.7; }
 .fold-card .detail-body > ul,
-.study-card-body ul { margin: 0; padding-left: 18px; color: var(--text); }
+.study-card-body ul { margin: 0; padding-left: 16px; color: var(--text); }
 .fold-card .detail-body > ul li::marker,
 .study-card-body li::marker { color: var(--accent); }
 .listen-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 .listen-link::after { content: " ↗"; font-weight: 400; }
 /* 먼저 들어 볼 곡: 곡 이름 아래에 왜 먼저 듣는지 한 줄 */
-.listen-why { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; line-height: 1.6; }
+.listen-why { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; line-height: 1.6; }
 .dot-list { margin-top: 4px; }
 .dot-list > * { display: inline; }
 .dot-list .study-link { display: inline; min-height: 0; padding: 0; font-size: var(--fs-m); font-weight: 400; }
@@ -593,13 +595,13 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .study-card-body h4:not(.section-label) { margin: 24px 0 8px; font-size: var(--fs-m); font-weight: 700; line-height: 1.35; }
 .study-card-body ul.work-list,
 .study-card-body ul.life-list { padding: 0; list-style: none; }
-.work-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.work-row { padding: 12px 0; border-top: 1px solid var(--line); }
 .work-row:first-child { border-top: 0; padding-top: 0; }
 .study-card-body .work-row + .work-row { margin-top: 0; }
 .work-title { display: block; font-weight: 700; }
-.work-note { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-s); }
+.work-note { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); }
 .work-row.work-highlight .work-title { color: var(--accent); }
-.life-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.life-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .life-year { color: var(--muted); font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; }
 .related-block {
   margin-top: 24px;
@@ -652,7 +654,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   position: relative;
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
-  gap: 20px;
+  gap: 24px;
   align-items: start;
   padding: 8px 0;
   font-size: var(--fs-m);
@@ -664,7 +666,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 74px;
+  left: 76px;
   width: 1px;
   background: var(--line);
 }
@@ -672,7 +674,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   content: "";
   position: absolute;
   top: 18px;
-  left: 71px;
+  left: 73px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -695,7 +697,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .term-definition { margin: 0; color: var(--text); font-weight: 700; }
 .term-detail { margin: 8px 0 0; color: var(--text); }
 .term-listen { margin-top: 12px; }
-.term-listen .section-label { margin: 0 0 2px; }
+.term-listen .section-label { margin: 0 0 4px; }
 .term-listen p { margin: 0; }
 .fold-text { margin: 12px 0 0; }
 .fold-text:first-child,
@@ -726,7 +728,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .record > details > summary,
 .fold-card > details > summary {
   min-height: 52px;
-  padding: 14px var(--pad);
+  padding: 12px var(--pad);
   color: var(--text);
   font-size: var(--fs-m);
   font-weight: 700;
@@ -750,9 +752,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .piece-copy p,
 .soloist-info p { color: var(--text); line-height: 1.7; }
 /* 펼친 줄의 제목은 내용을 읽는 동안 위에 붙어 있다.
-   공부 화면은 탭 줄(56px) 아래, 안쪽 항목은 바깥 제목 줄(52px) 아래에 붙는다. */
+   공부 화면은 탭 줄(60px) 아래, 안쪽 항목은 바깥 제목 줄(52px) 아래에 붙는다. */
 #performance-view { --stick: 0px; }
-#study-view { --stick: 56px; }
+#study-view { --stick: 60px; }
 .record > details[open] > summary,
 .fold-card > details[open] > summary {
   position: sticky;
@@ -782,7 +784,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .nested-composer > .study-card-body,
 .term-row > .term-body {
   margin: 4px 0 8px;
-  padding: 8px 0 8px 14px;
+  padding: 8px 0 8px 16px;
   border-left: 2px solid var(--line);
 }
 /* 사전 카드에 바로 나오는 용어 줄은 카드의 첫 단계라서 바깥 줄과 같은 모양:
@@ -810,7 +812,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 요약 칸을 누르면 같은 카드 안에 목록이 펼쳐진다. 고른 칸은 아래 컬러바로 표시한다. */
 .stat {
   min-width: 0;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border: 0;
   border-left: 1px solid var(--line);
   background: transparent;
@@ -847,9 +849,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .stat-empty { margin: 0; padding: 16px var(--pad); color: var(--muted); }
 .stat:first-child { border-left: 0; }
 .stat strong { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.stat strong small { margin-left: 2px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
-.stat span { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-s); }
-.record-rating { display: inline-block; margin: 0 0 8px 6px; color: var(--star); font-size: var(--fs-s); letter-spacing: 1px; vertical-align: top; line-height: 24px; }
+.stat strong small { margin-left: 4px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
+.stat span { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); }
+.record-rating { display: inline-block; margin: 0 0 8px 8px; color: var(--star); font-size: var(--fs-s); letter-spacing: 1px; vertical-align: top; line-height: 24px; }
 .note-detail .detail-body { padding-top: 12px; }
 /* 감상 노트는 손글씨체로 보여 준다. 내용은 index.html에 직접 적는다(README 참고) */
 .note-text { margin: 0; font-family: "NanumBarunpen", "Pretendard", sans-serif; font-size: var(--fs-l); line-height: 1.6; white-space: pre-line; }
@@ -874,7 +876,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .search-result.is-active { background: var(--accent-soft); }
 .search-result mark { background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 72px; }
-.composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 124px; }
+.composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 128px; }
 .records > .record { scroll-margin-top: 16px; }
 .record > details,
 .fold-card > details { scroll-margin-top: var(--stick); }
@@ -901,7 +903,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 440px) {
-  .stat { padding: 12px 14px; }
+  .stat { padding: 12px; }
   .record-top { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
   .date-block { padding-right: 12px; }
 }
