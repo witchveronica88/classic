@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F3F0EB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="클래식 공연 기록과 시대 · 작곡가 · 연표 · 사전으로 정리한 클래식 공부 노트">
+  <meta name="description" content="클래식 공연 기록과 시대 · 작곡가 · 연대기 · 사전으로 정리한 클래식 공부 노트">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,6 +30,8 @@
   --shadow: 0 6px 20px rgba(31, 27, 24, .12);
   --radius: 12px;
   --rule: #CDBFAE;
+  --on-photo: #FFFFFF;
+  --photo-shade: rgba(0, 0, 0, .55);
   --pad: 16px;
   /* 글자 크기는 여섯 단계만 쓴다 (모든 저장소 공통 디자인 규칙) */
   --fs-xl: 20px; /* 화면 제목 · 큰 숫자(날짜 · 통계) */
@@ -156,12 +158,13 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 4px;
+  padding: 4px 0;
   border: 0;
   background: none;
   color: var(--muted);
   font-size: var(--fs-s);
   font-weight: 700;
+  line-height: 1.25;
 }
 .primary-tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .primary-tab[aria-selected="true"] { color: var(--accent); }
@@ -245,8 +248,6 @@ button { cursor: pointer; }
 .program-credits { margin: 0; }
 .record > details,
 .fold-card > details { border-top: 0; }
-.record-top + details > summary,
-.fold-head + details > summary { border-top: 0; }
 .program-detail .detail-body { padding-top: 12px; }
 .program-detail .composer-link { margin-top: 4px; font-size: var(--fs-s); }
 .program-detail .composer-link::after { content: " →"; }
@@ -314,6 +315,8 @@ details:not([open]) > :not(summary) { display: none; }
 .piece-credit { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
 .record > details > summary,
 .fold-card > details > summary { border-top: 1px solid var(--line); background: var(--card); }
+.record > .record-top + details > summary,
+.fold-card > .fold-head + details > summary { border-top: 0; }
 .detail-body { padding: 0 16px 16px; }
 .info-detail > summary { padding-left: 0; padding-right: 0; }
 .info-section { padding-top: 16px; }
@@ -360,8 +363,8 @@ details:not([open]) > :not(summary) { display: none; }
 .study-search-wrap { position: relative; z-index: 5; margin: 0 0 16px; }
 .study-search {
   width: 100%;
-  min-height: 48px;
-  padding: 8px 16px 8px 42px;
+  min-height: 44px;
+  padding: 8px 16px 8px 40px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   outline: 0;
@@ -370,7 +373,7 @@ details:not([open]) > :not(summary) { display: none; }
   font-size: var(--fs-m);
 }
 .study-search::placeholder { color: var(--muted); }
-.search-icon { position: absolute; top: 14px; left: 14px; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.search-icon { position: absolute; top: 12px; left: 12px; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
 .study-search:focus { border-color: var(--accent); }
 .search-results {
   position: absolute;
@@ -471,11 +474,10 @@ details:not([open]) > :not(summary) { display: none; }
 .detail-body > .book-links { margin: 4px 0; }
 .book-links a { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; color: var(--accent); text-decoration: none; }
 .book-links a::after { content: "↗"; }
-/* 시대 대표 그림: 카드 맨 위에 16:9로 깔고, 아래에 작품 이름 */
-.era-figure { margin: 0; }
+/* 시대 대표 그림: 카드 맨 위에 16:9로 깔고, 그림 아래쪽을 어둡게 해 흰 글자로 작품 이름 */
+.era-figure { position: relative; margin: 0; }
 .era-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--subtle); }
-.era-figure figcaption { padding: 8px var(--pad) 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
-.era-figure + .fold-head { padding-top: 12px; }
+.era-figure figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 32px var(--pad) 12px; background: linear-gradient(transparent, var(--photo-shade)); color: var(--on-photo); font-size: var(--fs-s); font-weight: 700; line-height: 1.4; }
 /* 작곡가 사진: 줄에는 작은 동그라미, 펼치면 큰 사진 */
 .composer-avatar {
   grid-area: photo;
@@ -508,13 +510,14 @@ details:not([open]) > :not(summary) { display: none; }
 .recent-row svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .recent-row:hover .recent-name { color: var(--accent); } }
 .home-col:empty { display: none; }
-.fold-head .home-eyebrow { margin: 0 0 4px; color: var(--accent); font-size: var(--fs-s); font-weight: 700; line-height: 1.5; }
-.fold-head .home-sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
-.home-composer-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 16px; align-items: center; }
-.home-composer-head > img { width: 88px; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--subtle); object-fit: cover; }
-.home-composer-head.no-photo { grid-template-columns: minmax(0, 1fr); }
-.home-composer-copy { min-width: 0; }
-.fold-head .home-summary { grid-column: 1 / -1; margin: 12px 0 0; }
+/* 홈 카드(아트 · 역사와 같은 차례): 머리(오늘의 ○○ + 배지) → 사진 → 글 → 맨 아래 '○○ 보기 →' 줄 */
+.home-body { padding: var(--pad); }
+.home-top { display: flex; align-items: center; gap: 16px; }
+.home-top > div { flex: 1 1 0; min-width: 0; }
+.home-thumb { flex: 0 0 auto; width: 88px; height: 110px; border-radius: 8px; background: var(--subtle); object-fit: cover; }
+.home-title { display: block; font-size: var(--fs-m); font-weight: 700; }
+.home-meta { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-s); }
+.home-body p { margin: 12px 0 0; }
 .home-link {
   display: flex;
   width: 100%;
@@ -533,18 +536,17 @@ details:not([open]) > :not(summary) { display: none; }
   text-align: left;
   text-decoration: none;
 }
-.fold-head + .home-link { border-top: 0; }
 .home-link::after { content: "→"; color: var(--muted); font-weight: 400; }
 a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 카드 머리: 시대 · 사전 카드의 제목 줄 (공연 카드의 record-top에 해당) */
 .fold-head { padding: var(--pad); border-bottom: 1px solid var(--line); }
-.fold-title { display: flex; align-items: baseline; gap: 8px; }
+.fold-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .fold-title h3 { min-width: 0; margin: 0; font-size: var(--fs-l); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
-.fold-head p { margin: 8px 0 0; line-height: 1.7; }
-.era-index { color: var(--accent); font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; }
+.fold-head p { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-s); }
 .card-badge {
+  flex: 0 0 auto;
   margin-left: auto;
-  padding: 4px 12px;
+  padding: 0 8px;
   border-radius: 999px;
   background: var(--subtle);
   color: var(--muted);
@@ -958,7 +960,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 
 /* 오늘의 퀴즈: 홈 맨 위 반씩 나눈 버튼 둘(오늘의 퀴즈 · 퀴즈 기록)과, 누르면 여는 전체 화면 창(하루 5문제 / 퀴즈 기록) */
 .dq-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.dq-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
+.dq-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
 .dq-btn svg { flex: none; color: var(--muted); }
 .dq-btn.dq-go { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
 .dq-btn.dq-go svg, .dq-btn.dq-done svg { color: var(--accent); }
@@ -974,7 +976,7 @@ body.dq-open { overflow: hidden; }
 .dq-title { flex: 1; min-width: 0; font-size: var(--fs-l); font-weight: 700; }
 .dq-count { color: var(--muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
 .dq-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.dq-card { padding: var(--pad); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); line-height: 1.7; }
+.dq-card { padding: var(--pad); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); line-height: 1.7; }
 .dq-tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: var(--fs-s); font-weight: 700; }
 .dq-ask { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-s); }
 .dq-sent { margin: 0 0 16px; font-size: var(--fs-m); line-height: 1.9; }
@@ -1022,7 +1024,7 @@ body.dq-open { overflow: hidden; }
 .dq-yr { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
 .dq-res-t { margin: 8px 0 16px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
 /* 퀴즈 기록 맨 위 최근 7일: 다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리, 오늘은 굵은 글자 */
-.dq-week { margin-bottom: 12px; padding: 12px 16px 16px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-week { margin-bottom: 12px; padding: 12px 16px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-wt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: var(--fs-s); }
 .dq-streak b { color: var(--text); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
 .dq-wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -1032,14 +1034,14 @@ body.dq-open { overflow: hidden; }
 .dq-wk .dq-w-ok i { border-color: var(--accent); background: var(--accent); color: var(--card); }
 .dq-wk .dq-w-today { color: var(--text); font-weight: 700; }
 .dq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.dq-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-sum div { min-width: 0; padding: 12px 8px; border-left: 1px solid var(--line); text-align: center; }
 .dq-sum div:first-child { border-left: 0; }
 .dq-sum b { display: block; font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
 .dq-sum span { color: var(--muted); font-size: var(--fs-s); }
 .dq-h { margin: 24px 0 8px; font-size: var(--fs-m); font-weight: 700; }
 .dq-empty { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-s); }
-.dq-list { overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.dq-list { overflow: hidden; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-day, .dq-item { display: flex; gap: 12px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-s); line-height: 1.6; text-align: left; }
 .dq-list > :first-child, .dq-items > :first-child { border-top: 0; }
 .dq-day { align-items: center; min-height: 48px; cursor: pointer; }
@@ -1077,6 +1079,11 @@ button.dq-item { cursor: pointer; }
     <div class="brand-row">
       <div class="brand"><h1>클래식</h1></div>
     </div>
+    <div class="study-search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input class="study-search" id="study-search" type="search" inputmode="search" autocomplete="off" aria-label="시대, 작곡가, 대표곡, 음악사 연대기, 사전 항목, 듣기 곡, 공연 기록 통합 검색" aria-controls="study-search-results" aria-expanded="false" placeholder="작곡가 · 작품 · 용어 · 기록 검색">
+      <div class="search-results" id="study-search-results" role="listbox" hidden></div>
+    </div>
     <nav class="tab-bar" id="tab-bar" aria-label="클래식 기록 메뉴">
       <div class="primary-tabs" role="tablist">
         <button class="primary-tab" id="tab-home" type="button" role="tab" aria-controls="home-view" aria-selected="true" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>홈</span></button>
@@ -1088,7 +1095,6 @@ button.dq-item { cursor: pointer; }
     </nav>
 
     <section class="view-panel" id="home-view" role="tabpanel" aria-labelledby="tab-home">
-      <div class="group-head home-date"><h2 id="home-date"></h2></div>
       <div class="study-cards" id="home-cards"></div>
     </section>
 
@@ -1326,12 +1332,6 @@ button.dq-item { cursor: pointer; }
     </section>
 
     <section class="view-panel" id="study-view" hidden>
-      <div class="study-search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-        <input class="study-search" id="study-search" type="search" inputmode="search" autocomplete="off" aria-label="시대, 작곡가, 대표곡, 음악사 연표, 사전 항목, 듣기 곡, 공연 기록 통합 검색" aria-controls="study-search-results" aria-expanded="false" placeholder="클래식 공부 전체 검색">
-        <div class="search-results" id="study-search-results" role="listbox" hidden></div>
-      </div>
-
       <section class="study-panel" id="study-eras" role="tabpanel" aria-labelledby="tab-eras" data-study-panel="eras">
         <nav class="chip-tabs" id="era-tabs" role="tablist" aria-label="시대"></nav>
         <div class="study-cards" id="era-overviews"></div>
@@ -1529,10 +1529,9 @@ button.dq-item { cursor: pointer; }
       }
 
       // 시대 · 사전 카드는 공연 기록 카드와 같은 구조다: 카드 머리 + ＋ 줄, 펼치면 안쪽에 또 ＋ 줄.
-      function createFoldHead(title, badge, text, index) {
+      function createFoldHead(title, badge, text) {
         var head = createElement('div', 'fold-head');
         var titleRow = createElement('div', 'fold-title');
-        if (index) titleRow.appendChild(createElement('span', 'era-index', index));
         titleRow.appendChild(createElement('h3', '', title));
         if (badge) titleRow.appendChild(createElement('span', 'card-badge', badge));
         head.appendChild(titleRow);
@@ -1633,7 +1632,7 @@ button.dq-item { cursor: pointer; }
           group.setAttribute('data-era-card', era.name);
           var eraFigure = createEraFigure(era);
           if (eraFigure) group.appendChild(eraFigure);
-          group.appendChild(createFoldHead(era.name, era.years, era.summary, String(eraIndex + 1).padStart(2, '0')));
+          group.appendChild(createFoldHead(era.name, era.years, era.summary));
 
           if (era.background && era.background.length) {
             var background = createFoldSection('시대 배경', '');
@@ -1666,7 +1665,7 @@ button.dq-item { cursor: pointer; }
 
           var eraEvents = studyData.timeline.filter(function (event) { return event[2] === era.name; });
           if (eraEvents.length) {
-            var timeline = createFoldSection('음악사 연표', eraEvents.length + '개');
+            var timeline = createFoldSection('음악사 연대기', eraEvents.length + '개');
             timeline.section.setAttribute('data-era-timeline', era.name);
             var timelineList = createElement('div', 'timeline-list');
             eraEvents.forEach(function (event) {
@@ -2173,11 +2172,11 @@ button.dq-item { cursor: pointer; }
           if (!events.length) return;
           entries.push({
             kind: 'era-timeline',
-            type: '연표',
-            title: era.name + ' 연표',
+            type: '연대기',
+            title: era.name + ' 연대기',
             subtitle: events[0][0] + '–' + events[events.length - 1][0] + ' · ' + events.length + '개 사건',
             value: era.name,
-            search: ['음악사 연표', era.name].concat(events.reduce(function (all, item) { return all.concat(item.slice(0, 2)); }, [])).join(' ')
+            search: ['음악사 연대기 연표', era.name].concat(events.reduce(function (all, item) { return all.concat(item.slice(0, 2)); }, [])).join(' ')
           });
         });
         entries.push({
@@ -2359,7 +2358,7 @@ button.dq-item { cursor: pointer; }
         }).slice(0, 20);
 
         if (!matches.length) {
-          studySearchResults.appendChild(createElement('p', 'search-empty', '찾는 내용이 없습니다.'));
+          studySearchResults.appendChild(createElement('p', 'search-empty', '찾는 내용이 없다'));
         } else {
           matches.forEach(function (result, resultIndex) {
             var entry = result.entry;
@@ -3256,26 +3255,24 @@ button.dq-item { cursor: pointer; }
         return button;
       }
 
-      function createHomeHead(eyebrow, title, badge) {
-        var head = createElement('div', 'fold-head');
-        head.appendChild(createElement('p', 'home-eyebrow', eyebrow));
-        var titleRow = createElement('div', 'fold-title');
-        titleRow.appendChild(createElement('h3', '', title));
-        if (badge) titleRow.appendChild(createElement('span', 'card-badge', badge));
-        head.appendChild(titleRow);
-        return head;
+      // 홈 카드 = 머리('오늘의 ○○' + 배지) + 글(이름 굵게 · 회색 한 줄 · 설명) + ＋ 줄 · '보기' 줄. 아트 · 역사와 같은 차례다.
+      function createHomeBody(title, meta, text) {
+        var body = createElement('div', 'home-body');
+        body.appendChild(createElement('strong', 'home-title', title));
+        if (meta) body.appendChild(createElement('span', 'home-meta', meta));
+        if (text) body.appendChild(createElement('p', '', text));
+        return body;
       }
 
       function createHomeEraCard(era) {
         var card = createElement('section', 'fold-card home-card');
+        card.appendChild(createFoldHead('오늘의 시대', era.years, ''));
         var figure = createEraFigure(era);
         if (figure) {
           figure.querySelector('img').loading = 'eager';
           card.appendChild(figure);
         }
-        var head = createHomeHead('오늘의 시대', era.name, era.years);
-        head.appendChild(createElement('p', '', era.summary));
-        card.appendChild(head);
+        card.appendChild(createHomeBody(era.name, '', era.summary));
         var items = listenItemsOf(era);
         var listen = createFoldSection('먼저 들어 볼 곡', items.length + '곡');
         listen.body.appendChild(createListenList(items));
@@ -3286,21 +3283,22 @@ button.dq-item { cursor: pointer; }
 
       function createHomeComposerCard(composer) {
         var card = createElement('section', 'fold-card home-card');
-        var head = createElement('div', 'fold-head home-composer-head');
-        var photo = createComposerImage(composer, '', 88);
+        var origin = composer.full.match(/\), (\d{4}(?:경)?–(?:\d{4})?), (.+)$/);
+        card.appendChild(createFoldHead('오늘의 작곡가', origin ? origin[1] : '', ''));
+        var body = createElement('div', 'home-body');
+        var top = createElement('div', 'home-top');
+        var photo = createComposerImage(composer, 'home-thumb', 88);
         if (photo) {
           photo.loading = 'eager';
-          head.appendChild(photo);
-        } else {
-          head.classList.add('no-photo');
+          top.appendChild(photo);
         }
-        var copy = createHomeHead('오늘의 작곡가', composer.full.split('(')[0], '');
-        copy.className = 'home-composer-copy';
-        var origin = composer.full.match(/\), (\d{4}(?:경)?–(?:\d{4})?), (.+)$/);
-        copy.appendChild(createElement('p', 'home-sub', (origin ? origin[1] + ' · ' + origin[2] + ' · ' : '') + composer.era));
-        head.appendChild(copy);
-        head.appendChild(createElement('p', 'home-summary', composer.summary));
-        card.appendChild(head);
+        var copy = createElement('div');
+        copy.appendChild(createElement('strong', 'home-title', composer.full.split('(')[0]));
+        copy.appendChild(createElement('span', 'home-meta', (origin ? origin[2] + ' · ' : '') + composer.era));
+        top.appendChild(copy);
+        body.appendChild(top);
+        body.appendChild(createElement('p', '', composer.summary));
+        card.appendChild(body);
         var points = createFoldSection('듣기 포인트', composer.listening.length + '가지');
         appendList(points.body, composer.listening);
         card.appendChild(points.section);
@@ -3310,9 +3308,8 @@ button.dq-item { cursor: pointer; }
 
       function createHomeMusicCard(pick) {
         var card = createElement('section', 'fold-card home-card');
-        var head = createHomeHead('오늘의 음악', trackTitle(pick.track), pick.book.number + '권');
-        head.appendChild(createElement('p', 'home-sub', '난처한 클래식 ' + pick.book.number + '권 ' + pick.book.name + ' · ' + pick.track.label + (pick.track.page ? ' · ' + pick.track.page : '')));
-        card.appendChild(head);
+        card.appendChild(createFoldHead('오늘의 음악', pick.book.number + '권', ''));
+        card.appendChild(createHomeBody(trackTitle(pick.track), '난처한 클래식 ' + pick.book.number + '권 ' + pick.book.name + ' · ' + pick.track.label + (pick.track.page ? ' · ' + pick.track.page : ''), ''));
         card.appendChild(createExternalLink('home-link', '유튜브에서 듣기', pick.track.url));
         var trackIndex = -1;
         pick.book.tracks.forEach(function (track, index) { if (trackIndex === -1 && track.no === pick.track.no) trackIndex = index; });
@@ -3322,11 +3319,10 @@ button.dq-item { cursor: pointer; }
 
       function createHomeRecordCard(record) {
         var card = createElement('section', 'fold-card home-card');
-        var head = createHomeHead('다가오는 공연', record.querySelector('h3').textContent.trim(), record.querySelector('.status').textContent);
-        var dateLabel = record.querySelector('.date-block').getAttribute('aria-label') || record.getAttribute('data-date');
+        var day = record.getAttribute('data-date').split('-').map(Number);
+        card.appendChild(createFoldHead('다가오는 공연', day[1] + '월 ' + day[2] + '일', ''));
         var place = record.querySelector('.place');
-        head.appendChild(createElement('p', 'home-sub', dateLabel + (place ? ' · ' + place.textContent.trim() : '')));
-        card.appendChild(head);
+        card.appendChild(createHomeBody(record.querySelector('h3').textContent.trim(), place ? place.textContent.trim() : '', ''));
         card.appendChild(createHomeLink('공연 기록 보기', 'record', recordKey(record)));
         return card;
       }
@@ -3336,7 +3332,6 @@ button.dq-item { cursor: pointer; }
         var parts = today.split('-').map(Number);
         var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
         var day = Math.floor(date.getTime() / 86400000);
-        document.getElementById('home-date').textContent = parts[1] + '월 ' + parts[2] + '일 ' + '일월화수목금토'.charAt(date.getUTCDay()) + '요일';
         // 넓은 화면에서는 시대 카드(그림)를 왼쪽 칸에, 나머지 카드를 오른쪽 칸에 쌓는다. 좁은 화면에서는 두 칸이 위아래로 이어진다.
         var homeCards = document.getElementById('home-cards');
         homeCards.textContent = '';
@@ -3489,7 +3484,6 @@ button.dq-item { cursor: pointer; }
       document.addEventListener('keydown', function (event) {
         if (event.key !== '/' || event.target.closest('input, textarea')) return;
         event.preventDefault();
-        if (studyView.hidden) activateStudySection('eras');
         studySearch.focus();
       });
       document.addEventListener('click', function (event) {
@@ -3497,6 +3491,11 @@ button.dq-item { cursor: pointer; }
           studySearchResults.hidden = true;
           studySearch.setAttribute('aria-expanded', 'false');
         }
+      });
+
+      studySearchResults.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-link-kind]');
+        if (link) navigateStudy(link.getAttribute('data-link-kind'), link.getAttribute('data-link-value'));
       });
 
       studyView.addEventListener('click', function (event) {
@@ -3834,7 +3833,7 @@ button.dq-item { cursor: pointer; }
             chips: chipNavs.map(function (c) { var b = document.querySelector('#' + c[0] + ' [aria-selected="true"]'); return b ? b.getAttribute('data-card-name') : null; }),
             open: Array.prototype.slice.call(document.querySelectorAll('details[open]')),
             y: window.scrollY,
-            q: studyView.hidden ? '' : studySearch.value.trim()
+            q: studySearch.value.trim()
           };
         }
         function restore(s) {
