@@ -2,6 +2,9 @@
 
 쓰는 법:
     python3 tools/import-nanclassic.py 난처한클래식.html listening-data.js
+    python3 tools/import-nanclassic.py --update listening-data.js
+
+둘째는 원본 HTML 없이, 아래 LINKS(바꾼 영상 주소) · TRACK_COMPOSERS(곡마다 작곡가)만 지금 파일에 다시 적용한다.
 
 입력 HTML은 난톡 게시판에서 모은 '난처한 클래식 · 수록 음악 듣기' 페이지다.
 권(section) 안에 중요곡 모음(.comp)과 스피커 번호별 글(.row)이 들어 있다.
@@ -24,6 +27,126 @@ BOOK_COMPOSERS = {
     9: ['드뷔시'],
     10: [],
 }
+
+# 여러 작곡가를 다루는 권에서, 원글 곡 이름에 작곡가가 없는 곡의 작곡가. 권 번호 -> {작곡가: 스피커 번호들}
+TRACK_COMPOSERS = {
+    5: {
+        '쇼팽': '2-4 7-9 17-22 24-25 32 38-39 46-50 57 72',
+        '리스트': '5 11-12 14 26 33-35 41-45 54-56 60-64',
+        '베를리오즈': '29',
+        '존 윌리엄스': '30',
+    },
+    6: {
+        '로시니': '1',
+        '도니체티': '2-3',
+        '벨리니': '4',
+        '베버': '5-7',
+        '바그너': '9-10 12-14 16-19 25-29 44-45 57-77',
+        '베르디': '11 20-24 31-43 46-56 78-86',
+        '리스트': '15 30',
+        '리하르트 슈트라우스': '88',
+        '드뷔시': '89-90',
+        '오펜바흐': '91',
+    },
+    7: {
+        '슈베르트': '3-11',
+        '슈만': '12-24 29-33 43',
+        '멘델스존': '27-28',
+        '브람스': '34-36 38-39 42 46 49 51-54 56-67 69-70 73-83 85-92',
+        '슈만 · 브람스 · 디트리히': '40',
+        '클라라 슈만': '50',
+    },
+}
+
+# 유튜브에서 지워졌거나 비공개가 된 영상 -> 같은 곡의 다른 영상 (2026-12-22 확인).
+YT = 'https://www.youtube.com/watch?v='
+LINKS = {
+    # 3권
+    'lmrr3BMyqq0': 'eZCSOdi19jQ',  # 골드베르크 변주곡 (글렌 굴드)
+    'PhRa3REdozw': 'vITIeoxcfdM',  # BWV 578
+    'T9juM3anT1s': 'hNHWSSnw0L8',  # BWV 31
+    'XHHzop0ha6Y': 'qr0f6t2UbOo',  # BWV 1048
+    'ZK6-x9sdEYo': 'LHjbRMIIhuM',  # BWV 1050
+    '41blIyHQ0hs': 'dHdb2TZ8Q9I',  # BWV 243a (E♭장조판)
+    '38TS7EOGo9A': 'h97JE4--p84',  # BWV 147
+    'XXQY2dS1Srk': 'N6sUlZa-IrU',  # BWV 1080
+    'XXQY2dS1Srk&t=3211s': '3Ckkz2PD5S0',  # BWV 1080 미완성 푸가
+    # 4권
+    'VI6dsMeABpU': 'AKkE2TPdCt8',  # 할렐루야
+    'wXxEVlvPpYc': 'KA8l5gpwoP8',  # HWV 233
+    'OjMgi8tx6NY': 'LT8vYIpbBJI',  # HWV 47
+    'hgoouzWghFg': 'I6vFNYJMlzs',  # 밤의 발레
+    'bXM0zBeaFzg': '1K7hKxTA82s',  # HWV 15
+    'EYrhRv59l78': '2qrcg2jlnqA',  # HWV 17
+    'HSMeqlS5MaE': 'p3E85p2U__s',  # HWV 26
+    # 5권
+    'Ll3UoPRJ6HQ': '8AOXfY47L38',  # 쇼팽 Op. 21
+    'azo0g3ESENY': 'm2nphE3L48k',  # S. 418
+    'evs7KZK_wNs': 'avK85eeTjGo',  # 쇼팽 Op. 14
+    'o-I6mDxIAu0': 'UbGI0tKriqo',  # HWV 76
+    'iOD2tvNuzig': '5wMBk2J98yw',  # 봄의 소리 왈츠
+    'vKzZaIU_Dso': 'dAE7sv10cvM',  # S. 385
+    '4KISWOfDN7w': 'daccAK6j3T4',  # S. 419
+    'ECCWGJ1QvZ8&t=59s': '5PolbFWnCoA',  # 나의 조국
+    # 6권
+    'MuHNngAj3-E': 'K5t1xBcljOo',  # 맥베스 몽유병 장면
+    'DTHHyUDGcUE': 'afhAqMeeQJk',  # 축배의 노래
+    'Fig4wnVzJOw': 'D1hEf0Yey7A',  # 가면무도회 Teco io sto
+    'PurDmGweGJo': 'eiVyFu6ayVA',  # WWV 104
+    'sPHlpPwoUnA': '-DJTR_Qx81w',  # 지크프리트 2막 미메의 죽음
+    'sPHlpPwoUnA&t=11844s': '5zC73BtTkrk',  # 지크프리트 3막 브륀힐데의 깨어남
+    'HhCMzZEHlEc&t=7799s': '1EFjFMQ0CJc',  # 파르지팔 2막 꽃처녀들
+    'UPQl7AquOvw': 'a_PegMZLork',  # 버들의 노래
+    'D4d88IgvhK4': '_yL2ekO1DNw',  # 차라투스트라
+    # 7권
+    'rT5M9wnq480': 'Nzo3atXtm54',  # 헝가리 무곡 5번
+    'sdlTTS2av9g': 'uk1kwhb9TGQ',  # 브람스 Op. 1
+    # 8권
+    'L8Kn1nkYNCI&t=1652s': 'WQjIKkZEK7I',  # 백조의 호수 정경
+    'wBca3z7bAtE': 'DPJL488cfRw',  # 라흐마니노프 Op. 30
+    'JfByPqBS3GU': 'oZ5WMZUbKy4',  # 피터와 늑대
+    '9AQMA0XLuAo': 'cg0M4LzEITQ',  # 쇼스타코비치 Op. 47
+    # 9권
+    'E9PiL5icwic': 'cmNEvSFWftc',  # 볼레로
+    # 10권
+    'BtLD72Uro8U': '9TJLnlVRTn0',  # 방탄소년단 스티븐 콜베어 쇼
+    '77lgETdaUpE&t=183s': 'ip7zr7KQgmY',  # Please Please Me
+    'BS0w3Wkric8&t=29s': '_7Pq6_cVPKk',  # 그리스인 조르바
+}
+
+# 원글에 곡 이름과 다른 영상이 걸린 곡: (권, 스피커 번호) -> 맞는 영상
+WRONG_LINKS = {
+    (5, 70): 'rEGOihjqO9w',  # 라흐마니노프 피아노 협주곡 2번 (원글 영상은 쇼팽 녹턴 연주)
+    (5, 71): 'Ad22A-mm8xM',  # 호로비츠 모스크바 연주회 (원글 영상은 피아노 협주곡 2번)
+    (5, 72): 'L-B2Sxvi4Yk',  # 호로비츠와 루빈스타인의 폴로네즈 (원글 영상은 피아노 협주곡 3번)
+}
+
+
+def number_set(text):
+    numbers = set()
+    for part in text.split():
+        first, _, last = part.partition('-')
+        numbers.update(range(int(first), int(last or first) + 1))
+    return numbers
+
+
+def apply_fixes(books):
+    """바꾼 영상 주소와 곡마다 작곡가를 넣는다. 여러 번 돌려도 결과가 같다."""
+    changed = 0
+    for book in books:
+        composers = {}
+        for name, numbers in TRACK_COMPOSERS.get(book['number'], {}).items():
+            composers.update(dict.fromkeys(number_set(numbers), name))
+        # 할렐루야 한 곡으로 가던 '재생 링크'는 1번 곡과 같은 영상이라 뺀다.
+        book['playlists'] = [item for item in book['playlists'] if 'VI6dsMeABpU' not in item['url']]
+        for track in book['tracks'] + book['key']:
+            new = WRONG_LINKS.get((book['number'], track['no'])) or LINKS.get(track['url'].replace(YT, ''))
+            if new and track['url'] != YT + new:
+                track['url'] = YT + new
+                changed += 1
+            if track['no'] in composers:
+                track['by'] = composers[track['no']]
+    return changed
 
 
 class Page(HTMLParser):
@@ -184,20 +307,26 @@ def build(sections):
     return books
 
 
+HEADER = '// 난처한 클래식 수록 음악 목록. tools/import-nanclassic.py로 만든다.\nwindow.CLASSIC_LISTENING_DATA = '
+
+
 def main():
     source, target = sys.argv[1], sys.argv[2]
-    page = Page()
-    with open(source, encoding='utf-8') as handle:
-        page.feed(handle.read())
-    books = build(page.sections)
-    data = {
-        'source': '난처한 클래식 · 난톡 게시판 「수록 음악 듣기」 모음',
-        'books': books,
-    }
+    if source == '--update':
+        with open(target, encoding='utf-8') as handle:
+            data = json.loads(handle.read()[len(HEADER):].rstrip().rstrip(';'))
+    else:
+        page = Page()
+        with open(source, encoding='utf-8') as handle:
+            page.feed(handle.read())
+        data = {
+            'source': '난처한 클래식 · 난톡 게시판 「수록 음악 듣기」 모음',
+            'books': build(page.sections),
+        }
+    print('바꾼 영상 주소 %d개' % apply_fixes(data['books']))
     with open(target, 'w', encoding='utf-8') as handle:
-        handle.write('// 난처한 클래식 수록 음악 목록. tools/import-nanclassic.py로 만든다.\n')
-        handle.write('window.CLASSIC_LISTENING_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
-    for book in books:
+        handle.write(HEADER + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
+    for book in data['books']:
         print('%-10s 수록곡 %3d · 중요곡 %2d · 재생목록 %d' % (book['id'] + ' ' + book['name'], len(book['tracks']), len(book['key']), len(book['playlists'])))
 
 

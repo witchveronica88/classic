@@ -1253,7 +1253,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 1번",
           "page": "",
           "title": "1956년에 발매된 굴드의 〈골드베르크 변주곡〉",
-          "url": "https://www.youtube.com/watch?v=lmrr3BMyqq0"
+          "url": "https://www.youtube.com/watch?v=eZCSOdi19jQ"
         },
         {
           "no": 2,
@@ -1309,7 +1309,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 16번",
           "page": "",
           "title": "〈오르간 푸가 g단조〉 BWV578",
-          "url": "https://www.youtube.com/watch?v=PhRa3REdozw"
+          "url": "https://www.youtube.com/watch?v=vITIeoxcfdM"
         },
         {
           "no": 18,
@@ -1372,7 +1372,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 34번",
           "page": "",
           "title": "〈브란덴부르크 협주곡 3번〉 BWV1048",
-          "url": "https://www.youtube.com/watch?v=XHHzop0ha6Y"
+          "url": "https://www.youtube.com/watch?v=qr0f6t2UbOo"
         },
         {
           "no": 38,
@@ -1574,7 +1574,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 17번",
           "page": "",
           "title": "〈오르간 푸가 g단조〉 BWV578의 주제",
-          "url": "https://www.youtube.com/watch?v=PhRa3REdozw",
+          "url": "https://www.youtube.com/watch?v=vITIeoxcfdM",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=227"
         },
         {
@@ -1590,7 +1590,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 19번",
           "page": "",
           "title": "〈하늘은 웃고 땅은 환호하도다〉 BWV31",
-          "url": "https://www.youtube.com/watch?v=T9juM3anT1s",
+          "url": "https://www.youtube.com/watch?v=hNHWSSnw0L8",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=225"
         },
         {
@@ -1710,7 +1710,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 34번",
           "page": "",
           "title": "〈브란덴부르크 협주곡 3번〉 BWV1048",
-          "url": "https://www.youtube.com/watch?v=XHHzop0ha6Y",
+          "url": "https://www.youtube.com/watch?v=qr0f6t2UbOo",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=213"
         },
         {
@@ -1718,7 +1718,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 35번",
           "page": "",
           "title": "〈브란덴부르크 협주곡 5번〉 BWV1050",
-          "url": "https://www.youtube.com/watch?v=ZK6-x9sdEYo",
+          "url": "https://www.youtube.com/watch?v=LHjbRMIIhuM",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=212"
         },
         {
@@ -1726,7 +1726,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 36번",
           "page": "",
           "title": "〈마니피카트 E♭장조〉 BWV243",
-          "url": "https://www.youtube.com/watch?v=41blIyHQ0hs",
+          "url": "https://www.youtube.com/watch?v=dHdb2TZ8Q9I",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=211"
         },
         {
@@ -1734,7 +1734,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 37번",
           "page": "",
           "title": "〈마음과 입과 행위와 삶으로〉 BWV147",
-          "url": "https://www.youtube.com/watch?v=38TS7EOGo9A",
+          "url": "https://www.youtube.com/watch?v=h97JE4--p84",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=210"
         },
         {
@@ -1862,7 +1862,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 53번",
           "page": "",
           "title": "〈푸가의 기법〉 BWV1080",
-          "url": "https://www.youtube.com/watch?v=XXQY2dS1Srk",
+          "url": "https://www.youtube.com/watch?v=N6sUlZa-IrU",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=196"
         },
         {
@@ -1870,7 +1870,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 54번",
           "page": "",
           "title": "〈푸가의 기법〉 중 15번째 푸가",
-          "url": "https://www.youtube.com/watch?v=XXQY2dS1Srk&t=3211s",
+          "url": "https://www.youtube.com/watch?v=3Ckkz2PD5S0",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=195"
         },
         {
@@ -2027,19 +2027,14 @@ window.CLASSIC_LISTENING_DATA = {
         }
       ],
       "keyPosts": [],
-      "playlists": [
-        {
-          "title": "게시판 목록의 재생 링크",
-          "url": "https://www.youtube.com/watch?v=VI6dsMeABpU&t=155s"
-        }
-      ],
+      "playlists": [],
       "tracks": [
         {
           "no": 1,
           "label": "스피커 1번",
           "page": "",
           "title": "헨델 〈메시아〉 HWV 56 중 '할렐루야'",
-          "url": "https://www.youtube.com/watch?v=VI6dsMeABpU",
+          "url": "https://www.youtube.com/watch?v=AKkE2TPdCt8",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=245"
         },
         {
@@ -2095,7 +2090,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 8번",
           "page": "",
           "title": "헨델 〈천국에 있는 여자〉 HWV 233",
-          "url": "https://www.youtube.com/watch?v=wXxEVlvPpYc",
+          "url": "https://www.youtube.com/watch?v=KA8l5gpwoP8",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=253"
         },
         {
@@ -2151,7 +2146,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 15번",
           "page": "",
           "title": "헨델 〈부활〉 HWV 47",
-          "url": "https://www.youtube.com/watch?v=OjMgi8tx6NY",
+          "url": "https://www.youtube.com/watch?v=LT8vYIpbBJI",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=259"
         },
         {
@@ -2175,7 +2170,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 18번",
           "page": "",
           "title": "륄리 〈밤의 발레〉",
-          "url": "https://www.youtube.com/watch?v=hgoouzWghFg",
+          "url": "https://www.youtube.com/watch?v=I6vFNYJMlzs",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=262"
         },
         {
@@ -2271,7 +2266,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 30번",
           "page": "",
           "title": "헨델 〈오토네〉 HWV 15",
-          "url": "https://www.youtube.com/watch?v=bXM0zBeaFzg",
+          "url": "https://www.youtube.com/watch?v=1K7hKxTA82s",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=274"
         },
         {
@@ -2287,7 +2282,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 32번",
           "page": "",
           "title": "헨델 〈줄리어스 시저〉 HWV 17",
-          "url": "https://www.youtube.com/watch?v=EYrhRv59l78",
+          "url": "https://www.youtube.com/watch?v=2qrcg2jlnqA",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=275"
         },
         {
@@ -2415,7 +2410,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 37번",
           "page": "",
           "title": "헨델 〈로타리오〉 HWV 26",
-          "url": "https://www.youtube.com/watch?v=HSMeqlS5MaE",
+          "url": "https://www.youtube.com/watch?v=p3E85p2U__s",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=444"
         }
       ]
@@ -2435,77 +2430,88 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 2번",
           "page": "",
           "title": "〈피아노 협주곡 1번 e단조〉 Op.11",
-          "url": "https://www.youtube.com/watch?v=614oSsDS734"
+          "url": "https://www.youtube.com/watch?v=614oSsDS734",
+          "by": "쇼팽"
         },
         {
           "no": 3,
           "label": "스피커 3번",
           "page": "",
           "title": "〈피아노 협주곡 2번 f단조〉 Op.21",
-          "url": "https://www.youtube.com/watch?v=8AOXfY47L38&t=12s"
+          "url": "https://www.youtube.com/watch?v=8AOXfY47L38&t=12s",
+          "by": "쇼팽"
         },
         {
           "no": 4,
           "label": "스피커 4번",
           "page": "",
           "title": "〈'자, 손을 잡읍시다' 주제에 의한 변주곡〉 Op.2",
-          "url": "https://www.youtube.com/watch?v=jemaJ8S9WyM"
+          "url": "https://www.youtube.com/watch?v=jemaJ8S9WyM",
+          "by": "쇼팽"
         },
         {
           "no": 7,
           "label": "스피커 7번",
           "page": "",
           "title": "〈A♭장조 폴로네즈〉 Op.53",
-          "url": "https://www.youtube.com/watch?v=d3IKMiv8AHw"
+          "url": "https://www.youtube.com/watch?v=d3IKMiv8AHw",
+          "by": "쇼팽"
         },
         {
           "no": 9,
           "label": "스피커 9번",
           "page": "",
           "title": "〈론도 c단조〉 Op.1",
-          "url": "https://www.youtube.com/watch?v=WXcfIegR-F8"
+          "url": "https://www.youtube.com/watch?v=WXcfIegR-F8",
+          "by": "쇼팽"
         },
         {
           "no": 11,
           "label": "스피커 11번",
           "page": "",
           "title": "〈헝가리 랩소디〉 S.244 No.2",
-          "url": "https://www.youtube.com/watch?v=LdH1hSWGFGU"
+          "url": "https://www.youtube.com/watch?v=LdH1hSWGFGU",
+          "by": "리스트"
         },
         {
           "no": 12,
           "label": "스피커 12번",
           "page": "",
           "title": "〈헝가리 랩소디〉 중 '라수'와 '프리스'",
-          "url": "https://www.youtube.com/watch?v=E9S2CfDwNAg&t=39s"
+          "url": "https://www.youtube.com/watch?v=E9S2CfDwNAg&t=39s",
+          "by": "리스트"
         },
         {
           "no": 17,
           "label": "스피커 17번",
           "page": "",
           "title": "〈에튀드 F장조〉 Op.10 No.8",
-          "url": "https://www.youtube.com/watch?v=N6Sg9qE2Dpk"
+          "url": "https://www.youtube.com/watch?v=N6Sg9qE2Dpk",
+          "by": "쇼팽"
         },
         {
           "no": 18,
           "label": "스피커 18번",
           "page": "",
           "title": "〈에튀드 G♭장조〉 Op.10 No.5",
-          "url": "https://www.youtube.com/watch?v=G10qXpF3cqI"
+          "url": "https://www.youtube.com/watch?v=G10qXpF3cqI",
+          "by": "쇼팽"
         },
         {
           "no": 19,
           "label": "스피커 19번",
           "page": "",
           "title": "〈에튀드 E장조〉 Op.10 No.3",
-          "url": "https://www.youtube.com/watch?v=emvuer7jsf0"
+          "url": "https://www.youtube.com/watch?v=emvuer7jsf0",
+          "by": "쇼팽"
         },
         {
           "no": 20,
           "label": "스피커 20번",
           "page": "",
           "title": "〈에튀드 c단조〉 Op.10 No.12",
-          "url": "https://www.youtube.com/watch?v=TgBz7LnvUaQ"
+          "url": "https://www.youtube.com/watch?v=TgBz7LnvUaQ",
+          "by": "쇼팽"
         },
         {
           "no": 27,
@@ -2526,42 +2532,48 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 32번",
           "page": "",
           "title": "〈녹턴 E♭장조〉 Op.9 No.2",
-          "url": "https://www.youtube.com/watch?v=UaewK5gZcq4"
+          "url": "https://www.youtube.com/watch?v=UaewK5gZcq4",
+          "by": "쇼팽"
         },
         {
           "no": 33,
           "label": "스피커 33번",
           "page": "",
           "title": "〈라 캄파넬라〉",
-          "url": "https://www.youtube.com/watch?v=8sQA53Op2U8&t=70s"
+          "url": "https://www.youtube.com/watch?v=8sQA53Op2U8&t=70s",
+          "by": "리스트"
         },
         {
           "no": 34,
           "label": "스피커 34번",
           "page": "",
           "title": "〈오베르만의 골짜기〉",
-          "url": "https://www.youtube.com/watch?v=76bkE_yFjrk"
+          "url": "https://www.youtube.com/watch?v=76bkE_yFjrk",
+          "by": "리스트"
         },
         {
           "no": 38,
           "label": "스피커 38번",
           "page": "",
           "title": "〈발라드 1번 g단조〉 Op.23",
-          "url": "https://www.youtube.com/watch?v=taY5oHleS4I"
+          "url": "https://www.youtube.com/watch?v=taY5oHleS4I",
+          "by": "쇼팽"
         },
         {
           "no": 47,
           "label": "스피커 47번",
           "page": "",
           "title": "〈피아노 소나타 2번 b♭단조〉 Op.35",
-          "url": "https://www.youtube.com/watch?v=zc9n2SOdksE"
+          "url": "https://www.youtube.com/watch?v=zc9n2SOdksE",
+          "by": "쇼팽"
         },
         {
           "no": 55,
           "label": "스피커 55번",
           "page": "",
           "title": "〈사랑의 꿈〉 S.541 중 '사랑할 수 있는 한 사랑하라'",
-          "url": "https://www.youtube.com/watch?v=s9eHeVHyZvE"
+          "url": "https://www.youtube.com/watch?v=s9eHeVHyZvE",
+          "by": "리스트"
         },
         {
           "no": 58,
@@ -2575,14 +2587,16 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 60번",
           "page": "",
           "title": "〈프렐류드〉 S.97",
-          "url": "https://www.youtube.com/watch?v=OildwFpdfiY"
+          "url": "https://www.youtube.com/watch?v=OildwFpdfiY",
+          "by": "리스트"
         },
         {
           "no": 64,
           "label": "스피커 64번",
           "page": "",
           "title": "〈회색 구름〉 S.199",
-          "url": "https://www.youtube.com/watch?v=tYKl41e_hoU"
+          "url": "https://www.youtube.com/watch?v=tYKl41e_hoU",
+          "by": "리스트"
         }
       ],
       "keyPosts": [],
@@ -2602,15 +2616,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 협주곡 1번 e단조〉 Op.11",
           "url": "https://www.youtube.com/watch?v=614oSsDS734",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=352"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=352",
+          "by": "쇼팽"
         },
         {
           "no": 3,
           "label": "스피커 3번",
           "page": "",
           "title": "〈피아노 협주곡 2번 f단조〉 Op.21",
-          "url": "https://www.youtube.com/watch?v=Ll3UoPRJ6HQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=353"
+          "url": "https://www.youtube.com/watch?v=8AOXfY47L38",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=353",
+          "by": "쇼팽"
         },
         {
           "no": 4,
@@ -2618,15 +2634,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈‘자, 손을 잡읍시다’ 주제에 의한 변주곡〉 Op.2",
           "url": "https://www.youtube.com/watch?v=LNDzuNimF94",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=355"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=355",
+          "by": "쇼팽"
         },
         {
           "no": 5,
           "label": "스피커 5번",
           "page": "",
           "title": "〈동 쥐앙의 회상〉 S.418",
-          "url": "https://www.youtube.com/watch?v=azo0g3ESENY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=356"
+          "url": "https://www.youtube.com/watch?v=m2nphE3L48k",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=356",
+          "by": "리스트"
         },
         {
           "no": 6,
@@ -2642,15 +2660,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈폴로네즈 A♭장조〉 Op.53",
           "url": "https://www.youtube.com/watch?v=d3IKMiv8AHw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=358"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=358",
+          "by": "쇼팽"
         },
         {
           "no": 8,
           "label": "스피커 8번",
           "page": "",
           "title": "〈론도 크라코비아크 F장조〉 Op.14",
-          "url": "https://www.youtube.com/watch?v=evs7KZK_wNs",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=359"
+          "url": "https://www.youtube.com/watch?v=avK85eeTjGo",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=359",
+          "by": "쇼팽"
         },
         {
           "no": 9,
@@ -2658,7 +2678,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈론도 c단조〉 Op.1",
           "url": "https://www.youtube.com/watch?v=WXcfIegR-F8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=360"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=360",
+          "by": "쇼팽"
         },
         {
           "no": 10,
@@ -2674,7 +2695,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈헝가리 랩소디〉 S.244 No.2",
           "url": "https://www.youtube.com/watch?v=LdH1hSWGFGU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=363"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=363",
+          "by": "리스트"
         },
         {
           "no": 12,
@@ -2682,7 +2704,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈헝가리 랩소디〉 중 '라수'와 '프리스'",
           "url": "https://www.youtube.com/watch?v=E9S2CfDwNAg&t=41s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=364"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=364",
+          "by": "리스트"
         },
         {
           "no": 13,
@@ -2698,14 +2721,15 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈디아벨리 변주곡〉 S.147",
           "url": "https://www.youtube.com/watch?v=9DFP4Q5rGL8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=367"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=367",
+          "by": "리스트"
         },
         {
           "no": 15,
           "label": "스피커 15번",
           "page": "",
           "title": "헨델의 칸타타 〈성녀 세실리아 축일을 위한 찬가〉 HWV76",
-          "url": "https://www.youtube.com/watch?v=o-I6mDxIAu0",
+          "url": "https://www.youtube.com/watch?v=UbGI0tKriqo",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=368"
         },
         {
@@ -2722,7 +2746,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈에튀드 F장조〉 Op.10 No.8",
           "url": "https://www.youtube.com/watch?v=N6Sg9qE2Dpk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=370"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=370",
+          "by": "쇼팽"
         },
         {
           "no": 18,
@@ -2730,7 +2755,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈에튀드 G♭장조〉 Op.10 No.5",
           "url": "https://www.youtube.com/watch?v=G10qXpF3cqI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=371"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=371",
+          "by": "쇼팽"
         },
         {
           "no": 19,
@@ -2738,7 +2764,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈에튀드 E장조〉 Op.10 No.3",
           "url": "https://www.youtube.com/watch?v=emvuer7jsf0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=372"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=372",
+          "by": "쇼팽"
         },
         {
           "no": 20,
@@ -2746,7 +2773,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈에튀드 c단조〉 Op.10 No.12",
           "url": "https://www.youtube.com/watch?v=Gi5VTBdKbFM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=373"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=373",
+          "by": "쇼팽"
         },
         {
           "no": 21,
@@ -2754,7 +2782,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈서주와 화려한 폴로네즈〉 Op.3",
           "url": "https://www.youtube.com/watch?v=JNGuhVTWE7g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=449"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=449",
+          "by": "쇼팽"
         },
         {
           "no": 22,
@@ -2762,14 +2791,15 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 트리오 g단조〉 Op.8",
           "url": "https://www.youtube.com/watch?v=udy_AiSODqk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=375"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=375",
+          "by": "쇼팽"
         },
         {
           "no": 23,
           "label": "스피커 23번",
           "page": "",
           "title": "요한 슈트라우스 2세의 〈봄의 왈츠〉",
-          "url": "https://www.youtube.com/watch?v=iOD2tvNuzig",
+          "url": "https://www.youtube.com/watch?v=5wMBk2J98yw",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=376"
         },
         {
@@ -2778,7 +2808,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈화려한 대왈츠〉 Op.18",
           "url": "https://www.youtube.com/watch?v=s_O7q9RIep4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=377"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=377",
+          "by": "쇼팽"
         },
         {
           "no": 25,
@@ -2786,15 +2817,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈폴란드 민요에 의한 환상곡〉 Op.13",
           "url": "https://www.youtube.com/watch?v=5_tsewEETfs",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=378"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=378",
+          "by": "쇼팽"
         },
         {
           "no": 26,
           "label": "스피커 26번",
           "page": "",
           "title": "〈오베르 오페라 '라 피앙세'의 티롤 주제에 의한 환상곡〉 S.385",
-          "url": "https://www.youtube.com/watch?v=vKzZaIU_Dso",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=379"
+          "url": "https://www.youtube.com/watch?v=dAE7sv10cvM",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=379",
+          "by": "리스트"
         },
         {
           "no": 27,
@@ -2818,7 +2851,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈환상교향곡〉의 '고정 악상'",
           "url": "https://www.youtube.com/watch?v=JRBhAdjKXiE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=382"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=382",
+          "by": "베를리오즈"
         },
         {
           "no": 30,
@@ -2826,7 +2860,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈해리 포터〉 중 ‘헤드위그의 테마’",
           "url": "https://www.youtube.com/watch?v=wtHra9tFISY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=383"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=383",
+          "by": "존 윌리엄스"
         },
         {
           "no": 31,
@@ -2842,7 +2877,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈녹턴 E♭장조〉 Op.9 No.2",
           "url": "https://www.youtube.com/watch?v=UaewK5gZcq4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=385"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=385",
+          "by": "쇼팽"
         },
         {
           "no": 33,
@@ -2850,7 +2886,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈라 캄파넬라〉",
           "url": "https://www.youtube.com/watch?v=8sQA53Op2U8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=386"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=386",
+          "by": "리스트"
         },
         {
           "no": 34,
@@ -2858,7 +2895,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈오베르만의 골짜기〉",
           "url": "https://www.youtube.com/watch?v=AbnPiQ-VaBc&t=20s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=387"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=387",
+          "by": "리스트"
         },
         {
           "no": 35,
@@ -2866,7 +2904,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈시적이며 종교적인 선율 1〉 S.154",
           "url": "https://www.youtube.com/watch?v=Ed-PvqSG8Bs",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=388"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=388",
+          "by": "리스트"
         },
         {
           "no": 36,
@@ -2890,7 +2929,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈발라드 1번 g단조〉 Op.23",
           "url": "https://www.youtube.com/watch?v=taY5oHleS4I",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=391"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=391",
+          "by": "쇼팽"
         },
         {
           "no": 39,
@@ -2898,7 +2938,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈왈츠 A♭장조〉 Op.69 No.1",
           "url": "https://www.youtube.com/watch?v=bBELcBzBh3E",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=392"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=392",
+          "by": "쇼팽"
         },
         {
           "no": 40,
@@ -2913,8 +2954,9 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 41번",
           "page": "",
           "title": "〈니오베 환상곡〉 S.419",
-          "url": "https://www.youtube.com/watch?v=4KISWOfDN7w",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=394"
+          "url": "https://www.youtube.com/watch?v=daccAK6j3T4",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=394",
+          "by": "리스트"
         },
         {
           "no": 42,
@@ -2922,7 +2964,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈리골레토 연주회용 패러프레이즈〉 S.434",
           "url": "https://www.youtube.com/watch?v=ELmY_2TwiU4&t=25s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=395"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=395",
+          "by": "리스트"
         },
         {
           "no": 43,
@@ -2930,7 +2973,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈페트라르카의 소네트 104번〉 S.161 No.5",
           "url": "https://www.youtube.com/watch?v=qtqmnnZhjfU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=396"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=396",
+          "by": "리스트"
         },
         {
           "no": 44,
@@ -2938,7 +2982,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈단테를 읽고, 소나타 풍의 환상곡〉 S.161 No.7",
           "url": "https://www.youtube.com/watch?v=lWLK4fpT4VE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=397"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=397",
+          "by": "리스트"
         },
         {
           "no": 45,
@@ -2946,7 +2991,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《12개의 대연습곡》 S.137 No.5",
           "url": "https://www.youtube.com/watch?v=Md6JeNXdzm4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=398"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=398",
+          "by": "리스트"
         },
         {
           "no": 46,
@@ -2954,7 +3000,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈프렐류드 D♭장조〉 Op.28 No.15",
           "url": "https://www.youtube.com/watch?v=pCx5g4FnAXU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=399"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=399",
+          "by": "쇼팽"
         },
         {
           "no": 47,
@@ -2962,7 +3009,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 2번 b♭단조〉 Op.35",
           "url": "https://www.youtube.com/watch?v=zc9n2SOdksE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=400"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=400",
+          "by": "쇼팽"
         },
         {
           "no": 48,
@@ -2970,7 +3018,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 2번 b♭단조〉 Op.35 3악장 '장송행진곡'",
           "url": "https://www.youtube.com/watch?v=zc9n2SOdksE&t=690s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=401"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=401",
+          "by": "쇼팽"
         },
         {
           "no": 49,
@@ -2978,7 +3027,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈녹턴 c단조〉 Op.48 No.1",
           "url": "https://www.youtube.com/watch?v=tSAwZP8e-zQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=404"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=404",
+          "by": "쇼팽"
         },
         {
           "no": 50,
@@ -2986,7 +3036,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈스케르초 E장조〉 Op.54",
           "url": "https://www.youtube.com/watch?v=9CNYX7OkceA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=407"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=407",
+          "by": "쇼팽"
         },
         {
           "no": 51,
@@ -3018,7 +3069,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 b단조〉 S.178",
           "url": "https://www.youtube.com/watch?v=VCHE-UPwBJA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=412"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=412",
+          "by": "리스트"
         },
         {
           "no": 55,
@@ -3026,7 +3078,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈사랑의 꿈〉 S.541 중 '사랑할 수 있는 한 사랑하라'",
           "url": "https://www.youtube.com/watch?v=s9eHeVHyZvE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=413"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=413",
+          "by": "리스트"
         },
         {
           "no": 56,
@@ -3034,7 +3087,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈위로〉 S.172 No.3",
           "url": "https://www.youtube.com/watch?v=hLXOOeMKmJc&t=18s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=414"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=414",
+          "by": "리스트"
         },
         {
           "no": 57,
@@ -3042,7 +3096,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈녹턴 D♭장조〉 Op.27 No.2",
           "url": "https://www.youtube.com/watch?v=nPErSyk5iHs",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=415"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=415",
+          "by": "쇼팽"
         },
         {
           "no": 58,
@@ -3066,7 +3121,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈프렐류드〉 S.97",
           "url": "https://www.youtube.com/watch?v=OildwFpdfiY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=419"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=419",
+          "by": "리스트"
         },
         {
           "no": 61,
@@ -3074,7 +3130,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈파우스트 교향곡〉 S.108",
           "url": "https://www.youtube.com/watch?v=cFQhoaBdcd4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=420"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=420",
+          "by": "리스트"
         },
         {
           "no": 62,
@@ -3082,7 +3139,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈단테 교향곡〉 S.109",
           "url": "https://www.youtube.com/watch?v=yW2YkLFuWlo&t=32s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=421"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=421",
+          "by": "리스트"
         },
         {
           "no": 63,
@@ -3090,7 +3148,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "오라토리오 〈크리스투스〉 S.3",
           "url": "https://www.youtube.com/watch?v=egT7myRzJYU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=422"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=422",
+          "by": "리스트"
         },
         {
           "no": 64,
@@ -3098,7 +3157,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈회색 구름〉 S.199",
           "url": "https://www.youtube.com/watch?v=tYKl41e_hoU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=424"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=424",
+          "by": "리스트"
         },
         {
           "no": 65,
@@ -3121,7 +3181,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 67번",
           "page": "",
           "title": "스메타나의 〈나의 조국〉",
-          "url": "https://www.youtube.com/watch?v=ECCWGJ1QvZ8&t=59s",
+          "url": "https://www.youtube.com/watch?v=5PolbFWnCoA",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=425"
         },
         {
@@ -3145,7 +3205,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 70번",
           "page": "",
           "title": "세르게이 라흐마니노프의 〈피아노 협주곡 2번〉",
-          "url": "https://www.youtube.com/watch?v=kj3CHx3TDzw",
+          "url": "https://www.youtube.com/watch?v=rEGOihjqO9w",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=428"
         },
         {
@@ -3153,7 +3213,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 71번",
           "page": "",
           "title": "호로비츠의 모스크바 연주회 실황 녹음본",
-          "url": "https://www.youtube.com/watch?v=rEGOihjqO9w",
+          "url": "https://www.youtube.com/watch?v=Ad22A-mm8xM",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=429"
         },
         {
@@ -3161,8 +3221,9 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 72번",
           "page": "",
           "title": "호로비츠와 루빈스타인의 〈폴로네즈 A♭장조〉",
-          "url": "https://www.youtube.com/watch?v=D5mxU_7BTRA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=670"
+          "url": "https://www.youtube.com/watch?v=L-B2Sxvi4Yk",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=670",
+          "by": "쇼팽"
         }
       ]
     },
@@ -3181,168 +3242,192 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 10번",
           "page": "",
           "title": "〈마지막 호민관 리엔치〉 서곡",
-          "url": "https://www.youtube.com/watch?v=URIwWtwn6qA"
+          "url": "https://www.youtube.com/watch?v=URIwWtwn6qA",
+          "by": "바그너"
         },
         {
           "no": 11,
           "label": "스피커 11번",
           "page": "",
           "title": "'꿈이여, 금빛 날개를 타고 가라'",
-          "url": "https://www.youtube.com/watch?v=OqWWpXfO7ts"
+          "url": "https://www.youtube.com/watch?v=OqWWpXfO7ts",
+          "by": "베르디"
         },
         {
           "no": 13,
           "label": "스피커 13번",
           "page": "",
           "title": "〈방황하는 네덜란드인〉 서곡",
-          "url": "https://www.youtube.com/watch?v=Ezqen5-UxlQ"
+          "url": "https://www.youtube.com/watch?v=Ezqen5-UxlQ",
+          "by": "바그너"
         },
         {
           "no": 16,
           "label": "스피커 16번",
           "page": "",
           "title": "〈탄호이저〉 서곡",
-          "url": "https://www.youtube.com/watch?v=mU4RVrJ-SRg"
+          "url": "https://www.youtube.com/watch?v=mU4RVrJ-SRg",
+          "by": "바그너"
         },
         {
           "no": 19,
           "label": "스피커 19번",
           "page": "",
           "title": "'결혼행진곡'",
-          "url": "https://www.youtube.com/watch?v=5C5FOW2ekHo"
+          "url": "https://www.youtube.com/watch?v=5C5FOW2ekHo",
+          "by": "바그너"
         },
         {
           "no": 21,
           "label": "스피커 21번",
           "page": "",
           "title": "'일어나라, 카스티아의 사자들이여'",
-          "url": "https://www.youtube.com/watch?v=KssN8uPJB1g"
+          "url": "https://www.youtube.com/watch?v=KssN8uPJB1g",
+          "by": "베르디"
         },
         {
           "no": 22,
           "label": "스피커 22번",
           "page": "",
           "title": "'몽유병 장면'",
-          "url": "https://www.youtube.com/watch?v=MuHNngAj3-E"
+          "url": "https://www.youtube.com/watch?v=K5t1xBcljOo",
+          "by": "베르디"
         },
         {
           "no": 24,
           "label": "스피커 24번",
           "page": "",
           "title": "'이탈리아 만세'",
-          "url": "https://www.youtube.com/watch?v=H0mW-LRzSdY"
+          "url": "https://www.youtube.com/watch?v=H0mW-LRzSdY",
+          "by": "베르디"
         },
         {
           "no": 27,
           "label": "스피커 27번",
           "page": "",
           "title": "〈트리스탄과 이졸데〉 전주곡",
-          "url": "https://www.youtube.com/watch?v=iTKTV0c7Cno"
+          "url": "https://www.youtube.com/watch?v=iTKTV0c7Cno",
+          "by": "바그너"
         },
         {
           "no": 29,
           "label": "스피커 29번",
           "page": "",
           "title": "'아침은 장밋빛으로 빛나고'",
-          "url": "https://www.youtube.com/watch?v=NrjnelUsbZI"
+          "url": "https://www.youtube.com/watch?v=NrjnelUsbZI",
+          "by": "바그너"
         },
         {
           "no": 32,
           "label": "스피커 32번",
           "page": "",
           "title": "'이 여자도 저 여자도'",
-          "url": "https://www.youtube.com/watch?v=TIvXV9fhZ4I"
+          "url": "https://www.youtube.com/watch?v=TIvXV9fhZ4I",
+          "by": "베르디"
         },
         {
           "no": 35,
           "label": "스피커 35번",
           "page": "",
           "title": "'불꽃은 타오르고'",
-          "url": "https://www.youtube.com/watch?v=4eGlFme5SvU"
+          "url": "https://www.youtube.com/watch?v=4eGlFme5SvU",
+          "by": "베르디"
         },
         {
           "no": 38,
           "label": "스피커 38번",
           "page": "",
           "title": "'자, 함께 이 잔을 마셔요'",
-          "url": "https://www.youtube.com/watch?v=afhAqMeeQJk"
+          "url": "https://www.youtube.com/watch?v=afhAqMeeQJk",
+          "by": "베르디"
         },
         {
           "no": 46,
           "label": "스피커 46번",
           "page": "",
           "title": "〈운명의 힘〉 서곡",
-          "url": "https://www.youtube.com/watch?v=lqI8z0FdBhM"
+          "url": "https://www.youtube.com/watch?v=lqI8z0FdBhM",
+          "by": "베르디"
         },
         {
           "no": 53,
           "label": "스피커 53번",
           "page": "",
           "title": "'개선 행진곡'",
-          "url": "https://www.youtube.com/watch?v=HqNa9Cpa3L8"
+          "url": "https://www.youtube.com/watch?v=HqNa9Cpa3L8",
+          "by": "베르디"
         },
         {
           "no": 56,
           "label": "스피커 56번",
           "page": "",
           "title": "〈진노의 날〉",
-          "url": "https://www.youtube.com/watch?v=cHw4GER-MiE"
+          "url": "https://www.youtube.com/watch?v=cHw4GER-MiE",
+          "by": "베르디"
         },
         {
           "no": 58,
           "label": "스피커 58번",
           "page": "",
           "title": "〈라인의 황금〉 전주곡",
-          "url": "https://www.youtube.com/watch?v=CUFWNKFajjA&t=35s"
+          "url": "https://www.youtube.com/watch?v=CUFWNKFajjA&t=35s",
+          "by": "바그너"
         },
         {
           "no": 64,
           "label": "스피커 64번",
           "page": "",
           "title": "'발퀴레의 비행'",
-          "url": "https://www.youtube.com/watch?v=nZ_zNUmr8fM"
+          "url": "https://www.youtube.com/watch?v=nZ_zNUmr8fM",
+          "by": "바그너"
         },
         {
           "no": 68,
           "label": "스피커 68번",
           "page": "",
           "title": "'노퉁! 노퉁! 선망의 검이여'",
-          "url": "https://www.youtube.com/watch?v=j0ek8TvSuOg"
+          "url": "https://www.youtube.com/watch?v=j0ek8TvSuOg",
+          "by": "바그너"
         },
         {
           "no": 71,
           "label": "스피커 71번",
           "page": "",
           "title": "〈신들의 황혼〉의 전주곡",
-          "url": "https://www.youtube.com/watch?v=ZKv8J_4jdSI&t=39s"
+          "url": "https://www.youtube.com/watch?v=ZKv8J_4jdSI&t=39s",
+          "by": "바그너"
         },
         {
           "no": 75,
           "label": "스피커 75번",
           "page": "",
           "title": "〈파르지팔〉의 전주곡",
-          "url": "https://www.youtube.com/watch?v=eqOBEH-JRhs&t=116s"
+          "url": "https://www.youtube.com/watch?v=eqOBEH-JRhs&t=116s",
+          "by": "바그너"
         },
         {
           "no": 82,
           "label": "스피커 82번",
           "page": "",
           "title": "'버들의 노래'",
-          "url": "https://www.youtube.com/watch?v=UPQl7AquOvw"
+          "url": "https://www.youtube.com/watch?v=a_PegMZLork",
+          "by": "베르디"
         },
         {
           "no": 85,
           "label": "스피커 85번",
           "page": "",
           "title": "'인생은 다 장난이야'",
-          "url": "https://www.youtube.com/watch?v=I9-ncNt-w94"
+          "url": "https://www.youtube.com/watch?v=I9-ncNt-w94",
+          "by": "베르디"
         },
         {
           "no": 86,
           "label": "스피커 86번",
           "page": "",
           "title": "〈테 데움〉",
-          "url": "https://www.youtube.com/watch?v=XufEsN0QNck"
+          "url": "https://www.youtube.com/watch?v=XufEsN0QNck",
+          "by": "베르디"
         }
       ],
       "keyPosts": [],
@@ -3354,7 +3439,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'방금 들린 그 목소리'",
           "url": "https://www.youtube.com/watch?v=TCUNvCjLrTo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=568"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=568",
+          "by": "로시니"
         },
         {
           "no": 2,
@@ -3362,7 +3448,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'남몰래 흘리는 눈물'",
           "url": "https://www.youtube.com/watch?v=ntbzlS_xJbY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=569"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=569",
+          "by": "도니체티"
         },
         {
           "no": 3,
@@ -3370,7 +3457,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'광란의 아리아'",
           "url": "https://www.youtube.com/watch?v=Wz5dxw9OQgw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=570"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=570",
+          "by": "도니체티"
         },
         {
           "no": 4,
@@ -3378,7 +3466,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'정결한 여신이여'",
           "url": "https://www.youtube.com/watch?v=Rg4L5tcxFcA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=571"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=571",
+          "by": "벨리니"
         },
         {
           "no": 5,
@@ -3386,7 +3475,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈마탄의 사수〉 서곡",
           "url": "https://www.youtube.com/watch?v=V9iaX9wWni4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=572"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=572",
+          "by": "베버"
         },
         {
           "no": 6,
@@ -3394,7 +3484,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "늑대의 골짜기 장면",
           "url": "https://www.youtube.com/watch?v=rdUdnDpnqFQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=573"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=573",
+          "by": "베버"
         },
         {
           "no": 7,
@@ -3402,7 +3493,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "탄환을 만드는 순간의 무대",
           "url": "https://www.youtube.com/watch?v=3tmkrhZ8hkA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=579"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=579",
+          "by": "베버"
         },
         {
           "no": 8,
@@ -3418,7 +3510,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 b♭〉 WWV21",
           "url": "https://www.youtube.com/watch?v=XjymHOwv8OE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=581"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=581",
+          "by": "바그너"
         },
         {
           "no": 10,
@@ -3426,7 +3519,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈마지막 호민관 리엔치〉 서곡",
           "url": "https://www.youtube.com/watch?v=URIwWtwn6qA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=582"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=582",
+          "by": "바그너"
         },
         {
           "no": 11,
@@ -3434,7 +3528,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'꿈이여, 금빛 날개를 타고 가라'",
           "url": "https://www.youtube.com/watch?v=OqWWpXfO7ts",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=583"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=583",
+          "by": "베르디"
         },
         {
           "no": 12,
@@ -3442,7 +3537,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'네덜란드인의 독백'",
           "url": "https://www.youtube.com/watch?v=H4C0BMWLoNI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=584"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=584",
+          "by": "바그너"
         },
         {
           "no": 13,
@@ -3450,7 +3546,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈방황하는 네덜란드인〉 서곡",
           "url": "https://www.youtube.com/watch?v=kFuDnszGX5g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=585"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=585",
+          "by": "바그너"
         },
         {
           "no": 14,
@@ -3458,7 +3555,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈파우스트 서곡〉 WWV59",
           "url": "https://www.youtube.com/watch?v=IrxGCsL5-RM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=586"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=586",
+          "by": "바그너"
         },
         {
           "no": 15,
@@ -3466,7 +3564,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈파우스트 교향곡〉 S.108",
           "url": "https://www.youtube.com/watch?v=flXQsrFAoy0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=587"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=587",
+          "by": "리스트"
         },
         {
           "no": 16,
@@ -3474,7 +3573,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈탄호이저〉 서곡",
           "url": "https://www.youtube.com/watch?v=mU4RVrJ-SRg",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=588"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=588",
+          "by": "바그너"
         },
         {
           "no": 17,
@@ -3482,7 +3582,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'저녁별의 노래'",
           "url": "https://www.youtube.com/watch?v=ALwHMFP6NDM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=589"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=589",
+          "by": "바그너"
         },
         {
           "no": 18,
@@ -3490,7 +3591,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "노래의 전당 장면",
           "url": "https://www.youtube.com/watch?v=kl7oUK3sMQo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=590"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=590",
+          "by": "바그너"
         },
         {
           "no": 19,
@@ -3498,7 +3600,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'결혼행진곡'",
           "url": "https://www.youtube.com/watch?v=5C5FOW2ekHo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=591"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=591",
+          "by": "바그너"
         },
         {
           "no": 20,
@@ -3506,7 +3609,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'주님이 우리를 고향에서 불러'",
           "url": "https://www.youtube.com/watch?v=Z4Waa1U0eYE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=592"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=592",
+          "by": "베르디"
         },
         {
           "no": 21,
@@ -3514,7 +3618,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'일어나라, 카스티아의 사자들이여'",
           "url": "https://www.youtube.com/watch?v=KssN8uPJB1g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=593"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=593",
+          "by": "베르디"
         },
         {
           "no": 22,
@@ -3522,7 +3627,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'몽유병 장면'",
           "url": "https://www.youtube.com/watch?v=K5t1xBcljOo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=594"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=594",
+          "by": "베르디"
         },
         {
           "no": 23,
@@ -3530,7 +3636,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'이탈리아의 맹세'",
           "url": "https://www.youtube.com/watch?v=WmFgm88DyFw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=595"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=595",
+          "by": "베르디"
         },
         {
           "no": 24,
@@ -3538,7 +3645,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'이탈리아 만세'",
           "url": "https://www.youtube.com/watch?v=H0mW-LRzSdY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=596"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=596",
+          "by": "베르디"
         },
         {
           "no": 25,
@@ -3546,7 +3654,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈베젠동크 가곡〉 중 '꿈'",
           "url": "https://www.youtube.com/watch?v=9VzOpRyTIl0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=597"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=597",
+          "by": "바그너"
         },
         {
           "no": 26,
@@ -3554,7 +3663,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'사랑의 죽음'",
           "url": "https://www.youtube.com/watch?v=9680zhMmIqM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=598"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=598",
+          "by": "바그너"
         },
         {
           "no": 27,
@@ -3562,7 +3672,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈트리스탄과 이졸데〉 전주곡",
           "url": "https://www.youtube.com/watch?v=iTKTV0c7Cno",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=599"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=599",
+          "by": "바그너"
         },
         {
           "no": 28,
@@ -3570,7 +3681,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈알붐블라트 C장조〉 WWV94",
           "url": "https://www.youtube.com/watch?v=IeccDhEplko",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=600"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=600",
+          "by": "바그너"
         },
         {
           "no": 29,
@@ -3578,7 +3690,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'아침은 장밋빛으로 빛나고'",
           "url": "https://www.youtube.com/watch?v=NrjnelUsbZI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=601"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=601",
+          "by": "바그너"
         },
         {
           "no": 30,
@@ -3586,7 +3699,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈리골레토 패러프레이즈〉 S.434",
           "url": "https://www.youtube.com/watch?v=0PIhVRNj34Y",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=602"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=602",
+          "by": "리스트"
         },
         {
           "no": 31,
@@ -3594,7 +3708,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'사랑스럽고 아름다운 아가씨여'",
           "url": "https://www.youtube.com/watch?v=l6S_kx0gDzc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=604"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=604",
+          "by": "베르디"
         },
         {
           "no": 32,
@@ -3602,7 +3717,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'이 여자도 저 여자도'",
           "url": "https://www.youtube.com/watch?v=TIvXV9fhZ4I",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=603"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=603",
+          "by": "베르디"
         },
         {
           "no": 33,
@@ -3610,7 +3726,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'그리운 그 이름'",
           "url": "https://www.youtube.com/watch?v=zPpda21XprA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=605"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=605",
+          "by": "베르디"
         },
         {
           "no": 34,
@@ -3618,7 +3735,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'여자의 마음'",
           "url": "https://www.youtube.com/watch?v=xCFEk6Y8TmM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=606"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=606",
+          "by": "베르디"
         },
         {
           "no": 35,
@@ -3626,7 +3744,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'불꽃은 타오르고'",
           "url": "https://www.youtube.com/watch?v=4eGlFme5SvU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=607"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=607",
+          "by": "베르디"
         },
         {
           "no": 36,
@@ -3634,7 +3753,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'타오르는 불길이여'",
           "url": "https://www.youtube.com/watch?v=YBd87H8TGTk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=608"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=608",
+          "by": "베르디"
         },
         {
           "no": 37,
@@ -3642,15 +3762,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'사랑은 장밋빛 날개를 타고’",
           "url": "https://www.youtube.com/watch?v=UckbG3HfWwg",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=609"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=609",
+          "by": "베르디"
         },
         {
           "no": 38,
           "label": "스피커 38번",
           "page": "",
           "title": "'자, 함께 이 잔을 마셔요'",
-          "url": "https://www.youtube.com/watch?v=DTHHyUDGcUE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=610"
+          "url": "https://www.youtube.com/watch?v=afhAqMeeQJk",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=610",
+          "by": "베르디"
         },
         {
           "no": 39,
@@ -3658,7 +3780,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'항상 즐겁게 살아가는 거야'",
           "url": "https://www.youtube.com/watch?v=gyAKnC5cl4I",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=611"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=611",
+          "by": "베르디"
         },
         {
           "no": 40,
@@ -3666,7 +3789,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'프로방스의 바다와 땅'",
           "url": "https://www.youtube.com/watch?v=oPOm5oMUMYw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=612"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=612",
+          "by": "베르디"
         },
         {
           "no": 41,
@@ -3674,7 +3798,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'파리를 떠나'",
           "url": "https://www.youtube.com/watch?v=8Fh6tMfYVc4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=613"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=613",
+          "by": "베르디"
         },
         {
           "no": 42,
@@ -3682,23 +3807,26 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'관심을 가지면 즐거움을 얻을 것이오'",
           "url": "https://www.youtube.com/watch?v=oWkbW6OVLVY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=614"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=614",
+          "by": "베르디"
         },
         {
           "no": 43,
           "label": "스피커 43번",
           "page": "",
           "title": "'당신과 함께 있겠소'",
-          "url": "https://www.youtube.com/watch?v=Fig4wnVzJOw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=615"
+          "url": "https://www.youtube.com/watch?v=D1hEf0Yey7A",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=615",
+          "by": "베르디"
         },
         {
           "no": 44,
           "label": "스피커 44번",
           "page": "",
           "title": "〈황제 행진곡〉 WWV104",
-          "url": "https://www.youtube.com/watch?v=PurDmGweGJo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=616"
+          "url": "https://www.youtube.com/watch?v=eiVyFu6ayVA",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=616",
+          "by": "바그너"
         },
         {
           "no": 45,
@@ -3706,7 +3834,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈지크프리트 목가〉 WWV103",
           "url": "https://www.youtube.com/watch?v=891JUSQplzU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=617"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=617",
+          "by": "바그너"
         },
         {
           "no": 46,
@@ -3714,7 +3843,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈운명의 힘〉 서곡",
           "url": "https://www.youtube.com/watch?v=lqI8z0FdBhM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=618"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=618",
+          "by": "베르디"
         },
         {
           "no": 47,
@@ -3722,7 +3852,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'라타플란'",
           "url": "https://www.youtube.com/watch?v=CsVMIAWvgBQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=619"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=619",
+          "by": "베르디"
         },
         {
           "no": 48,
@@ -3730,7 +3861,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'우리는 함께 살고 함께 죽는다'",
           "url": "https://www.youtube.com/watch?v=yNPxYQbBuDI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=620"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=620",
+          "by": "베르디"
         },
         {
           "no": 49,
@@ -3738,7 +3870,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'자비를 구하러 왔네'",
           "url": "https://www.youtube.com/watch?v=adC_n5_GAKY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=621"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=621",
+          "by": "베르디"
         },
         {
           "no": 50,
@@ -3746,7 +3879,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'저주스러운 미모'",
           "url": "https://www.youtube.com/watch?v=UOGqDPmJmNo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=622"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=622",
+          "by": "베르디"
         },
         {
           "no": 51,
@@ -3754,7 +3888,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'청아한 아이다'",
           "url": "https://www.youtube.com/watch?v=XP1vp_G9mLc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=623"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=623",
+          "by": "베르디"
         },
         {
           "no": 52,
@@ -3762,7 +3897,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'이기고 돌아오라'",
           "url": "https://www.youtube.com/watch?v=0TLT94llYa8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=624"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=624",
+          "by": "베르디"
         },
         {
           "no": 53,
@@ -3770,7 +3906,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'개선 행진곡'",
           "url": "https://www.youtube.com/watch?v=HqNa9Cpa3L8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=625"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=625",
+          "by": "베르디"
         },
         {
           "no": 54,
@@ -3778,7 +3915,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'오, 나의 고향이여'",
           "url": "https://www.youtube.com/watch?v=k98XkGUoyiY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=626"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=626",
+          "by": "베르디"
         },
         {
           "no": 55,
@@ -3786,7 +3924,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'이 세상이여, 안녕히!'",
           "url": "https://www.youtube.com/watch?v=vesWQxmM7p4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=627"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=627",
+          "by": "베르디"
         },
         {
           "no": 56,
@@ -3794,7 +3933,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈진노의 날〉",
           "url": "https://www.youtube.com/watch?v=cHw4GER-MiE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=628"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=628",
+          "by": "베르디"
         },
         {
           "no": 57,
@@ -3802,7 +3942,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'지크프리트 콜'",
           "url": "https://www.youtube.com/watch?v=YRyVaMiURxc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=629"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=629",
+          "by": "바그너"
         },
         {
           "no": 58,
@@ -3810,7 +3951,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈라인의 황금〉 전주곡",
           "url": "https://www.youtube.com/watch?v=CUFWNKFajjA&t=35s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=630"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=630",
+          "by": "바그너"
         },
         {
           "no": 59,
@@ -3818,7 +3960,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "로게의 동기",
           "url": "https://www.youtube.com/watch?v=OZG70F2ob_k",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=631"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=631",
+          "by": "바그너"
         },
         {
           "no": 60,
@@ -3826,7 +3969,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "알베리히가 저주를 퍼부을 때의 선율",
           "url": "https://www.youtube.com/watch?v=VsR11uFzBJg&t=6401s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=632"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=632",
+          "by": "바그너"
         },
         {
           "no": 61,
@@ -3834,7 +3978,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "저주의 동기가 나오는 장면 둘",
           "url": "https://www.youtube.com/watch?v=gVUanA7g-Vs&t=7976s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=633"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=633",
+          "by": "바그너"
         },
         {
           "no": 62,
@@ -3842,7 +3987,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "신들이 발할라성으로 입장하는 장면",
           "url": "https://www.youtube.com/watch?v=tw9buBU4WFc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=634"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=634",
+          "by": "바그너"
         },
         {
           "no": 63,
@@ -3850,7 +3996,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "라인강의 세 요정이 황금을 돌려달라고 호소하는 소리",
           "url": "https://www.youtube.com/watch?v=VsR11uFzBJg&t=8523s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=635"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=635",
+          "by": "바그너"
         },
         {
           "no": 64,
@@ -3858,7 +4005,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'발퀴레의 비행'",
           "url": "https://www.youtube.com/watch?v=nZ_zNUmr8fM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=636"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=636",
+          "by": "바그너"
         },
         {
           "no": 65,
@@ -3866,7 +4014,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "두 사람이 만났을 때 흘러나오는 음악",
           "url": "https://www.youtube.com/watch?v=Qx55EmiFadg&t=285s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=637"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=637",
+          "by": "바그너"
         },
         {
           "no": 66,
@@ -3874,7 +4023,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'겨울 폭풍은 사라지고'",
           "url": "https://www.youtube.com/watch?v=Qx55EmiFadg&t=3062s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=638"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=638",
+          "by": "바그너"
         },
         {
           "no": 67,
@@ -3882,7 +4032,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "보탄이 부르는 노래",
           "url": "https://www.youtube.com/watch?v=Qx55EmiFadg&t=6468s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=639"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=639",
+          "by": "바그너"
         },
         {
           "no": 68,
@@ -3890,23 +4041,26 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'노퉁! 노퉁! 선망의 검이여'",
           "url": "https://www.youtube.com/watch?v=JwP5dkfGmlI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=640"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=640",
+          "by": "바그너"
         },
         {
           "no": 69,
           "label": "스피커 69번",
           "page": "",
           "title": "미메가 죽을 때 흘러나오는 저주의 동기",
-          "url": "https://www.youtube.com/watch?v=sPHlpPwoUnA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=641"
+          "url": "https://www.youtube.com/watch?v=-DJTR_Qx81w",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=641",
+          "by": "바그너"
         },
         {
           "no": 70,
           "label": "스피커 70번",
           "page": "",
           "title": "브륀힐데가 잠에서 깨어 눈 뜨는 순간 부르는 노래",
-          "url": "https://www.youtube.com/watch?v=sPHlpPwoUnA&t=11844s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=642"
+          "url": "https://www.youtube.com/watch?v=5zC73BtTkrk",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=642",
+          "by": "바그너"
         },
         {
           "no": 71,
@@ -3914,7 +4068,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈신들의 황혼〉의 전주곡",
           "url": "https://www.youtube.com/watch?v=ZKv8J_4jdSI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=643"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=643",
+          "by": "바그너"
         },
         {
           "no": 72,
@@ -3922,7 +4077,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "지크프리트가 라인강으로 모험을 떠나기를 결심하면서 흘러나오는 노래",
           "url": "https://www.youtube.com/watch?v=BQHtYVjCCF0&t=1957s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=644"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=644",
+          "by": "바그너"
         },
         {
           "no": 73,
@@ -3930,7 +4086,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "하겐이 지크프리트를 맞이하는 순간 흐르는 저주의 동기",
           "url": "https://www.youtube.com/watch?v=BQHtYVjCCF0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=645"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=645",
+          "by": "바그너"
         },
         {
           "no": 74,
@@ -3938,7 +4095,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'집으로 날아가라 까마귀들이여'",
           "url": "https://www.youtube.com/watch?v=owFdFRoFKHk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=646"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=646",
+          "by": "바그너"
         },
         {
           "no": 75,
@@ -3946,15 +4104,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈파르지팔〉의 전주곡",
           "url": "https://www.youtube.com/watch?v=eqOBEH-JRhs&t=116s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=647"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=647",
+          "by": "바그너"
         },
         {
           "no": 76,
           "label": "스피커 76번",
           "page": "",
           "title": "성배를 지키는 기사들을 유혹하는 여성들이 펼치는 무대",
-          "url": "https://www.youtube.com/watch?v=HhCMzZEHlEc&t=7799s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=648"
+          "url": "https://www.youtube.com/watch?v=1EFjFMQ0CJc",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=648",
+          "by": "바그너"
         },
         {
           "no": 77,
@@ -3962,7 +4122,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈장송 교향곡〉 WWV73",
           "url": "https://www.youtube.com/watch?v=5XPO9rxr_As",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=649"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=649",
+          "by": "바그너"
         },
         {
           "no": 78,
@@ -3970,7 +4131,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'밤의 어둠 속에 모든 소음은 사라지고'",
           "url": "https://www.youtube.com/watch?v=cz9oegu-0L0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=650"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=650",
+          "by": "베르디"
         },
         {
           "no": 79,
@@ -3978,7 +4140,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'나는 잔인한 신을 믿는다'",
           "url": "https://www.youtube.com/watch?v=SvbL1svfa5c&t=2278s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=651"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=651",
+          "by": "베르디"
         },
         {
           "no": 80,
@@ -3986,7 +4149,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'대리석 같은 저 하늘에 맹세한다'",
           "url": "https://www.youtube.com/watch?v=YSVg-6WNXVI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=652"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=652",
+          "by": "베르디"
         },
         {
           "no": 81,
@@ -3994,15 +4158,17 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'주여! 제게 온갖 치욕을 주시는군요'",
           "url": "https://www.youtube.com/watch?v=ZIE813Sj86M",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=653"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=653",
+          "by": "베르디"
         },
         {
           "no": 82,
           "label": "스피커 82번",
           "page": "",
           "title": "'버들의 노래'",
-          "url": "https://www.youtube.com/watch?v=UPQl7AquOvw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=654"
+          "url": "https://www.youtube.com/watch?v=a_PegMZLork",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=654",
+          "by": "베르디"
         },
         {
           "no": 83,
@@ -4010,7 +4176,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'칼을 들었다고 두려워하지 말라'",
           "url": "https://www.youtube.com/watch?v=VduxRw8Rx5c",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=655"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=655",
+          "by": "베르디"
         },
         {
           "no": 84,
@@ -4018,7 +4185,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈팔스타프〉의 사중창",
           "url": "https://www.youtube.com/watch?v=PEyAr1-x7Gc&t=1263s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=656"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=656",
+          "by": "베르디"
         },
         {
           "no": 85,
@@ -4026,7 +4194,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'인생은 다 장난이야'",
           "url": "https://www.youtube.com/watch?v=I9-ncNt-w94",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=657"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=657",
+          "by": "베르디"
         },
         {
           "no": 86,
@@ -4034,14 +4203,15 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈테 데움〉",
           "url": "https://www.youtube.com/watch?v=XufEsN0QNck&t=11s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=658"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=658",
+          "by": "베르디"
         },
         {
           "no": 87,
           "label": "스피커 87번",
           "page": "",
           "title": "슈트라우스의 〈자라투스트라는 이렇게 말했다〉",
-          "url": "https://www.youtube.com/watch?v=D4d88IgvhK4",
+          "url": "https://www.youtube.com/watch?v=_yL2ekO1DNw",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=659"
         },
         {
@@ -4050,7 +4220,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "'일곱 베일의 춤'",
           "url": "https://www.youtube.com/watch?v=6oVaIuMI0II",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=660"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=660",
+          "by": "리하르트 슈트라우스"
         },
         {
           "no": 89,
@@ -4058,7 +4229,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈달빛〉",
           "url": "https://www.youtube.com/watch?v=U3u4pQ4WKOk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=661"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=661",
+          "by": "드뷔시"
         },
         {
           "no": 90,
@@ -4066,7 +4238,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈펠리아스와 멜리장드〉의 '탑의 이중창'",
           "url": "https://www.youtube.com/watch?v=FfdGld1Okls",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=662"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=662",
+          "by": "드뷔시"
         },
         {
           "no": 91,
@@ -4074,7 +4247,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈지옥의 오르페〉의 '지옥의 갤럽'",
           "url": "https://www.youtube.com/watch?v=sf9CtbLGzgw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=663"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=663",
+          "by": "오펜바흐"
         },
         {
           "no": 92,
@@ -4124,63 +4298,72 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 3번",
           "page": "",
           "title": "〈들장미〉",
-          "url": "https://www.youtube.com/watch?v=aUtf2ZHDUEA"
+          "url": "https://www.youtube.com/watch?v=aUtf2ZHDUEA",
+          "by": "슈베르트"
         },
         {
           "no": 6,
           "label": "스피커 6번",
           "page": "",
           "title": "〈송어〉",
-          "url": "https://www.youtube.com/watch?v=KvIwv9njoDw"
+          "url": "https://www.youtube.com/watch?v=KvIwv9njoDw",
+          "by": "슈베르트"
         },
         {
           "no": 7,
           "label": "스피커 7번",
           "page": "",
           "title": "〈실 잣는 그레첸〉",
-          "url": "https://www.youtube.com/watch?v=n39D3Djmask"
+          "url": "https://www.youtube.com/watch?v=n39D3Djmask",
+          "by": "슈베르트"
         },
         {
           "no": 10,
           "label": "스피커 10번",
           "page": "",
           "title": "〈잘 자요〉",
-          "url": "https://www.youtube.com/watch?v=ULqCWw6mB_s"
+          "url": "https://www.youtube.com/watch?v=ULqCWw6mB_s",
+          "by": "슈베르트"
         },
         {
           "no": 13,
           "label": "스피커 13번",
           "page": "",
           "title": "《카니발》 Op.9",
-          "url": "https://www.youtube.com/watch?v=YgAC-7xyxLk"
+          "url": "https://www.youtube.com/watch?v=YgAC-7xyxLk",
+          "by": "슈만"
         },
         {
           "no": 16,
           "label": "스피커 16번",
           "page": "",
           "title": "〈환상곡〉 Op.17",
-          "url": "https://www.youtube.com/watch?v=ZRZjHKX-JMA"
+          "url": "https://www.youtube.com/watch?v=ZRZjHKX-JMA",
+          "by": "슈만"
         },
         {
           "no": 17,
           "label": "스피커 17번",
           "page": "",
           "title": "〈트로이메라이〉",
-          "url": "https://www.youtube.com/watch?v=i12v2NQc2Ro"
+          "url": "https://www.youtube.com/watch?v=i12v2NQc2Ro",
+          "by": "슈만"
         },
         {
           "no": 18,
           "label": "스피커 18번",
           "page": "",
           "title": "《크라이슬레리아나》 Op.16",
-          "url": "https://www.youtube.com/watch?v=qSGpX-eAQq8"
+          "url": "https://www.youtube.com/watch?v=qSGpX-eAQq8",
+          "by": "슈만"
         },
         {
           "no": 19,
           "label": "스피커 19번",
           "page": "",
           "title": "〈너무나 아름다운 5월에〉",
-          "url": "https://www.youtube.com/watch?v=eopUL0Tgd3M"
+          "url": "https://www.youtube.com/watch?v=eopUL0Tgd3M",
+          "by": "슈만"
         },
         {
           "no": 25,
@@ -4194,161 +4377,184 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 29번",
           "page": "",
           "title": "〈교향곡 1번〉 Op.38",
-          "url": "https://www.youtube.com/watch?v=4YpkT_WGVnA"
+          "url": "https://www.youtube.com/watch?v=4YpkT_WGVnA",
+          "by": "슈만"
         },
         {
           "no": 30,
           "label": "스피커 30번",
           "page": "",
           "title": "〈피아노 협주곡 1번 a단조〉 Op.54",
-          "url": "https://www.youtube.com/watch?v=3jbHbDena_U"
+          "url": "https://www.youtube.com/watch?v=3jbHbDena_U",
+          "by": "슈만"
         },
         {
           "no": 32,
           "label": "스피커 32번",
           "page": "",
           "title": "〈첼로 협주곡 a단조〉 Op.129",
-          "url": "https://www.youtube.com/watch?v=cIZNsLs5L9g"
+          "url": "https://www.youtube.com/watch?v=cIZNsLs5L9g",
+          "by": "슈만"
         },
         {
           "no": 33,
           "label": "스피커 33번",
           "page": "",
           "title": "〈교향곡 3번〉 Op.97",
-          "url": "https://www.youtube.com/watch?v=3e4Y6VJC-Do"
+          "url": "https://www.youtube.com/watch?v=3e4Y6VJC-Do",
+          "by": "슈만"
         },
         {
           "no": 35,
           "label": "스피커 35번",
           "page": "",
           "title": "〈헝가리 무곡〉 WoO 1",
-          "url": "https://www.youtube.com/watch?v=YFRFgRm1BYE"
+          "url": "https://www.youtube.com/watch?v=YFRFgRm1BYE",
+          "by": "브람스"
         },
         {
           "no": 39,
           "label": "스피커 39번",
           "page": "",
           "title": "〈피아노 소나타 1번 C장조〉 Op.1",
-          "url": "https://www.youtube.com/watch?v=sdlTTS2av9g"
+          "url": "https://www.youtube.com/watch?v=uk1kwhb9TGQ",
+          "by": "브람스"
         },
         {
           "no": 42,
           "label": "스피커 42번",
           "page": "",
           "title": "〈로베르트 슈만의 주제에 의한 변주곡〉 Op.9",
-          "url": "https://www.youtube.com/watch?v=Cx9Tije-nwk"
+          "url": "https://www.youtube.com/watch?v=Cx9Tije-nwk",
+          "by": "브람스"
         },
         {
           "no": 46,
           "label": "스피커 46번",
           "page": "",
           "title": "〈피아노3중주 1번 B장조〉 Op.8",
-          "url": "https://www.youtube.com/watch?v=w2V6eAWn358"
+          "url": "https://www.youtube.com/watch?v=w2V6eAWn358",
+          "by": "브람스"
         },
         {
           "no": 51,
           "label": "스피커 51번",
           "page": "",
           "title": "〈피아노4중주 3번 c단조〉 Op.60",
-          "url": "https://www.youtube.com/watch?v=49GKb5UAFIQ"
+          "url": "https://www.youtube.com/watch?v=49GKb5UAFIQ",
+          "by": "브람스"
         },
         {
           "no": 54,
           "label": "스피커 54번",
           "page": "",
           "title": "〈피아노 협주곡 1번 d단조〉 Op.15",
-          "url": "https://www.youtube.com/watch?v=1jB_6fpYY3o"
+          "url": "https://www.youtube.com/watch?v=1jB_6fpYY3o",
+          "by": "브람스"
         },
         {
           "no": 56,
           "label": "스피커 56번",
           "page": "",
           "title": "〈현악6중주 1번 B♭장조〉 Op.18",
-          "url": "https://www.youtube.com/watch?v=4XXFsv2BB24"
+          "url": "https://www.youtube.com/watch?v=4XXFsv2BB24",
+          "by": "브람스"
         },
         {
           "no": 59,
           "label": "스피커 59번",
           "page": "",
           "title": "〈호른3중주 E♭장조〉 Op.40",
-          "url": "https://www.youtube.com/watch?v=BLSXaJIaKfo"
+          "url": "https://www.youtube.com/watch?v=BLSXaJIaKfo",
+          "by": "브람스"
         },
         {
           "no": 61,
           "label": "스피커 61번",
           "page": "",
           "title": "〈헨델 주제의 변주곡과 푸가〉 Op.24",
-          "url": "https://www.youtube.com/watch?v=vQDMIZgtCpU"
+          "url": "https://www.youtube.com/watch?v=vQDMIZgtCpU",
+          "by": "브람스"
         },
         {
           "no": 64,
           "label": "스피커 64번",
           "page": "",
           "title": "〈독일 레퀴엠〉 Op.45",
-          "url": "https://www.youtube.com/watch?v=vmdLp6WOGyg"
+          "url": "https://www.youtube.com/watch?v=vmdLp6WOGyg",
+          "by": "브람스"
         },
         {
           "no": 70,
           "label": "스피커 70번",
           "page": "",
           "title": "〈교향곡 1번〉 Op.68",
-          "url": "https://www.youtube.com/watch?v=9Ij6I_zhBdU"
+          "url": "https://www.youtube.com/watch?v=9Ij6I_zhBdU",
+          "by": "브람스"
         },
         {
           "no": 73,
           "label": "스피커 73번",
           "page": "",
           "title": "〈교향곡 2번〉 Op.73",
-          "url": "https://www.youtube.com/watch?v=qbcfuMlNRWg"
+          "url": "https://www.youtube.com/watch?v=qbcfuMlNRWg",
+          "by": "브람스"
         },
         {
           "no": 74,
           "label": "스피커 74번",
           "page": "",
           "title": "〈바이올린 협주곡 1번 D장조〉 Op.77",
-          "url": "https://www.youtube.com/watch?v=UFl9xuYP5T8"
+          "url": "https://www.youtube.com/watch?v=UFl9xuYP5T8",
+          "by": "브람스"
         },
         {
           "no": 76,
           "label": "스피커 76번",
           "page": "",
           "title": "《대학 축전 서곡》 Op. 80",
-          "url": "https://www.youtube.com/watch?v=R5pzr5655yw"
+          "url": "https://www.youtube.com/watch?v=R5pzr5655yw",
+          "by": "브람스"
         },
         {
           "no": 77,
           "label": "스피커 77번",
           "page": "",
           "title": "《비극적 서곡》 Op. 81",
-          "url": "https://www.youtube.com/watch?v=Pkm3SbIPgWM"
+          "url": "https://www.youtube.com/watch?v=Pkm3SbIPgWM",
+          "by": "브람스"
         },
         {
           "no": 78,
           "label": "스피커 78번",
           "page": "",
           "title": "〈피아노 협주곡 2번 B♭장조〉 Op.83",
-          "url": "https://www.youtube.com/watch?v=y4YqWXmF9Dg"
+          "url": "https://www.youtube.com/watch?v=y4YqWXmF9Dg",
+          "by": "브람스"
         },
         {
           "no": 83,
           "label": "스피커 83번",
           "page": "",
           "title": "〈교향곡 3번〉의 1악장",
-          "url": "https://www.youtube.com/watch?v=u68ETRjNQME"
+          "url": "https://www.youtube.com/watch?v=u68ETRjNQME",
+          "by": "브람스"
         },
         {
           "no": 85,
           "label": "스피커 85번",
           "page": "",
           "title": "〈교향곡 4번〉 Op.98",
-          "url": "https://www.youtube.com/watch?v=o69YVL_XKJo"
+          "url": "https://www.youtube.com/watch?v=o69YVL_XKJo",
+          "by": "브람스"
         },
         {
           "no": 86,
           "label": "스피커 86번",
           "page": "",
           "title": "〈이중 협주곡〉의 2악장",
-          "url": "https://www.youtube.com/watch?v=5OjLKhmzQTA&t=1132s"
+          "url": "https://www.youtube.com/watch?v=5OjLKhmzQTA&t=1132s",
+          "by": "브람스"
         }
       ],
       "keyPosts": [],
@@ -4376,7 +4582,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈들장미〉 D.257",
           "url": "https://www.youtube.com/watch?v=aUtf2ZHDUEA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=746"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=746",
+          "by": "슈베르트"
         },
         {
           "no": 4,
@@ -4384,7 +4591,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈마왕〉 D.328",
           "url": "https://www.youtube.com/watch?v=JS91p-vmSf0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=747"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=747",
+          "by": "슈베르트"
         },
         {
           "no": 5,
@@ -4392,7 +4600,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈세레나데〉 D.957",
           "url": "https://www.youtube.com/watch?v=ga6gmqCfAro",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=748"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=748",
+          "by": "슈베르트"
         },
         {
           "no": 6,
@@ -4400,7 +4609,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈송어〉 D.550",
           "url": "https://www.youtube.com/watch?v=KvIwv9njoDw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=749"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=749",
+          "by": "슈베르트"
         },
         {
           "no": 7,
@@ -4408,7 +4618,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈실 잣는 그레첸〉 D.118",
           "url": "https://www.youtube.com/watch?v=n39D3Djmask",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=750"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=750",
+          "by": "슈베르트"
         },
         {
           "no": 8,
@@ -4416,7 +4627,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈실 잣는 그레첸〉의 두 번째 연의 마지막 행",
           "url": "https://www.youtube.com/watch?v=n39D3Djmask&t=104s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=751"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=751",
+          "by": "슈베르트"
         },
         {
           "no": 9,
@@ -4424,7 +4636,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈아틀라스〉 D.957",
           "url": "https://www.youtube.com/watch?v=YiluJ9_D2ug",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=752"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=752",
+          "by": "슈베르트"
         },
         {
           "no": 10,
@@ -4432,7 +4645,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈잘 자요〉",
           "url": "https://www.youtube.com/watch?v=ULqCWw6mB_s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=753"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=753",
+          "by": "슈베르트"
         },
         {
           "no": 11,
@@ -4440,7 +4654,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈보리수〉",
           "url": "https://www.youtube.com/watch?v=ON6Y_V3SJME",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=754"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=754",
+          "by": "슈베르트"
         },
         {
           "no": 12,
@@ -4448,7 +4663,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈아베크 변주곡〉 Op.1",
           "url": "https://www.youtube.com/watch?v=0Tdequkfh8Y",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=755"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=755",
+          "by": "슈만"
         },
         {
           "no": 13,
@@ -4456,7 +4672,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《카니발》 Op.9",
           "url": "https://www.youtube.com/watch?v=YgAC-7xyxLk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=756"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=756",
+          "by": "슈만"
         },
         {
           "no": 14,
@@ -4464,7 +4681,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향적 연습곡〉 Op.13",
           "url": "https://www.youtube.com/watch?v=G1FFWgzk4vI",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=757"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=757",
+          "by": "슈만"
         },
         {
           "no": 15,
@@ -4472,7 +4690,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 1번 f#단조〉 Op.11",
           "url": "https://www.youtube.com/watch?v=2bKWRDsC02o",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=758"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=758",
+          "by": "슈만"
         },
         {
           "no": 16,
@@ -4480,7 +4699,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈환상곡〉 Op.17",
           "url": "https://www.youtube.com/watch?v=ZRZjHKX-JMA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=759"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=759",
+          "by": "슈만"
         },
         {
           "no": 17,
@@ -4488,7 +4708,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈트로이메라이〉",
           "url": "https://www.youtube.com/watch?v=i12v2NQc2Ro",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=760"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=760",
+          "by": "슈만"
         },
         {
           "no": 18,
@@ -4496,7 +4717,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《크라이슬레리아나》 Op.16",
           "url": "https://www.youtube.com/watch?v=qSGpX-eAQq8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=761"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=761",
+          "by": "슈만"
         },
         {
           "no": 19,
@@ -4504,7 +4726,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈너무나 아름다운 5월에〉",
           "url": "https://www.youtube.com/watch?v=eopUL0Tgd3M",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=762"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=762",
+          "by": "슈만"
         },
         {
           "no": 20,
@@ -4512,7 +4735,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈장미, 백합, 비둘기, 태양〉",
           "url": "https://www.youtube.com/watch?v=vxv2_L3SAn0",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=763"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=763",
+          "by": "슈만"
         },
         {
           "no": 21,
@@ -4520,7 +4744,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈나 원망하지 않으리〉",
           "url": "https://www.youtube.com/watch?v=StRNDHuPD-M",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=764"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=764",
+          "by": "슈만"
         },
         {
           "no": 22,
@@ -4528,7 +4753,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈맑게 갠 여름 아침에〉",
           "url": "https://www.youtube.com/watch?v=mEtqK7-DkB8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=765"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=765",
+          "by": "슈만"
         },
         {
           "no": 23,
@@ -4536,7 +4762,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈오래된 불길한 노래들〉",
           "url": "https://www.youtube.com/watch?v=mRg8615YCRw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=766"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=766",
+          "by": "슈만"
         },
         {
           "no": 24,
@@ -4544,7 +4771,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈헌정〉",
           "url": "https://www.youtube.com/watch?v=UXDz0aByZVc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=767"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=767",
+          "by": "슈만"
         },
         {
           "no": 25,
@@ -4568,7 +4796,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈'한여름 밤의 꿈' 서곡〉 Op.21",
           "url": "https://www.youtube.com/watch?v=wIcImOYivDA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=770"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=770",
+          "by": "멘델스존"
         },
         {
           "no": 28,
@@ -4576,7 +4805,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈'한여름 밤의 꿈' 스케르초〉",
           "url": "https://www.youtube.com/watch?v=sUm41WqTix8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=771"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=771",
+          "by": "멘델스존"
         },
         {
           "no": 29,
@@ -4584,7 +4814,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 1번〉 Op.38",
           "url": "https://www.youtube.com/watch?v=4YpkT_WGVnA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=772"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=772",
+          "by": "슈만"
         },
         {
           "no": 30,
@@ -4592,7 +4823,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 협주곡 a단조〉 Op.54",
           "url": "https://www.youtube.com/watch?v=3jbHbDena_U",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=773"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=773",
+          "by": "슈만"
         },
         {
           "no": 31,
@@ -4600,7 +4832,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈괴테 '파우스트'의 장면들〉 WoO 3",
           "url": "https://www.youtube.com/watch?v=fYU1z3LJIL4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=774"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=774",
+          "by": "슈만"
         },
         {
           "no": 32,
@@ -4608,7 +4841,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈첼로 협주곡 a단조〉 Op.129",
           "url": "https://www.youtube.com/watch?v=cIZNsLs5L9g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=775"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=775",
+          "by": "슈만"
         },
         {
           "no": 33,
@@ -4616,7 +4850,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 3번〉 Op.97",
           "url": "https://www.youtube.com/watch?v=3e4Y6VJC-Do",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=776"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=776",
+          "by": "슈만"
         },
         {
           "no": 34,
@@ -4624,7 +4859,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 소나타 3번 f단조〉 Op.5",
           "url": "https://www.youtube.com/watch?v=aREl1AXP7B4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=777"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=777",
+          "by": "브람스"
         },
         {
           "no": 35,
@@ -4632,7 +4868,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《헝가리 무곡》 WoO 1",
           "url": "https://www.youtube.com/watch?v=YFRFgRm1BYE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=778"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=778",
+          "by": "브람스"
         },
         {
           "no": 36,
@@ -4640,7 +4877,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《헝가리 무곡》오케스트라 버전",
           "url": "https://www.youtube.com/watch?v=6tqOMxaGgBU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=779"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=779",
+          "by": "브람스"
         },
         {
           "no": 37,
@@ -4655,16 +4893,18 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 38번",
           "page": "",
           "title": "〈헝가리 무곡〉의 다섯 번째 곡",
-          "url": "https://www.youtube.com/watch?v=rT5M9wnq480",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=781"
+          "url": "https://www.youtube.com/watch?v=Nzo3atXtm54",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=781",
+          "by": "브람스"
         },
         {
           "no": 39,
           "label": "스피커 39번",
           "page": "",
           "title": "〈피아노 소나타 1번 C장조〉 Op.1",
-          "url": "https://www.youtube.com/watch?v=sdlTTS2av9g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=782"
+          "url": "https://www.youtube.com/watch?v=uk1kwhb9TGQ",
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=782",
+          "by": "브람스"
         },
         {
           "no": 40,
@@ -4672,7 +4912,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈F-A-E 소나타〉 WoO 22",
           "url": "https://www.youtube.com/watch?v=QoyziXiaqDo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=783"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=783",
+          "by": "슈만 · 브람스 · 디트리히"
         },
         {
           "no": 41,
@@ -4688,7 +4929,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈로베르트 슈만 주제에 의한 변주곡〉 Op.9",
           "url": "https://www.youtube.com/watch?v=Cx9Tije-nwk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=785"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=785",
+          "by": "브람스"
         },
         {
           "no": 43,
@@ -4696,7 +4938,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《분테 블레터》 Op.99 중 한 곡",
           "url": "https://www.youtube.com/watch?v=UORCmvRo7GY",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=786"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=786",
+          "by": "슈만"
         },
         {
           "no": 44,
@@ -4720,7 +4963,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노3중주 1번 B장조〉 Op.8",
           "url": "https://www.youtube.com/watch?v=w2V6eAWn358",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=789"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=789",
+          "by": "브람스"
         },
         {
           "no": 47,
@@ -4744,7 +4988,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈자장가〉 Op.49",
           "url": "https://www.youtube.com/watch?v=T6nb35I9w-8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=792"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=792",
+          "by": "브람스"
         },
         {
           "no": 50,
@@ -4752,7 +4997,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈로망스 a단조〉 WoO 28",
           "url": "https://www.youtube.com/watch?v=uuo4erQWWUU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=793"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=793",
+          "by": "클라라 슈만"
         },
         {
           "no": 51,
@@ -4760,7 +5006,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노4중주 3번 c단조〉 Op.60",
           "url": "https://www.youtube.com/watch?v=49GKb5UAFIQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=794"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=794",
+          "by": "브람스"
         },
         {
           "no": 52,
@@ -4768,7 +5015,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈하프와 호른으로 반주하는 네 개의 여성 합창곡〉 Op.17",
           "url": "https://www.youtube.com/watch?v=9DaXtjHLAZ8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=795"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=795",
+          "by": "브람스"
         },
         {
           "no": 53,
@@ -4776,7 +5024,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈a♭단조 푸가〉 WoO 8",
           "url": "https://www.youtube.com/watch?v=TN4TB3U5KXc",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=796"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=796",
+          "by": "브람스"
         },
         {
           "no": 54,
@@ -4784,7 +5033,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 협주곡 1번 d단조〉 Op.15",
           "url": "https://www.youtube.com/watch?v=1jB_6fpYY3o",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=797"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=797",
+          "by": "브람스"
         },
         {
           "no": 55,
@@ -4800,7 +5050,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈현악6중주 1번 B♭장조〉 2악장",
           "url": "https://www.youtube.com/watch?v=4XXFsv2BB24",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=799"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=799",
+          "by": "브람스"
         },
         {
           "no": 57,
@@ -4808,7 +5059,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노5중주 f단조〉 Op.34",
           "url": "https://www.youtube.com/watch?v=JyOtXL-0fAQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=800"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=800",
+          "by": "브람스"
         },
         {
           "no": 58,
@@ -4816,7 +5068,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "두 번째 주제가 이어지는 부분",
           "url": "https://www.youtube.com/watch?v=b-DqO_D1g1g&t=85s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=801"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=801",
+          "by": "브람스"
         },
         {
           "no": 59,
@@ -4824,7 +5077,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈호른3중주 E♭장조〉 Op.40",
           "url": "https://www.youtube.com/watch?v=BLSXaJIaKfo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=802"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=802",
+          "by": "브람스"
         },
         {
           "no": 60,
@@ -4832,7 +5086,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《열여섯 개 왈츠》 Op.39",
           "url": "https://www.youtube.com/watch?v=tbmuKmZVAS4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=803"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=803",
+          "by": "브람스"
         },
         {
           "no": 61,
@@ -4840,7 +5095,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈헨델 주제의 변주곡과 푸가〉 Op.24",
           "url": "https://www.youtube.com/watch?v=vQDMIZgtCpU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=804"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=804",
+          "by": "브람스"
         },
         {
           "no": 62,
@@ -4848,7 +5104,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈슈만 주제의 네 손을 위한 변주곡〉 Op.23",
           "url": "https://www.youtube.com/watch?v=KFBaijRlwsw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=805"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=805",
+          "by": "브람스"
         },
         {
           "no": 63,
@@ -4856,7 +5113,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈파가니니 주제의 변주곡〉 Op.35",
           "url": "https://www.youtube.com/watch?v=1EIE78D0m1g",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=806"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=806",
+          "by": "브람스"
         },
         {
           "no": 64,
@@ -4864,7 +5122,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈독일 레퀴엠〉 Op.45",
           "url": "https://www.youtube.com/watch?v=vmdLp6WOGyg",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=807"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=807",
+          "by": "브람스"
         },
         {
           "no": 65,
@@ -4872,7 +5131,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈독일 레퀴엠〉 2번 곡",
           "url": "https://www.youtube.com/watch?v=z1GHq20aztU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=808"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=808",
+          "by": "브람스"
         },
         {
           "no": 66,
@@ -4880,7 +5140,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "클라이맥스 직전에 긴장이 고조되는 부분",
           "url": "https://www.youtube.com/watch?v=ZXDR4UpUC4o&t=1247s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=809"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=809",
+          "by": "브람스"
         },
         {
           "no": 67,
@@ -4888,7 +5149,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈알토 랩소디〉 Op.53",
           "url": "https://www.youtube.com/watch?v=GheHLR05Nww",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=810"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=810",
+          "by": "브람스"
         },
         {
           "no": 68,
@@ -4904,7 +5166,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈하이든 주제에 의한 변주곡〉의 여덟 번째 변주",
           "url": "https://www.youtube.com/watch?v=oMJVCdhJZPk&t=853s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=812"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=812",
+          "by": "브람스"
         },
         {
           "no": 70,
@@ -4912,7 +5175,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 1번〉 Op.68",
           "url": "https://www.youtube.com/watch?v=9Ij6I_zhBdU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=813"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=813",
+          "by": "브람스"
         },
         {
           "no": 71,
@@ -4936,7 +5200,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 2번〉 Op.73",
           "url": "https://www.youtube.com/watch?v=qbcfuMlNRWg",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=816"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=816",
+          "by": "브람스"
         },
         {
           "no": 74,
@@ -4944,7 +5209,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈바이올린 협주곡 1번 D장조〉 Op.77",
           "url": "https://www.youtube.com/watch?v=UFl9xuYP5T8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=817"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=817",
+          "by": "브람스"
         },
         {
           "no": 75,
@@ -4952,7 +5218,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈바이올린 협주곡 1번 D장조〉의 2악장 도입부",
           "url": "https://www.youtube.com/watch?v=UFl9xuYP5T8&t=1450s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=818"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=818",
+          "by": "브람스"
         },
         {
           "no": 76,
@@ -4960,7 +5227,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《대학 축전 서곡》 Op. 80",
           "url": "https://www.youtube.com/watch?v=R5pzr5655yw",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=819"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=819",
+          "by": "브람스"
         },
         {
           "no": 77,
@@ -4968,7 +5236,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《비극적 서곡》 Op. 81",
           "url": "https://www.youtube.com/watch?v=Pkm3SbIPgWM",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=820"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=820",
+          "by": "브람스"
         },
         {
           "no": 78,
@@ -4976,7 +5245,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈피아노 협주곡 2번 B♭장조〉 Op.83",
           "url": "https://www.youtube.com/watch?v=y4YqWXmF9Dg",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=821"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=821",
+          "by": "브람스"
         },
         {
           "no": 79,
@@ -4984,7 +5254,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《피아노 소품》 Op. 76",
           "url": "https://www.youtube.com/watch?v=8NZ3mZLSO0s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=822"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=822",
+          "by": "브람스"
         },
         {
           "no": 80,
@@ -4992,7 +5263,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《세 개의 인터메조》 Op. 117",
           "url": "https://www.youtube.com/watch?v=ZNqdtkYV23c",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=823"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=823",
+          "by": "브람스"
         },
         {
           "no": 81,
@@ -5000,7 +5272,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《두 개의 랩소디》 Op.79",
           "url": "https://www.youtube.com/watch?v=4DwDcAOGEWE",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=824"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=824",
+          "by": "브람스"
         },
         {
           "no": 82,
@@ -5008,7 +5281,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈우리는 걸었네〉 Op.96",
           "url": "https://www.youtube.com/watch?v=VvQIPOr94I4",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=825"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=825",
+          "by": "브람스"
         },
         {
           "no": 83,
@@ -5016,7 +5290,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 3번〉의 1악장",
           "url": "https://www.youtube.com/watch?v=u68ETRjNQME",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=826"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=826",
+          "by": "브람스"
         },
         {
           "no": 84,
@@ -5032,7 +5307,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈교향곡 4번〉 Op.98",
           "url": "https://www.youtube.com/watch?v=o69YVL_XKJo",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=828"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=828",
+          "by": "브람스"
         },
         {
           "no": 86,
@@ -5040,7 +5316,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈이중 협주곡〉의 2악장",
           "url": "https://www.youtube.com/watch?v=5OjLKhmzQTA&t=1132s",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=829"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=829",
+          "by": "브람스"
         },
         {
           "no": 87,
@@ -5048,7 +5325,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈현악5중주 2번〉 Op.111",
           "url": "https://www.youtube.com/watch?v=C4_SalrSmbA",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=830"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=830",
+          "by": "브람스"
         },
         {
           "no": 88,
@@ -5056,7 +5334,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈클라리넷5중주〉 Op.115",
           "url": "https://www.youtube.com/watch?v=RKZw_nR0D_c",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=831"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=831",
+          "by": "브람스"
         },
         {
           "no": 89,
@@ -5064,7 +5343,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈사람에게 닥치는 것이 짐승에게 닥치는 것과 같으니〉",
           "url": "https://www.youtube.com/watch?v=2gFtqO4BFFk",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=832"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=832",
+          "by": "브람스"
         },
         {
           "no": 90,
@@ -5072,7 +5352,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈내가 만일 사람의 언어와 천사들의 말을 할지라도〉",
           "url": "https://www.youtube.com/watch?v=VRcJvpyozoQ",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=833"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=833",
+          "by": "브람스"
         },
         {
           "no": 91,
@@ -5080,7 +5361,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "〈오, 세상이여 나는 이제 너의 곁을 떠나야 하네〉",
           "url": "https://www.youtube.com/watch?v=JhWi4I3O1VU",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=834"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=834",
+          "by": "브람스"
         },
         {
           "no": 92,
@@ -5088,7 +5370,8 @@ window.CLASSIC_LISTENING_DATA = {
           "page": "",
           "title": "《오르간을 위한 열한 개의 코랄 전주곡》 11번 곡",
           "url": "https://www.youtube.com/watch?v=i2cEmF2uHl8",
-          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1624"
+          "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1624",
+          "by": "브람스"
         }
       ]
     },
@@ -5155,7 +5438,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 38번",
           "page": "",
           "title": "차이콥스키의 〈발레 백조의 호수〉 Op.20 중 2막 10번 정경",
-          "url": "https://www.youtube.com/watch?v=L8Kn1nkYNCI&t=1652s"
+          "url": "https://www.youtube.com/watch?v=WQjIKkZEK7I"
         },
         {
           "no": 45,
@@ -5239,7 +5522,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 99번",
           "page": "",
           "title": "라흐마니노프의 〈피아노 협주곡 3번〉 Op.30",
-          "url": "https://www.youtube.com/watch?v=wBca3z7bAtE"
+          "url": "https://www.youtube.com/watch?v=DPJL488cfRw"
         },
         {
           "no": 100,
@@ -5281,7 +5564,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 112번",
           "page": "",
           "title": "쇼스타코비치의 〈교향곡 5번〉 Op.47",
-          "url": "https://www.youtube.com/watch?v=9AQMA0XLuAo"
+          "url": "https://www.youtube.com/watch?v=cg0M4LzEITQ"
         },
         {
           "no": 113,
@@ -6088,7 +6371,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 99번",
           "page": "",
           "title": "라흐마니노프의 〈피아노 협주곡 3번〉 Op.30",
-          "url": "https://www.youtube.com/watch?v=wBca3z7bAtE",
+          "url": "https://www.youtube.com/watch?v=DPJL488cfRw",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1499"
         },
         {
@@ -6160,7 +6443,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 108번",
           "page": "",
           "title": "프로코피예프의 〈피터와 늑대〉 Op.67",
-          "url": "https://www.youtube.com/watch?v=JfByPqBS3GU",
+          "url": "https://www.youtube.com/watch?v=oZ5WMZUbKy4",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1490"
         },
         {
@@ -6299,7 +6582,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 13번",
           "page": "",
           "title": "라벨의 〈볼레로〉",
-          "url": "https://www.youtube.com/watch?v=E9PiL5icwic"
+          "url": "https://www.youtube.com/watch?v=cmNEvSFWftc"
         },
         {
           "no": 14,
@@ -6851,7 +7134,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 2번",
           "page": "",
           "title": "2019년 방탄소년단의 스티븐 콜베어 쇼",
-          "url": "https://www.youtube.com/watch?v=BtLD72Uro8U"
+          "url": "https://www.youtube.com/watch?v=9TJLnlVRTn0"
         },
         {
           "no": 6,
@@ -6879,7 +7162,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 12번",
           "page": "",
           "title": "비틀스의 〈Please Please Me〉",
-          "url": "https://www.youtube.com/watch?v=77lgETdaUpE&t=183s"
+          "url": "https://www.youtube.com/watch?v=ip7zr7KQgmY"
         },
         {
           "no": 14,
@@ -7096,7 +7379,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 2번",
           "page": "",
           "title": "2019년 방탄소년단의 스티븐 콜베어 쇼",
-          "url": "https://www.youtube.com/watch?v=BtLD72Uro8U",
+          "url": "https://www.youtube.com/watch?v=9TJLnlVRTn0",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1817"
         },
         {
@@ -7176,7 +7459,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 12번",
           "page": "",
           "title": "비틀스의 〈Please Please Me〉",
-          "url": "https://www.youtube.com/watch?v=77lgETdaUpE&t=183s",
+          "url": "https://www.youtube.com/watch?v=ip7zr7KQgmY",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1827"
         },
         {
@@ -7416,7 +7699,7 @@ window.CLASSIC_LISTENING_DATA = {
           "label": "스피커 42번",
           "page": "",
           "title": "영화 〈그리스인 조르바〉의 명장면",
-          "url": "https://www.youtube.com/watch?v=BS0w3Wkric8&t=29s",
+          "url": "https://www.youtube.com/watch?v=_7Pq6_cVPKk",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1857"
         },
         {

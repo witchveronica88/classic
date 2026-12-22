@@ -18,6 +18,9 @@
 | 파일 | 작곡가 | 만든 사람 | 이용 허락 | 원본 |
 |---|---|---|---|---|
 | `hildegard.jpg` | 힐데가르트 폰 빙엔 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg) |
+| `machaut.jpg` | 마쇼 | 작자 미상(14세기 필사본) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Machaut_1.jpg) |
+| `dufay.jpg` | 뒤파이 | 작자 미상(Martin Le Franc 「Champion des dames」 필사본, 1451) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:DufayBinchois.jpg) |
+| `josquin.jpg` | 조스캥 데 프레 | 작자 미상(Opmeer 책의 목판화, 1611) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Josquin_woodcut.jpg) |
 | `palestrina.jpg` | 팔레스트리나 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Giovanni_Pierluigi_da_Palestrina.jpg) |
 | `monteverdi.jpg` | 몬테베르디 | Bernardo Strozzi | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg) |
 | `corelli.jpg` | 코렐리 | Hugh Howard | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Arcangelo_Corelli,_portrait_by_Hugh_Howard_(1697).jpg) |
