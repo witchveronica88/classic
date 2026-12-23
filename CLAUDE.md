@@ -51,7 +51,7 @@
   - 사전의 굵은 한 줄 정의는 한 문장으로 쓴다. 예로 드는 곡은 '들어 볼 곡'(listen)에, 덧붙일 설명은 자세한 설명(detail)에 넣는다
 - `study-data.js`를 고치면 `index.html`의 `<script src="study-data.js?v=숫자">` 숫자를 하나 올린다. 안 올리면 휴대폰에 남은 예전 파일과 섞여 화면이 멈출 수 있다.
 - `listening-data.js`(난처한 클래식 수록 음악)는 `tools/import-nanclassic.py`로 만든다. 손으로 고치지 말고 원본 HTML로 다시 만들고, 바뀌면 `listening-data.js?v=` 숫자도 올린다.
-- 열리지 않는 듣기 영상은 `tools/import-nanclassic.py`의 `LINKS` · `WRONG_LINKS`에 새 주소를 적고 `--update`로 다시 적용한다. 새 영상은 열리는지, 곡 · 연주자가 맞는지 확인하고 넣는다. 5~7권 곡 앞의 작곡가는 같은 파일의 `TRACK_COMPOSERS`에 있다.
+- 열리지 않는 듣기 영상은 `tools/import-nanclassic.py`의 `LINKS` · `WRONG_LINKS`에 새 주소를 적고 `--update`로 다시 적용한다. 새 영상은 열리는지, 곡 · 연주자가 맞는지 확인하고 넣는다. 5~7권 곡 앞의 작곡가는 같은 파일의 `TRACK_COMPOSERS`에, 잘리거나 따옴표가 틀린 곡 이름을 바로잡은 표는 `TITLES`에 있다.
 - 누구나 볼 수 있는 사이트라 공연 기록에 예매번호를 적지 않는다(사용자 2026-12-22에 뺌). 좌석과 매수만 둔다.
 - 대표곡의 듣기 링크는 작곡가의 `play`에 적는다(형식은 README). 같은 곡이 맞는지 확인한 것만 넣는다.
 - 새 작곡가의 `id`는 마지막 번호 다음으로 붙인다. 있던 `id` · 대표곡 차례 · 생애 차례는 바꾸지 않는다(퀴즈 기록이 여기에 묶임).

@@ -276,7 +276,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 11,
           "label": "스피커 11번",
           "page": "",
-          "title": "〈푸가의 기법〉 BWV 1080 (바흐) ’대선율 1’",
+          "title": "〈푸가의 기법〉 BWV 1080 (바흐) '대선율 1'",
           "url": "https://www.youtube.com/watch?v=_FubJGJaxVY",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=63"
         },
@@ -292,7 +292,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 13,
           "label": "스피커 13번",
           "page": "",
-          "title": "시계의 추가 왔다 갔다 하는 소리 - 〈교향곡 101번 d단조〉 “시계” Hob.…",
+          "title": "시계의 추가 왔다 갔다 하는 소리 - 〈교향곡 101번 D장조〉 '시계' Hob. I:101 (하이든) 2악장",
           "url": "https://www.youtube.com/watch?v=c4mFRJLtI54",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=61"
         },
@@ -316,7 +316,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 16,
           "label": "스피커 16번",
           "page": "",
-          "title": "〈교향곡 25번 g단조〉 K.183 1악장 - 높은 미♭에서 낮은 파#으로 떨어…",
+          "title": "〈교향곡 25번 g단조〉 K.183 1악장 - 높은 미♭에서 낮은 파#으로 떨어지는 부분",
           "url": "https://www.youtube.com/watch?v=0uZOHej8H7g&t=4s",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=58"
         },
@@ -324,7 +324,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 17,
           "label": "스피커 17번",
           "page": "",
-          "title": "〈교향곡 25번 g단조〉 K.183 1악장 - 음이 급상승하면서 파도처럼 요동치…",
+          "title": "〈교향곡 25번 g단조〉 K.183 1악장 - 음이 급상승하면서 파도처럼 요동치는 부분",
           "url": "https://www.youtube.com/watch?v=0uZOHej8H7g&t=6s",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=57"
         },
@@ -388,7 +388,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 25,
           "label": "스피커 25번",
           "page": "",
-          "title": "무조성 현대음악 - 〈달에 홀린 피에로〉 Op. 21 (쇤베르크) 1부 ‘달에 취…",
+          "title": "무조성 현대음악 - 〈달에 홀린 피에로〉 Op. 21 (쇤베르크) 1부 '달에 취하여'",
           "url": "https://www.youtube.com/watch?v=UerrKaDBmg0",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=51"
         },
@@ -428,7 +428,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 30,
           "label": "스피커 30번",
           "page": "",
-          "title": "〈후궁 탈출〉 K.384 1막 ‘여자의 꽁무니만 쫓아다니는 그런 놈들은'",
+          "title": "〈후궁 탈출〉 K.384 1막 '여자의 꽁무니만 쫓아다니는 그런 놈들은'",
           "url": "https://www.youtube.com/watch?v=0rwTJ22HPgk",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=46"
         },
@@ -540,7 +540,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 44,
           "label": "스피커 44번",
           "page": "",
-          "title": "〈피아노 협주곡 24번 c단조〉 K.491 3악장 - 1변주 중 반음계 나타나는 …",
+          "title": "〈피아노 협주곡 24번 c단조〉 K.491 3악장 - 1변주 중 반음계 나타나는 부분",
           "url": "https://www.youtube.com/watch?v=Y1GTgCn9PCo",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=31"
         },
@@ -580,7 +580,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 49,
           "label": "스피커 49번",
           "page": "p.314",
-          "title": "〈돈 조반니〉 K.527 1막 '자, 손을 잡읍시다’",
+          "title": "〈돈 조반니〉 K.527 1막 '자, 손을 잡읍시다'",
           "url": "https://www.youtube.com/watch?v=cG4pdQNLmn4",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=26"
         },
@@ -1009,7 +1009,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 28,
           "label": "스피커 28번",
           "page": "",
-          "title": "〈피아노 소나타 14번 c#단조〉 Op. 27-2 \"월광\" 1악장 - 감7화음 아르페…",
+          "title": "〈피아노 소나타 14번 c#단조〉 Op. 27-2 \"월광\" 1악장 - 감7화음 아르페지오",
           "url": "https://www.youtube.com/watch?v=AtcPhQB7rh0",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=117"
         },
@@ -1089,7 +1089,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 38,
           "label": "스피커 38번",
           "page": "",
-          "title": "〈피아노 소나타 23번 f단조〉 Op. 57 \"열정\" 1악장 - 2주제 이후의 새로운…",
+          "title": "〈피아노 소나타 23번 f단조〉 Op. 57 \"열정\" 1악장 - 2주제 이후의 새로운 선율",
           "url": "https://www.youtube.com/watch?v=73rMf0OtycA",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=107"
         },
@@ -3760,7 +3760,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 37,
           "label": "스피커 37번",
           "page": "",
-          "title": "'사랑은 장밋빛 날개를 타고’",
+          "title": "'사랑은 장밋빛 날개를 타고'",
           "url": "https://www.youtube.com/watch?v=UckbG3HfWwg",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=609",
           "by": "베르디"
@@ -7650,7 +7650,7 @@ window.CLASSIC_LISTENING_DATA = {
           "no": 36,
           "label": "스피커 36번",
           "page": "",
-          "title": "〈You've Got To Hide Your Love Away〉中 탬버린과 알토 …",
+          "title": "〈You've Got To Hide Your Love Away〉中 탬버린과 알토 플루트 소리",
           "url": "https://www.youtube.com/watch?v=V8nLraecPRY&t=98s",
           "post": "https://www.nantalk.kr/bbs/board.php?bo_table=enjoy_classic&wr_id=1851"
         },
