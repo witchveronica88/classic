@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F3F0EB" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#4D2A4D" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#160D16" media="(prefers-color-scheme: dark)">
   <meta name="description" content="클래식 공연 기록과 시대 · 작곡가 · 연대기 · 사전으로 정리한 클래식 공부 노트">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -17,19 +17,30 @@
 
 :root {
   color-scheme: light;
-  --bg: #F3F0EB;
-  --card: #FFFDF9;
-  --subtle: #EEE9E1;
-  --disclosure-bg: #F4EEE6;
-  --text: #1F1B18;
-  --muted: #5F574F;
-  --line: #E2DAD0;
-  --accent: #7A2638;
-  --accent-soft: #F3E3E6;
-  --star: #B7791F;
-  --shadow: 0 6px 20px rgba(31, 27, 24, .12);
+  /* 색 테마: 르동 「오르페우스」의 보라와 살구색. 글이 놓이는 카드는 흰색 */
+  --bg: #4D2A4D;
+  --card: #FFFFFF;
+  --subtle: #EBE3EB;
+  --disclosure-bg: #F5EFF5;
+  --text: #201820;
+  --muted: #635862;
+  --line: #E3DBE3;
+  --accent: #744373;
+  --accent-soft: #FCE3D0;
+  --on-accent: #FFFFFF;
+  --star: #97571C;
+  --shadow: 0 6px 20px rgba(32, 24, 32, .12);
   --radius: 12px;
-  --rule: #CDBFAE;
+  --rule: #E39E69;
+  /* 보라 배경에 바로 놓이는 글씨, 고르지 않은 알약 탭, 고른 탭과 먼저 누를 버튼, 펼친 줄 왼쪽 막대 */
+  --on-bg: #FDF1E8;
+  --on-bg-muted: #D6C9D5;
+  --chip-bg: #5B3D5A;
+  --chip-line: #755574;
+  --chip-text: #EDE5ED;
+  --pick-bg: #FEBC8A;
+  --pick-text: #3C1E3C;
+  --bar: #E39E69;
   --on-photo: #FFFFFF;
   --photo-shade: rgba(0, 0, 0, .55);
   --pad: 16px;
@@ -44,18 +55,27 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #171412;
-    --card: #221E1B;
-    --subtle: #2B2622;
-    --disclosure-bg: #2A2521;
-    --text: #F1ECE6;
-    --muted: #B3A99F;
-    --line: #3A332E;
-    --accent: #E59AAA;
-    --accent-soft: #43262D;
-    --star: #E8B04B;
+    --bg: #160D16;
+    --card: #261925;
+    --subtle: #382738;
+    --disclosure-bg: #312231;
+    --text: #EFE9EF;
+    --muted: #B8A8B7;
+    --line: #443344;
+    --accent: #FEBC8A;
+    --accent-soft: #492E48;
+    --on-accent: #2F182E;
+    --star: #FEBC8A;
     --shadow: 0 6px 20px rgba(0, 0, 0, .4);
-    --rule: #4A413A;
+    --rule: #9E6638;
+    --on-bg: #F7ECE4;
+    --on-bg-muted: #B8A8B7;
+    --chip-bg: #261925;
+    --chip-line: #443344;
+    --chip-text: #B8A8B7;
+    --pick-bg: #492E48;
+    --pick-text: #FEBC8A;
+    --bar: #FEBC8A;
   }
 }
 
@@ -118,7 +138,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 12px;
   margin: 0;
-  color: var(--text);
+  color: var(--on-bg);
   font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.35;
@@ -373,7 +393,7 @@ details:not([open]) > :not(summary) { display: none; }
 }
 .study-search::placeholder { color: var(--muted); }
 .search-icon { position: absolute; top: 12px; left: 12px; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
-.study-search:focus { border-color: var(--accent); }
+.study-search:focus { border-color: var(--rule); }
 .search-results {
   position: absolute;
   inset: calc(100% + 4px) 0 auto;
@@ -407,8 +427,8 @@ details:not([open]) > :not(summary) { display: none; }
 .search-empty, .term-empty { margin: 0; padding: 24px 16px; color: var(--muted); text-align: center; }
 /* Section headings outside cards (공연 묶음, 음악사 연표) */
 .group-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px; }
-.group-head h2 { margin: 0; font-size: var(--fs-l); font-weight: 700; line-height: 1.35; }
-.group-head span { color: var(--muted); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
+.group-head h2 { margin: 0; color: var(--on-bg); font-size: var(--fs-l); font-weight: 700; line-height: 1.35; }
+.group-head span { color: var(--on-bg-muted); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
 .record-group + .record-group { margin-top: 32px; }
 /* 시대 · 사전 탭: 고른 카드 하나만 보여 준다 */
 .chip-tabs {
@@ -429,18 +449,18 @@ details:not([open]) > :not(summary) { display: none; }
   flex: 0 0 auto;
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--chip-line);
   border-radius: 999px;
-  background: var(--card);
-  color: var(--muted);
+  background: var(--chip-bg);
+  color: var(--chip-text);
   font-size: var(--fs-s);
   font-weight: 700;
   white-space: nowrap;
 }
 .chip-tab[aria-selected="true"] {
-  border-color: var(--accent-soft);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--pick-bg);
+  background: var(--pick-bg);
+  color: var(--pick-text);
 }
 /* 듣기: 난처한 클래식 수록곡 줄 — [번호(원글)] [곡 이름 ↗(유튜브)] 한 줄 */
 .track {
@@ -743,7 +763,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 첫 단계에서 ＋를 펼치면 배경색은 그대로 두고, 펼친 범위 전체의 왼쪽 끝에 컬러바를 세운다.
    위에 붙는 제목 줄에도 같은 막대를 그려 스크롤 중에도 이어 보이게 한다. */
 .record > details[open],
-.fold-card > details[open] { box-shadow: inset 3px 0 0 var(--accent); }
+.fold-card > details[open] { box-shadow: inset 3px 0 0 var(--bar); }
 .program-detail .detail-body { padding-top: 0; }
 .performer-detail > summary,
 .piece-main > summary,
@@ -768,7 +788,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   top: var(--stick);
   z-index: 3;
   background: var(--disclosure-bg);
-  box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--line);
+  box-shadow: inset 3px 0 0 var(--bar), 0 1px 0 var(--line);
 }
 /* 한 단계 안쪽 줄(출연자 · 곡 · 작곡가 · 용어)도 제목 줄 배경은 카드 폭 전체로 깔고 글은 제자리에 둔다.
    새 막대는 두지 않고, 배경이 덮는 바깥 줄 컬러바만 같은 자리에 다시 그려 끊기지 않게 한다.
@@ -784,7 +804,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   padding-right: var(--pad);
   padding-left: var(--pad);
   background: var(--disclosure-bg);
-  box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--line);
+  box-shadow: inset 3px 0 0 var(--bar), 0 1px 0 var(--line);
 }
 .performer-detail > p,
 .piece-main > .piece-body,
@@ -801,7 +821,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   margin: 0 calc(-1 * var(--pad));
   padding: var(--pad);
   border-left: 0;
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 var(--bar);
 }
 .info-section h4,
 .soloist-info h4 { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-s); font-weight: 700; letter-spacing: 0.02em; }
@@ -826,7 +846,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   color: var(--text);
   text-align: left;
 }
-.stat[aria-expanded="true"] { box-shadow: inset 0 -3px 0 var(--accent); }
+.stat[aria-expanded="true"] { box-shadow: inset 0 -3px 0 var(--bar); }
 .stat[aria-expanded="true"] span { color: var(--accent); font-weight: 700; }
 .stat-list { border-top: 1px solid var(--line); }
 /* 관람 요약 목록은 항목마다 한 줄: 제목 · 보조 글은 넘치면 말줄임, 날짜는 오른쪽 끝 */
@@ -888,7 +908,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .record > details,
 .fold-card > details { scroll-margin-top: var(--stick); }
 .flash { animation: flash 1.6s ease; }
-@keyframes flash { 0%, 40% { box-shadow: inset 0 0 0 2px var(--accent); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+@keyframes flash { 0%, 40% { box-shadow: inset 0 0 0 2px var(--bar); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
 
 /* 떠 있는 버튼: 휴대폰은 아래 탭 줄 위 오른쪽 16px(태블릿 세로는 내용 칸 오른쪽 끝), 넓은 화면은 오른쪽 아래 구석 24px */
 .float-nav {
@@ -909,6 +929,8 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 보라 배경에 바로 놓인 것은 초점 표시도 살구색으로 한다 */
+.study-search:focus-visible, .chip-tab:focus-visible, .dq-btn:focus-visible, .dq-close:focus-visible, .dq-move button:focus-visible, .dq-in > .dq-next:focus-visible, .float-btn:focus-visible { outline-color: var(--rule); }
 @media (max-width: 440px) {
   .record-top { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
   .date-block { padding-right: 12px; }
@@ -919,10 +941,11 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   body { padding-left: 200px; }
   .wrap { width: min(100%, 1080px); padding: 24px 32px 32px; }
   .brand-row { position: fixed; top: 0; left: 0; z-index: 7; width: 200px; margin: 0; padding: 24px 0 16px; }
+  .brand h1 { color: var(--text); }
   .tab-bar { top: 0; right: auto; width: 200px; padding: 88px 12px 0; border-top: 0; border-right: 1px solid var(--line); }
   .primary-tabs { display: flex; flex-direction: column; gap: 4px; width: auto; }
   .primary-tab { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: 12px; font-size: var(--fs-m); }
-  .primary-tab[aria-selected="true"] { background: var(--accent-soft); }
+  .primary-tab[aria-selected="true"] { background: var(--pick-bg); color: var(--pick-text); }
 
   #study-view { --stick: 0px; }
   .study-panel { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -941,7 +964,7 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   #performance-view .stats { grid-template-columns: minmax(0, 1fr); }
   #performance-view .stat { border-top: 1px solid var(--line); border-left: 0; }
   #performance-view .stat:first-child { border-top: 0; }
-  #performance-view .stat[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--accent); }
+  #performance-view .stat[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--bar); }
 
   .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 16px; }
   .composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 68px; }
@@ -960,8 +983,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .dq-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .dq-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
 .dq-btn svg { flex: none; color: var(--muted); }
-.dq-btn.dq-go { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
-.dq-btn.dq-go svg, .dq-btn.dq-done svg { color: var(--accent); }
+.dq-btn.dq-go { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
+.dq-btn.dq-go svg { color: var(--pick-text); }
+.dq-btn.dq-done svg { color: var(--accent); }
 .dq-tx { display: flex; flex-direction: column; min-width: 0; }
 .dq-t { font-weight: 700; }
 .dq-n { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
@@ -971,9 +995,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 body.dq-open { overflow: hidden; }
 .dq-in { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
 .dq-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.dq-title { flex: 1; min-width: 0; font-size: var(--fs-l); font-weight: 700; }
-.dq-count { color: var(--muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
-.dq-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.dq-title { flex: 1; min-width: 0; color: var(--on-bg); font-size: var(--fs-l); font-weight: 700; }
+.dq-count { color: var(--on-bg-muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.dq-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--on-bg-muted); cursor: pointer; }
 .dq-card { padding: var(--pad); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); line-height: 1.7; }
 .dq-tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: var(--fs-s); font-weight: 700; }
 .dq-ask { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-s); }
@@ -1007,7 +1031,8 @@ body.dq-open { overflow: hidden; }
 .dq-see { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 .dq-see-l { color: var(--muted); font-size: var(--fs-s); }
 .dq-ref { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-m); cursor: pointer; }
-.dq-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--card); font: inherit; font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
+.dq-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: inherit; font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
+.dq-in > .dq-next { background: var(--pick-bg); color: var(--pick-text); }
 /* 다음 문제 단추는 풀이가 길어도 늘 화면 아래에 보인다. 카드 색 띠를 깔아 뒤로 지나가는 글과 겹쳐 보이지 않게 한다 */
 .dq-foot { position: sticky; bottom: 0; margin: 16px calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 12px var(--pad) var(--pad); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: var(--card); }
 .dq-foot .dq-next { margin-top: 0; }
@@ -1018,9 +1043,9 @@ body.dq-open { overflow: hidden; }
 .dq-ord button > svg { flex: none; margin-top: 4px; color: var(--muted); }
 .dq-ord-t { flex: 1; min-width: 0; }
 .dq-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; }
-.dq-ord .on .dq-num { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-ord .on .dq-num { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .dq-yr { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dq-res-t { margin: 8px 0 16px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
+.dq-res-t { margin: 8px 0 16px; color: var(--on-bg); font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
 /* 퀴즈 기록 맨 위 최근 7일: 다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리, 오늘은 굵은 글자 */
 .dq-week { margin-bottom: 16px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-wt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: var(--fs-s); }
@@ -1029,7 +1054,7 @@ body.dq-open { overflow: hidden; }
 .dq-wk li { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-s); }
 .dq-wk i { display: grid; width: 32px; height: 32px; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; }
 .dq-wk .dq-w-part i { border: 2px solid var(--accent); }
-.dq-wk .dq-w-ok i { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-wk .dq-w-ok i { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .dq-wk .dq-w-today { color: var(--text); font-weight: 700; }
 .dq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dq-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
@@ -1037,8 +1062,8 @@ body.dq-open { overflow: hidden; }
 .dq-sum div:first-child { border-left: 0; }
 .dq-sum b { display: block; font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
 .dq-sum span { color: var(--muted); font-size: var(--fs-s); }
-.dq-h { margin: 24px 0 8px; font-size: var(--fs-m); font-weight: 700; }
-.dq-empty { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-s); }
+.dq-h { margin: 24px 0 8px; color: var(--on-bg); font-size: var(--fs-m); font-weight: 700; }
+.dq-empty { margin: 12px 0 0; color: var(--on-bg-muted); font-size: var(--fs-s); }
 .dq-list { overflow: hidden; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-day, .dq-item { display: flex; gap: 12px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-s); line-height: 1.6; text-align: left; }
 .dq-list > :first-child, .dq-items > :first-child { border-top: 0; }
@@ -1053,7 +1078,7 @@ body.dq-open { overflow: hidden; }
 button.dq-item { cursor: pointer; }
 .dq-item > svg { flex: none; margin-top: 4px; margin-left: auto; color: var(--muted); }
 .dq-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
-.dq-mark.ok { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.dq-mark.ok { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .dq-body { flex: 1; min-width: 0; }
 .dq-body b { font-weight: 700; }
 .dq-meta { display: block; margin-top: 4px; color: var(--muted); }
@@ -1068,7 +1093,7 @@ button.dq-item { cursor: pointer; }
 .dq-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 @media (hover: hover) {
   .dq-btn:not(.dq-go):hover, .dq-day:hover, button.dq-item:hover, .dq-opts button:not(:disabled):hover, .dq-ord button:not(:disabled):hover { background: var(--disclosure-bg); }
-  .dq-close:hover { color: var(--text); }
+  .dq-close:hover { color: var(--on-bg); }
 }
   </style>
 </head>
