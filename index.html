@@ -972,6 +972,19 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   .wrap { padding-bottom: 80px; }
   .toast { left: calc(50% + 100px); bottom: 24px; }
 }
+/* 태블릿 가로 · 컴퓨터의 시대 탭: 왼쪽 목록에서 작곡가를 고르면 오른쪽 읽는 칸(#read-pane)에 내용이 나온다.
+   이보다 좁으면 읽는 칸이 휴대폰보다 좁아져서 누른 자리에서 펼친다. 조건을 바꾸면 스크립트의 paneLayout도 같이 바꾼다 */
+@media (min-width: 1160px) and (min-height: 480px) {
+  #era-overviews { grid-template-columns: minmax(300px, 36%) minmax(0, 1fr); align-items: start; scroll-margin-top: 24px; }
+  #era-overviews > .fold-card { position: sticky; top: 24px; max-height: calc(100vh - 108px); max-height: calc(100dvh - 108px); overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  #era-overviews .nested-composer > summary { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "photo name years"; }
+  #era-overviews .nested-composer > summary::after { display: none; }
+  #era-overviews .nested-composer[open] > summary { position: static; }
+  .read-pane { min-width: 0; overflow: clip; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .read-pane > .fold-head { position: sticky; top: 0; z-index: 3; background: var(--card); }
+  .read-pane > .study-card-body { padding: var(--pad); }
+  .read-pane .work-row { scroll-margin-top: 76px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   summary::after { transition: none; }
@@ -1401,6 +1414,8 @@ button.dq-item { cursor: pointer; }
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       // 넓은 화면(왼쪽 메뉴 · 왼쪽 목차) 기준. CSS의 @media (min-width: 1000px)와 같다.
       var wideLayout = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: false };
+      // 시대 탭에 읽는 칸을 두는 폭(CSS와 같은 조건)
+      var paneLayout = window.matchMedia ? window.matchMedia('(min-width: 1160px) and (min-height: 480px)') : { matches: false };
 
       function storageGet(key) {
         try { return window.localStorage.getItem(key); } catch (error) { return null; }
@@ -2057,10 +2072,86 @@ button.dq-item { cursor: pointer; }
         revealTarget(card);
       }
 
+      /* 읽는 칸(태블릿 가로 · 컴퓨터의 시대 탭): 왼쪽 목록에서 고른 작곡가의 내용을 오른쪽에 보여 준다.
+         펼침 상태는 휴대폰과 같은 details[open]이고, 펼친 내용만 읽는 칸으로 옮겼다가 좁아지면 제자리로 돌려놓는다.
+         그래서 검색 · 링크 · 뒤로 · 이어서 보기가 휴대폰과 같게 움직인다. 한 번에 한 명만 고르고, 고른 사람이 없으면 첫 작곡가를 보여 준다.
+         저절로 펼친 것(_auto)은 좁아지면 다시 접는다. */
+      var readPane = createElement('article', 'read-pane');
+      readPane.id = 'read-pane';
+      readPane.hidden = true;
+      var readRow = null;
+      var lastOpened = null; // 휴대폰 · 태블릿 세로에서 마지막에 펼친 작곡가. 태블릿을 눕히면 이 작곡가를 보여 준다
+
+      function emptyReadPane() {
+        if (readRow) readRow.appendChild(readPane.querySelector('.study-card-body'));
+        readRow = null;
+        readPane.textContent = '';
+      }
+
+      function syncReadPane(chosen) {
+        var overviews = document.getElementById('era-overviews');
+        if (readPane.parentElement !== overviews) overviews.appendChild(readPane);
+        var card = overviews.querySelector('.era-group:not([hidden])');
+        if (!paneLayout.matches || !card) {
+          emptyReadPane();
+          readPane.hidden = true;
+          overviews.querySelectorAll('details').forEach(function (d) {
+            if (d._auto) d.open = d._auto = false;
+          });
+          overviews.querySelectorAll('.era-group').forEach(function (group) { group._listed = false; });
+          return;
+        }
+        var rows = Array.prototype.slice.call(card.querySelectorAll('.composer-card'));
+        var open = rows.filter(function (d) { return d.open; });
+        var row = rows.indexOf(chosen) !== -1 ? chosen : open.indexOf(readRow) !== -1 ? readRow : open.indexOf(lastOpened) !== -1 ? lastOpened : open[0] || rows[0];
+        if (!row) return;
+        var section = row.parentElement.closest('details');
+        if (row === chosen) row._auto = section._auto = false;
+        else if (!row.open) row._auto = true;
+        rows.forEach(function (d) { if (d.open !== (d === row)) d.open = d === row; });
+        // 시대 카드를 처음 보여 줄 때는 고를 수 있게 작곡가 목록을 펼쳐 둔다. 그 뒤에 직접 접은 것은 그대로 둔다
+        if (!card._listed) {
+          card._listed = true;
+          if (!section.open) section.open = section._auto = true;
+        }
+        readPane.hidden = false;
+        if (row === readRow) return;
+        emptyReadPane();
+        readRow = row;
+        var name = row.querySelector('.composer-name-line strong').textContent;
+        readPane.setAttribute('aria-label', name);
+        readPane.appendChild(createFoldHead(name, row.querySelector('.composer-years').textContent, ''));
+        readPane.appendChild(row.querySelector('.study-card-body'));
+      }
+
+      // 읽던 곳이 아래쪽이면 읽는 칸 처음으로 올린다
+      function readFromTop() {
+        var overviews = document.getElementById('era-overviews');
+        if (overviews.getBoundingClientRect().top < 24) overviews.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+
+      // 왼쪽 목록(따로 스크롤되는 시대 카드) 안의 것이면 그 카드를 돌려준다
+      function paneListOf(node) {
+        return paneLayout.matches && node && node.closest ? node.closest('#era-overviews > .era-group') : null;
+      }
+
+      // 목록 안에서 그 줄이 보이게 한다. 작곡가 줄은 위에 붙는 '작곡가' 제목(52px)에 가리지 않게 가운데에 둔다
+      function showInPaneList(target) {
+        var list = paneListOf(target);
+        if (!list) return false;
+        if (target === list) { list.scrollTop = 0; return true; }
+        var isRow = target.classList.contains('composer-card');
+        var a = target.getBoundingClientRect();
+        var b = list.getBoundingClientRect();
+        if (a.top < b.top + (isRow ? 52 : 0) || a.bottom > b.bottom) list.scrollTop += a.top - b.top - (isRow ? (b.height - a.height) / 2 : 0);
+        return true;
+      }
+
       function scrollToTarget(target) {
         if (!target) return;
         window.requestAnimationFrame(function () {
-          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          if (showInPaneList(target)) readFromTop();
+          else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
           target.classList.remove('flash');
           void target.offsetWidth;
           target.classList.add('flash');
@@ -2108,11 +2199,13 @@ button.dq-item { cursor: pointer; }
           if (composerCard) {
             openAncestors(composerCard);
             composerCard.open = true;
+            syncReadPane(composerCard);
           }
           if (kind === 'work') {
             var workRow = document.getElementById(composerTargetId(composer.short) + '-work-' + (Number(workParts[1]) + 1));
             window.requestAnimationFrame(function () {
               if (!workRow) return;
+              showInPaneList(composerCard);
               document.querySelectorAll('.work-highlight').forEach(function (item) { item.classList.remove('work-highlight'); });
               workRow.classList.add('work-highlight');
               workRow.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -3415,7 +3508,7 @@ button.dq-item { cursor: pointer; }
       });
 
       // 시대 · 사전은 탭으로 카드 하나씩 보여 준다. 고른 탭은 이 브라우저에 기억한다.
-      function setupCardTabs(nav, list, attr, storageKey, labels) {
+      function setupCardTabs(nav, list, attr, storageKey, labels, onSelect) {
         var cards = Array.prototype.slice.call(list.querySelectorAll('[' + attr + ']'));
         if (!cards.length) return function () {};
         var buttons = cards.map(function (card) {
@@ -3438,6 +3531,7 @@ button.dq-item { cursor: pointer; }
             if (selected) nav.scrollTo({ left: button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2 });
           });
           storageSet(storageKey, name);
+          if (onSelect) onSelect();
         }
 
         buttons.forEach(function (button, index) {
@@ -3445,7 +3539,7 @@ button.dq-item { cursor: pointer; }
             select(button.getAttribute('data-card-name'));
             // 휴대폰에서는 위에 붙은 단추 줄에 카드가 가려 있으면, 넓은 화면(왼쪽 목차)에서는 카드 위쪽을 지나쳐 있으면 처음으로 올린다
             var hidden = wideLayout.matches ? 0 : nav.offsetHeight;
-            if (list.getBoundingClientRect().top < hidden) nav.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' });
+            if (list.getBoundingClientRect().top < hidden) (onSelect && paneLayout.matches ? list : nav.parentElement).scrollIntoView({ block: 'start', behavior: 'instant' });
           });
           button.addEventListener('keydown', function (event) {
             var nextIndex = index;
@@ -3463,7 +3557,7 @@ button.dq-item { cursor: pointer; }
         return select;
       }
 
-      var selectEraCard = setupCardTabs(document.getElementById('era-tabs'), document.getElementById('era-overviews'), 'data-era-card', 'classic-era', { '낭만 후기 · 국민악파': '낭만 후기' });
+      var selectEraCard = setupCardTabs(document.getElementById('era-tabs'), document.getElementById('era-overviews'), 'data-era-card', 'classic-era', { '낭만 후기 · 국민악파': '낭만 후기' }, function () { syncReadPane(); });
       var selectDictionaryCard = setupCardTabs(document.getElementById('dictionary-tabs'), document.getElementById('dictionary-list'), 'data-dictionary-category', 'classic-dictionary', {});
 
       var bookTabLabels = {};
@@ -3833,8 +3927,44 @@ button.dq-item { cursor: pointer; }
         var details = event.target;
         if (details !== userToggled || details.open) return;
         userToggled = null;
+        var list = paneListOf(details);
+        if (list) {
+          list.scrollTop += Math.min(0, details.getBoundingClientRect().top - list.getBoundingClientRect().top);
+          return;
+        }
         if (details.getBoundingClientRect().top < 0) details.scrollIntoView({ block: 'start', behavior: 'instant' });
       }, true);
+
+      // 왼쪽 목록에서 작곡가를 누르면 읽는 칸에 처음부터 보여 준다. 고른 줄을 또 눌러도 닫지 않는다
+      document.getElementById('era-overviews').addEventListener('click', function (event) {
+        var summary = event.target.closest('summary');
+        if (!summary || !paneListOf(summary)) return;
+        var row = summary.parentElement;
+        if (!row.classList.contains('composer-card')) { row._auto = false; return; }
+        event.preventDefault();
+        userToggled = null;
+        if (row._auto) recent.add('composer', row.getAttribute('data-composer-card'));
+        syncReadPane(row);
+        readFromTop();
+      });
+      // 브라우저의 페이지 안 찾기처럼 다른 길로 펼쳐진 작곡가도 읽는 칸으로 옮긴다
+      document.getElementById('era-overviews').addEventListener('toggle', function (event) {
+        var row = event.target;
+        if (!row.open || !row.classList.contains('composer-card')) return;
+        lastOpened = row;
+        if (row !== readRow && paneListOf(row) && !paneListOf(row).hidden) syncReadPane(row);
+      }, true);
+      // 태블릿을 돌리면 읽던 작곡가로 간다
+      function turnPane() {
+        var reading = window.scrollY > 60 && !document.getElementById('study-eras').hidden && !studyView.hidden;
+        var row = readRow && !readRow._auto ? readRow : null;
+        syncReadPane();
+        if (!reading) return;
+        if (paneLayout.matches) { showInPaneList(readRow); readFromTop(); }
+        else if (row) row.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      if (paneLayout.addEventListener) paneLayout.addEventListener('change', turnPane);
+      else if (paneLayout.addListener) paneLayout.addListener(turnPane);
 
       // 맨 위로: 300px쯤 내려 읽으면 나타나고, 누르면 맨 위로 부드럽게 올라간다. 맨 위에서는 숨는다.
       toTop.addEventListener('click', function () {
@@ -3892,6 +4022,8 @@ button.dq-item { cursor: pointer; }
             var on = s.open.indexOf(d) !== -1;
             if (d.open !== on) d.open = on;
           });
+          syncReadPane();
+          showInPaneList(readRow);
           if (s.q) { studySearch.value = s.q; updateStudySearch(); } else closeStudySearch();
           window.scrollTo({ top: s.y, behavior: 'instant' });
           updateToTop();
