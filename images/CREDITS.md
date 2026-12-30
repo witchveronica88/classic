@@ -85,5 +85,25 @@
 | `unsuk-chin.jpg` | 진은숙 | Villa Massimo | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Unsuk_Chin_(2021).jpg) |
 | `faure.jpg` | 포레 | Pierre Petit | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Gabriel_Faur%C3%A9_by_Pierre_Petit_1905_-_Gallica_2010_(cropped).jpg) |
 | `poulenc.jpg` | 풀랑크 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Francis_Poulenc_and_Wanda_Landowska_(cropped).jpg) |
+| `byrd.jpg` | 버드 | Gerard Vandergucht (Nicola Francesco Haym 그림 바탕, 18세기) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:William_Byrd.jpg) |
+| `pachelbel.jpg` | 파헬벨 | Cornelius Nicolaus Schurz (「헥사코르둠 아폴리니스」 표지, 1699) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Pachelbel-hexachordum-cover.jpg) |
+| `rameau.jpg` | 라모 | Joseph Aved(추정) 그림, Yelkrokoyade 촬영 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jean-Philippe_Rameau_by_Jacques_Aved.jpg) |
+| `domenico-scarlatti.jpg` | 스카를라티 | Domingo Antonio Velasco | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Retrato_de_Domenico_Scarlatti.jpg) |
+| `donizetti.jpg` | 도니체티 | Josef Kriehuber | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Gaetano_Donizetti_Kriehuber.jpg) |
+| `bellini.jpg` | 벨리니 | Étienne Neurdein (초상화를 찍은 사진) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Portrait_de_Bellini,_Vincenzo,_(1801-1835),_(compositeur_italien),_PH47043_(1_of_2).jpg) |
+| `offenbach.jpg` | 오펜바흐 | Atelier Nadar | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Offembach_(i.e._Offenbach)._Musicien_-_btv1b53137937m.jpg) |
+| `bruch.jpg` | 브루흐 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Max_Bruch_-_btv1b10026366n_(1_of_2).jpg) |
+| `janacek.jpg` | 야나체크 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Leos_Jan%C3%A1cek_(1926).jpg) |
+| `scriabin.jpg` | 스크랴빈 | Charles-Louis Klary | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Scriabin_1909_Cropped.jpg) |
+| `vaughan-williams.jpg` | 본 윌리엄스 | 작자 미상 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Ralph_Vaughan_Williams_ca._1900.png) |
+| `holst.jpg` | 홀스트 | Herbert Lambert | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Gustav_Holst.jpg) |
+| `respighi.jpg` | 레스피기 | Ghitta Lorell | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Respighi_1934.jpg) |
+| `orff.jpg` | 오르프 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Photograph_of_young_Carl_Orff.jpg) |
+| `khachaturian.jpg` | 하차투리안 | Roger Pic | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Aram_Khachaturian,_Pic,_17.jpg) |
+| `barber.jpg` | 바버 | Carl Van Vechten | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Samuelbarber.jpg) |
+| `ligeti.jpg` | 리게티 | Marcel Antonisse / Anefo | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Componist_Gyorgy_Ligeti_,_kop,_Bestanddeelnr_932-8516.jpg) |
+| `reich.jpg` | 라이히 | Bernard Gotfryd | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Steve_Reich,_composer_02.jpg) |
+| `glass.jpg` | 글래스 | WNYC New York Public Radio | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Philip_Glass_1.jpg) |
 
-파헬벨은 맞는 사진을 찾지 못해 이름 첫 글자로 표시한다.
+- 버드는 생전 초상이 없어 18세기에 만든 판화를, 파헬벨은 확실한 초상이 없어 생전에 낸 악보 표지를 넣고 사진 아래에 그 사실을 적었다.
+- 로드리고는 이름 첫 글자로 표시한다. 자유롭게 쓸 수 있는 본인 사진을 찾지 못했다. 아르헨티나 로사리오의 흉상 사진(`Joaquin_Rodrigo_en_Rosario.JPG`)은 쓰지 않는다. 아르헨티나에는 거리의 조각을 찍은 사진을 자유롭게 쓰게 하는 규정이 없다.

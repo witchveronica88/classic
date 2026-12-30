@@ -525,6 +525,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "버드",
       "era": "중세 · 르네상스",
       "full": "윌리엄 버드(William Byrd), 1540경–1623, 영국",
+      "photo": {
+        "src": "images/composers/byrd.jpg",
+        "note": "세상을 떠난 뒤인 18세기에 만든 초상 판화"
+      },
       "summary": "영국 르네상스를 대표하는 작곡가다. 가톨릭이 금지된 영국에서 가톨릭 신앙을 지키면서도 왕실 예배당에서 일했고, 라틴어 미사와 영어 교회음악, 건반 음악을 두루 남겼다.",
       "life": [
         "1540경 런던 출생",
@@ -589,6 +593,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "파헬벨",
       "era": "바로크",
       "full": "요한 파헬벨(Johann Pachelbel), 1653–1706, 독일",
+      "photo": {
+        "src": "images/composers/pachelbel.jpg",
+        "note": "확실한 초상이 없어 대신 넣은 악보 표지: 「헥사코르둠 아폴리니스」 (1699)"
+      },
       "summary": "남부 · 중부 독일에서 활동한 바로크 오르간 음악의 대가다. 오늘날에는 「캐논」 한 곡으로 가장 널리 알려져 있다.",
       "life": [
         "1653 뉘른베르크 출생",
@@ -766,6 +774,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "라모",
       "era": "바로크",
       "full": "장 필리프 라모(Jean-Philippe Rameau), 1683–1764, 프랑스",
+      "photo": {
+        "src": "images/composers/rameau.jpg",
+        "credit": "Yelkrokoyade, CC BY-SA 4.0"
+      },
       "summary": "프랑스 바로크 오페라를 대표하는 작곡가이자 음악 이론가다. 화음의 원리를 밝힌 「화성론」으로 먼저 이름을 얻었고, 쉰 살 무렵에 첫 오페라를 발표했다. 하프시코드 작품으로도 유명하다.",
       "life": [
         "1683 프랑스 디종 출생, 오르가니스트인 아버지 밑에서 글자보다 음악을 먼저 배움",
@@ -946,6 +958,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "스카를라티",
       "era": "바로크",
       "full": "도메니코 스카를라티(Domenico Scarlatti), 1685–1757, 이탈리아 → 스페인",
+      "photo": {
+        "src": "images/composers/domenico-scarlatti.jpg"
+      },
       "summary": "나폴리에서 태어나 포르투갈과 스페인 왕실에서 일한 작곡가다. 하프시코드를 위한 소나타를 555곡이나 남겨 건반 음악의 기교와 표현을 크게 넓혔다.",
       "life": [
         "1685 나폴리 출생, 이름난 작곡가 알레산드로 스카를라티의 아들. 바흐, 헨델과 같은 해에 태어남",
@@ -1419,6 +1434,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "도니체티",
       "era": "낭만 전기",
       "full": "가에타노 도니체티(Gaetano Donizetti), 1797–1848, 이탈리아",
+      "photo": {
+        "src": "images/composers/donizetti.jpg"
+      },
       "summary": "19세기 전반 이탈리아 벨칸토 오페라를 대표하는 작곡가다. 희극과 비극을 가리지 않고 70편 안팎의 오페라를 썼다.",
       "life": [
         "1797 이탈리아 베르가모 출생, 스승 시몬 마이어의 학교에서 장학생으로 음악을 배움",
@@ -1455,6 +1473,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "벨리니",
       "era": "낭만 전기",
       "full": "빈첸초 벨리니(Vincenzo Bellini), 1801–1835, 이탈리아",
+      "photo": {
+        "src": "images/composers/bellini.jpg"
+      },
       "summary": "길고 우아한 선율로 이름난 이탈리아 벨칸토 오페라 작곡가다. 33세에 세상을 떠났지만 그의 선율은 쇼팽과 리스트, 바그너에게도 사랑받았다.",
       "life": [
         "1801 이탈리아 시칠리아섬 카타니아의 음악가 집안 출생, 나폴리 음악원에서 공부",
@@ -1966,6 +1987,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "오펜바흐",
       "era": "낭만 후기 · 국민악파",
       "full": "자크 오펜바흐(Jacques Offenbach), 1819–1880, 독일 → 프랑스",
+      "photo": {
+        "src": "images/composers/offenbach.jpg"
+      },
       "summary": "독일에서 태어나 파리에서 활동하며 오페레타의 시대를 연 작곡가다. 그리스 신화와 당대 사회를 웃음거리로 삼은 유쾌한 작품을 100편 가까이 썼다.",
       "life": [
         "1819 독일 쾰른에서 유대교 회당 음악가의 아들로 출생",
@@ -2292,6 +2316,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "브루흐",
       "era": "낭만 후기 · 국민악파",
       "full": "막스 브루흐(Max Bruch), 1838–1920, 독일",
+      "photo": {
+        "src": "images/composers/bruch.jpg"
+      },
       "summary": "풍부한 선율로 사랑받는 독일 낭만주의 작곡가다. 200곡이 넘는 작품을 남겼지만, 오늘날에는 바이올린과 첼로를 위한 협주곡풍 작품으로 가장 유명하다.",
       "life": [
         "1838 독일 쾰른 출생, 9세에 어머니의 생일을 위한 노래를 지음",
@@ -2648,6 +2675,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "야나체크",
       "era": "낭만 후기 · 국민악파",
       "full": "레오시 야나체크(Leoš Janáček), 1854–1928, 체코",
+      "photo": {
+        "src": "images/composers/janacek.jpg"
+      },
       "summary": "체코 모라비아의 민요와 말소리의 억양을 음악으로 옮긴 작곡가다. 예순이 넘어서야 널리 이름을 알렸고, 걸작 대부분을 생애 마지막 10여 년 동안 썼다.",
       "life": [
         "1854 모라비아(지금의 체코 동부) 후크발디 출생, 브르노에서 자라며 음악을 배움",
@@ -3060,6 +3090,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "스크랴빈",
       "era": "근현대",
       "full": "알렉산드르 스크랴빈(Alexander Scriabin), 1872–1915, 러시아",
+      "photo": {
+        "src": "images/composers/scriabin.jpg"
+      },
       "summary": "쇼팽을 닮은 피아노곡에서 출발해 조성의 경계를 넘어선 러시아 작곡가다. 신비주의 사상에 심취해 소리와 빛을 결합하는 음악을 꿈꾸었다.",
       "life": [
         "1872 모스크바 출생, 라흐마니노프와 같은 스승에게 피아노를 배움",
@@ -3095,6 +3128,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "본 윌리엄스",
       "era": "근현대",
       "full": "레이프 본 윌리엄스(Ralph Vaughan Williams), 1872–1958, 영국",
+      "photo": {
+        "src": "images/composers/vaughan-williams.jpg"
+      },
       "summary": "영국 민요와 옛 교회음악에서 자기만의 소리를 찾은 작곡가다. 교향곡 9곡을 비롯해 60년 가까이 작곡하며 20세기 영국 음악을 이끌었다.",
       "life": [
         "1872 영국 다운앰프니의 목사 집안 출생",
@@ -3168,6 +3204,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "홀스트",
       "era": "근현대",
       "full": "구스타브 홀스트(Gustav Holst), 1874–1934, 영국",
+      "photo": {
+        "src": "images/composers/holst.jpg"
+      },
       "summary": "관현악 모음곡 「행성」으로 유명한 영국 작곡가다. 평생 학교에서 음악을 가르치며 곡을 썼다.",
       "life": [
         "1874 영국 첼트넘의 음악가 집안 출생, 팔의 신경염으로 피아니스트의 꿈을 접음",
@@ -3256,6 +3295,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "레스피기",
       "era": "근현대",
       "full": "오토리노 레스피기(Ottorino Respighi), 1879–1936, 이탈리아",
+      "photo": {
+        "src": "images/composers/respighi.jpg"
+      },
       "summary": "로마의 분수와 소나무, 축제를 눈부신 관현악으로 그린 이탈리아 작곡가다. 옛 이탈리아 음악을 연구해 오늘날의 오케스트라로 되살리기도 했다.",
       "life": [
         "1879 이탈리아 볼로냐 출생",
@@ -3476,6 +3518,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "오르프",
       "era": "근현대",
       "full": "카를 오르프(Carl Orff), 1895–1982, 독일",
+      "photo": {
+        "src": "images/composers/orff.jpg"
+      },
       "summary": "합창과 타악기의 힘찬 리듬이 돋보이는 「카르미나 부라나」로 유명한 독일 작곡가다. 말과 춤, 놀이로 음악을 배우는 어린이 음악 교육법을 만든 교육자이기도 하다.",
       "life": [
         "1895 독일 뮌헨 출생",
@@ -3631,6 +3676,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "하차투리안",
       "era": "근현대",
       "full": "아람 하차투리안(Aram Khachaturian), 1903–1978, 소련(아르메니아)",
+      "photo": {
+        "src": "images/composers/khachaturian.jpg"
+      },
       "summary": "아르메니아와 캅카스 지방의 민속 음악을 화려한 관현악에 담은 소련 작곡가다. 발레 음악 「가야네」의 「칼춤」으로 널리 알려졌다.",
       "life": [
         "1903 지금의 조지아 트빌리시에서 아르메니아인 가정에 출생",
@@ -3753,6 +3801,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "바버",
       "era": "근현대",
       "full": "새뮤얼 바버(Samuel Barber), 1910–1981, 미국",
+      "photo": {
+        "src": "images/composers/barber.jpg"
+      },
       "summary": "20세기에도 낭만적인 선율과 화성을 지킨 미국 작곡가다. 「현을 위한 아다지오」로 가장 유명하며, 가곡도 많이 남겼다.",
       "life": [
         "1910 미국 펜실베이니아주 웨스트체스터 출생",
@@ -3947,6 +3998,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "리게티",
       "era": "근현대",
       "full": "리게티 죄르지(György Ligeti), 1923–2006, 헝가리 → 오스트리아",
+      "photo": {
+        "src": "images/composers/ligeti.jpg"
+      },
       "summary": "소리의 덩어리가 서서히 변하는 독특한 음향으로 이름난 작곡가다. 그의 음악은 영화 「2001 스페이스 오디세이」에 쓰여 널리 알려졌다. 진은숙을 가르친 스승이기도 하다.",
       "life": [
         "1923 루마니아의 헝가리계 유대인 가정 출생, 제2차 세계대전 때 아버지와 동생을 수용소에서 잃음",
@@ -4023,6 +4077,9 @@ window.CLASSIC_STUDY_DATA = {
       "short": "라이히",
       "era": "근현대",
       "full": "스티브 라이히(Steve Reich), 1936–, 미국",
+      "photo": {
+        "src": "images/composers/reich.jpg"
+      },
       "summary": "미니멀리즘을 이끈 미국 작곡가다. 똑같은 짧은 음형을 겹쳐 놓고 조금씩 어긋나게 하는 방법으로 새로운 리듬을 만들었다.",
       "life": [
         "1936 뉴욕 출생, 코넬 대학교에서 철학을 공부한 뒤 음악으로 진로를 정함",
@@ -4053,6 +4110,10 @@ window.CLASSIC_STUDY_DATA = {
       "short": "글래스",
       "era": "근현대",
       "full": "필립 글래스(Philip Glass), 1937–, 미국",
+      "photo": {
+        "src": "images/composers/glass.jpg",
+        "credit": "WNYC New York Public Radio, CC BY-SA 2.0"
+      },
       "summary": "짧은 음형을 되풀이하며 조금씩 바꾸는 음악으로 유명한 미국 작곡가다. 오페라와 영화 음악으로 미니멀리즘을 널리 알렸다.",
       "life": [
         "1937 미국 볼티모어에서 음반 가게 주인의 아들로 출생",

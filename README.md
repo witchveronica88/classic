@@ -73,7 +73,7 @@
   - 시대의 `background`는 '시대 배경'에 나오는 문단 목록입니다.
   - `study-data.js`를 고친 뒤에는 `index.html`의 `study-data.js?v=` 숫자를 하나 올립니다.
   - 작곡가 · 대표곡 · 시대 특징 · 용어 · 악기를 더했으면 `quiz-data.js`에도 같은 이름으로 쉬운 설명을 넣고 `quiz-data.js?v=` 숫자를 올립니다. 없으면 `study-data.js`의 설명이 그대로 나옵니다.
-  - **사진**: 시대 그림은 `eras[].image`에 `{ "src": "images/eras/파일.jpg", "caption": "화가 「작품」 (연도)" }`, 작곡가 사진은 `composers[].photo`에 `{ "src": "images/composers/파일.jpg" }`로 적습니다. CC BY-SA처럼 출처를 밝혀야 하는 사진은 `"credit": "사진가, 이용 허락"`을 더하면 사진 아래에 보입니다. 시대 그림은 16:9(960×540), 작곡가 사진은 4:5(240×300) JPEG로 잘라 넣고, 출처는 `images/CREDITS.md`에 적습니다. 사진이 없는 작곡가는 이름 첫 글자가 동그라미에 나옵니다.
+  - **사진**: 시대 그림은 `eras[].image`에 `{ "src": "images/eras/파일.jpg", "caption": "화가 「작품」 (연도)" }`, 작곡가 사진은 `composers[].photo`에 `{ "src": "images/composers/파일.jpg" }`로 적습니다. CC BY-SA처럼 출처를 밝혀야 하는 사진은 `"credit": "사진가, 이용 허락"`을 더하면 사진 아래에 보입니다. 본인의 생전 초상이 아닌 그림(후대 초상, 악보 표지)을 넣을 때는 `"note": "설명"`을 더해 사진 아래에 밝힙니다. 시대 그림은 16:9(960×540), 작곡가 사진은 4:5(240×300) JPEG로 잘라 넣고, 출처는 `images/CREDITS.md`에 적습니다. 사진이 없는 작곡가는 이름 첫 글자가 동그라미에 나옵니다.
   - 시대별 **먼저 들어 볼 곡**은 `eras[].listen`에 곡마다 `{ "text": "곡 이름", "url": "", "why": "" }`로 적습니다. `url`에 영상 주소를 넣으면 그 곡이 링크가 되고, `why`에는 왜 먼저 들으면 좋은지 한 줄로 적습니다(마침표 없이).
 
 - **난처한 클래식 목록 갱신**: 「수록 음악 듣기」 HTML을 새로 모았다면 `python3 tools/import-nanclassic.py 파일.html listening-data.js`를 실행하고 `index.html`의 `listening-data.js?v=` 숫자를 하나 올립니다. 권과 작곡가 연결은 도구 안의 `BOOK_COMPOSERS`에서 정합니다.
