@@ -923,8 +923,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .float-btn { pointer-events: auto; box-shadow: var(--shadow); cursor: pointer; -webkit-tap-highlight-color: transparent; animation: float-in .2s ease; }
 .float-btn[hidden] { display: none; }
 .float-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* 퀴즈로 돌아가기: 먼저 누를 것이라 살구색 알약 */
-.quiz-back { min-height: 44px; padding: 8px 16px; border: 1px solid var(--pick-bg); border-radius: 999px; background: var(--pick-bg); color: var(--pick-text); font: inherit; font-size: var(--fs-m); font-weight: 700; line-height: 1.35; }
+/* 퀴즈로 돌아가기: 먼저 누를 것이라 살구색. 그림은 홈의 '오늘의 퀴즈' · '퀴즈 기록' 버튼과 같다 */
+.quiz-back { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
+.quiz-back:not(.to-log) .quiz-back-log, .quiz-back.to-log .quiz-back-quiz { display: none; }
 @keyframes float-in { from { opacity: 0; transform: translateY(8px); } }
 @media (hover: hover) {
   .float-btn:not(.quiz-back):hover { background: var(--disclosure-bg); color: var(--accent); }
@@ -1390,7 +1391,10 @@ button.dq-item { cursor: pointer; }
 
   <!-- 떠 있는 버튼(오른쪽 아래): 왼쪽부터 퀴즈로 돌아가기(퀴즈에서 노트로 왔을 때만) · 뒤로 · 맨 위로. 홈은 아래 탭 줄에 늘 있어 따로 두지 않는다 -->
   <div class="float-nav">
-    <button class="float-btn quiz-back" id="quiz-back" type="button" hidden></button>
+    <button class="icon-button float-btn quiz-back" id="quiz-back" type="button" hidden>
+      <svg class="quiz-back-quiz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>
+      <svg class="quiz-back-log" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>
+    </button>
     <button class="icon-button float-btn" id="nav-back" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
     <button class="icon-button float-btn" id="to-top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
   </div>
@@ -4108,7 +4112,12 @@ button.dq-item { cursor: pointer; }
           var n = quizStep();
           navBack.hidden = !stack.length;
           quizBack.hidden = n < 0;
-          if (n >= 0) quizBack.textContent = stack[n].quiz.log ? '기록으로 돌아가기' : '퀴즈로 돌아가기';
+          if (n >= 0) {
+            var log = stack[n].quiz.log;
+            quizBack.classList.toggle('to-log', log);
+            quizBack.title = log ? '기록으로 돌아가기' : '퀴즈로 돌아가기';
+            quizBack.setAttribute('aria-label', quizBack.title);
+          }
         }
         function push(quiz) {
           var i = place(history.state);
