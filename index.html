@@ -1002,6 +1002,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .dq-btn.dq-go { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
 .dq-btn.dq-go svg { color: var(--pick-text); }
 .dq-btn.dq-done svg { color: var(--accent); }
+.dq-btn:disabled { cursor: default; }
+.dq-btn:disabled .dq-t { color: var(--muted); }
+.dq-btn:disabled svg { opacity: .5; }
 .dq-tx { display: flex; flex-direction: column; min-width: 0; }
 .dq-t { font-weight: 700; }
 .dq-n { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
@@ -1041,6 +1044,8 @@ body.dq-open { overflow: hidden; }
 .dq-ref { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-m); cursor: pointer; }
 .dq-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: inherit; font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
 .dq-in > .dq-next { background: var(--pick-bg); color: var(--pick-text); }
+.dq-in > .dq-quiet { border: 1px solid var(--chip-line); background: var(--chip-bg); color: var(--chip-text); }  /* 더 풀기 */
+.dq-quiet + .dq-next { margin-top: 8px; }
 /* 다음 문제 단추는 풀이가 길어도 늘 화면 아래에 보인다. 카드 색 띠를 깔아 뒤로 지나가는 글과 겹쳐 보이지 않게 한다 */
 .dq-foot { position: sticky; bottom: 0; margin: 16px calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 12px var(--pad) var(--pad); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: var(--card); }
 .dq-foot .dq-next { margin-top: 0; }
@@ -1055,6 +1060,7 @@ body.dq-open { overflow: hidden; }
 .dq-yr { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
 .dq-res-t { margin: 8px 0 16px; color: var(--on-bg); font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
 /* 퀴즈 기록 맨 위 최근 7일: 다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리, 오늘은 굵은 글자 */
+.dq-in > .dq-menu { margin-bottom: 16px; }  /* 퀴즈 기록 맨 위: 새 문제 풀기 · 복습 풀기 */
 .dq-week { margin-bottom: 16px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .dq-wt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: var(--fs-s); }
 .dq-streak b { color: var(--text); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1082,6 +1088,7 @@ body.dq-open { overflow: hidden; }
 .dq-day[aria-expanded="true"] { background: var(--disclosure-bg); }
 .dq-day[aria-expanded="true"] svg { transform: rotate(180deg); }
 .dq-items { border-top: 1px solid var(--line); }
+.dq-older { width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--accent); font: inherit; font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
 .dq-item { align-items: flex-start; }
 button.dq-item { cursor: pointer; }
 .dq-item > svg { flex: none; margin-top: 4px; margin-left: auto; color: var(--muted); }
@@ -1100,7 +1107,7 @@ button.dq-item { cursor: pointer; }
 .dq-bar { height: 8px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
 .dq-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 @media (hover: hover) {
-  .dq-btn:not(.dq-go):hover, .dq-day:hover, button.dq-item:hover, .dq-opts button:not(:disabled):hover, .dq-ord button:not(:disabled):hover { background: var(--disclosure-bg); }
+  .dq-btn:not(.dq-go):not(:disabled):hover, .dq-day:hover, .dq-older:hover, button.dq-item:hover, .dq-opts button:not(:disabled):hover, .dq-ord button:not(:disabled):hover { background: var(--disclosure-bg); }
   .dq-close:hover { color: var(--on-bg); }
 }
   </style>
@@ -2523,7 +2530,10 @@ button.dq-item { cursor: pointer; }
 
       /* ---------- 오늘의 퀴즈 ----------
          하루 5문제 = 보기 고르기 4 + 순서 맞추기 1(셋째). 같은 날에는 어느 기기에서나 같은 문제, 다음 날 새 문제.
-         새 문제는 쉬운 것(level 1)부터 낸다. 맞히면 1·3·7·21·60일 뒤에, 틀리면 다음 날 복습으로 다시 나온다(하루 복습 2문제까지).
+         새 문제는 쉬운 것(level 1)부터 낸다.
+         끝없이 되풀이한다(졸업 없음). 틀리면 다음 날, 그 뒤로 맞힐 때마다 7·30·90·180일 뒤, 처음 보고 맞힌 문제는 30일 뒤에 다시 나온다.
+         하루 5문제 가운데 복습은 3개까지이고, 덜 아는 문제부터 낸다. 더 풀고 싶으면 퀴즈 기록에서 새 문제나 복습을 골라 5문제씩 푼다(아래 '더 풀기').
+         순서 문제는 날마다 연표에서 새로 뽑으니 틀린 것만 맞힐 때까지 다음 날 다시 낸다.
          closed: true인 문제와 title이 없는 사건은 더 내지 않고 지난 기록을 보여 줄 때만 쓴다.
          기록(문제별 결과, 오늘 문제, 날짜별 기록, 순서 문제 결과)은 localStorage에 두고, 2027 계획에 연결한 기기끼리는 똑같이 맞춘다(아래 '모든 기기에서 같은 기록').
          cfg: prefix(저장 키 앞머리), today()(YYYY-MM-DD),
@@ -2531,7 +2541,8 @@ button.dq-item { cursor: pointer; }
               orderPool([{key, year, text, title, about, topic, ref}]), orderName, orderAsk, weakTitle, go(ref), menu(홈 버튼 자리),
               fileName(내보내는 파일 이름 앞부분), toast(message) */
       function makeDailyQuiz(cfg) {
-        var CH = 4, MAX_REVIEW = 2, GAP = [1, 3, 7, 21, 60], LOG_DAYS = 4000, MIN_ANALYSIS = 10;
+        var CH = 4, PER_DAY = 5, MAX_REVIEW = 3, LOG_DAYS = 4000, MIN_ANALYSIS = 10, PAST_DAYS = 14, PAST_MORE = 30;
+        var GAP = [1, 7, 30, 90, 180], FIRST = 2;  /* 단계마다 다시 나올 때까지의 날 수(0단계는 틀린 문제), 처음 보고 맞히면 가는 단계. share.js도 이 값을 받아 쓴다(P27quiz의 gaps · first) */
         var K = { rec: cfg.prefix + '-v1', day: cfg.prefix + '-day-v1', log: cfg.prefix + '-log-v1', ord: cfg.prefix + '-order-v1' };
         var mem = {};
         var store = (function () {
@@ -2572,8 +2583,8 @@ button.dq-item { cursor: pointer; }
         /* 문제별 기록 {id: {b: 연달아 맞힌 단계, d: 다시 나올 날, n: 푼 횟수, w: 틀린 횟수}} */
         function record(id, ok) {
           var all = load(K.rec), r = all[id] || { b: 0, n: 0, w: 0 };
+          r.b = ok ? Math.min(r.n ? r.b + 1 : FIRST, GAP.length - 1) : 0;
           r.n++; if (!ok) r.w++;
-          r.b = ok ? Math.min(r.b + 1, GAP.length - 1) : 0;
           r.d = addDays(today(), GAP[r.b]);
           all[id] = r; save(K.rec, all);
         }
@@ -2585,16 +2596,28 @@ button.dq-item { cursor: pointer; }
           if (ok) delete r.d; else r.d = addDays(today(), 1);
           all[k] = r; save(K.ord, all);
         }
-        /* 날짜별 기록 {'2026-12-21': {n: 5, a: [{i, t: 'c', id, ok, p: 고른 답} | {i, t: 'o', e, ok}]}} */
+        /* 날짜별 기록 {'2026-12-21': {n: 오늘의 퀴즈 문제 수, a: [{i, t: 'c', id, ok, p: 고른 답} | {i, t: 'o', e, ok}]}}. 퀴즈 기록에서 더 푼 답에는 x: 1이 붙는다.
+           x가 붙은 답은 다시 나올 날과 정답률에는 세고, 오늘의 퀴즈 점수 · 연속 · 2027 계획의 체크에는 세지 않는다 */
         function logAnswer(x) {
           var log = load(K.log), d = log[S.day] && Array.isArray(log[S.day].a) ? log[S.day] : { a: [] };
-          d.n = S.items.length; x.i = S.i;
-          d.a = d.a.filter(function (y) { return y && y.i !== x.i; }).concat([x]).sort(function (a, b) { return a.i - b.i; });
+          d.n = S.more ? d.n || PER_DAY : S.items.length;
+          if (S.more) x.x = 1;
+          d.a = d.a.filter(function (y) { return y && logName(y) !== logName(x); }).concat([x]);
+          d.a.forEach(function (y, i) { y.i = i; });
           log[S.day] = d;
           var days = Object.keys(log).sort();
           days.slice(0, Math.max(0, days.length - LOG_DAYS)).forEach(function (k) { delete log[k]; });
           save(K.log, log);
         }
+
+        /* 문제 하나를 가리키는 말(기록의 답 · 지금 문제). 순서 문제는 바른 차례의 세 사건 */
+        function logName(x) { return x.t === 'o' ? 'o' + x.e.map(function (r) { return r.join('|'); }).join('\n') : 'c' + x.id; }
+        function itemName(it) { return it.t === 'o' ? 'o' + it.right.map(evKey).join('\n') : 'c' + it.q.id; }
+        /* 그날의 답 가운데 오늘의 퀴즈로 푼 것(퀴즈 기록에서 더 푼 것은 뺀다) */
+        function own(d) { return d && Array.isArray(d.a) ? d.a.filter(function (x) { return x && !x.x; }) : []; }
+        function dayLog(k) { var d = load(K.log)[k]; return d && Array.isArray(d.a) ? d.a.filter(Boolean) : []; }
+        /* 다시 나올 차례: 덜 아는 문제(틀린 것, 그다음 한 번 맞힌 것)부터, 같으면 오래 기다린 것부터 */
+        function needFirst(a, b) { return Math.min(a.b, 2) - Math.min(b.b, 2) || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0); }
 
         function sortKey(a, b) { return a.key - b.key; }
         function orderItem(right, review) {
@@ -2602,14 +2625,15 @@ button.dq-item { cursor: pointer; }
           if (shown.every(function (x, i) { return x === right[i]; })) shown = [shown[1], shown[2], shown[0]];
           return { t: 'o', right: right, shown: shown, r: review ? 1 : 0 };
         }
-        function dueOrder() {
-          var all = load(K.ord), t = today();
+        /* 다시 볼 때가 된 순서 문제들(틀린 것). 오래 기다린 것부터 */
+        function dueOrders() {
+          var all = load(K.ord), t = today(), out = [];
           var keys = Object.keys(all).filter(function (k) { return all[k].d && all[k].d <= t; }).sort(function (a, b) { return all[a].d < all[b].d || (all[a].d === all[b].d && a < b) ? -1 : 1; });
           for (var i = 0; i < keys.length; i++) {
             var right = (all[keys[i]].e || []).map(function (e) { return byEv[e[0] + '|' + e[1]]; });
-            if (right.length === 3 && right.every(function (x) { return x && x.title; })) return orderItem(right.sort(sortKey), true);
+            if (right.length === 3 && right.every(function (x) { return x && x.title; })) { out.push(orderItem(right.sort(sortKey), true)); out[out.length - 1].d = all[keys[i]].d; }
           }
-          return null;
+          return out;
         }
         /* 하루 안에서 같은 작곡가가 겹치거나, 한 문제의 답이 다른 문제 글에 드러나는 것을 가린다 */
         function topics(it) { return it.t === 'c' ? it.q.topic || [] : [].concat.apply([], it.right.map(function (x) { return x.topic || []; })); }
@@ -2634,11 +2658,13 @@ button.dq-item { cursor: pointer; }
           }
           return null;
         }
-        /* 하나 꺼내기: 한 분야는 하루 두 문제까지. 맞는 것이 없으면 맨 앞의 것 */
+        /* 한 분야는 하루 두 문제까지, 앞의 문제와 겹치지 않는 것만 */
+        function fits(items, q) { return items.filter(function (it) { return it.t === 'c' && it.q.group === q.group; }).length < 2 && !clash(items, q); }
+        /* 하나 꺼내기: 어울리는 것이 없으면 맨 앞의 것 */
         function take(list, items) {
           var at = -1;
           list.some(function (q, i) {
-            if (items.filter(function (it) { return it.t === 'c' && it.q.group === q.group; }).length >= 2 || clash(items, q)) return false;
+            if (!fits(items, q)) return false;
             at = i; return true;
           });
           return list.splice(Math.max(0, at), 1)[0];
@@ -2652,13 +2678,15 @@ button.dq-item { cursor: pointer; }
           return OPEN.filter(function (q) { return rec[q.id] && !items.some(function (it) { return it.q === q; }); })
             .sort(function (a, b) { return rec[a.id].d < rec[b.id].d ? -1 : rec[a.id].d > rec[b.id].d ? 1 : a.no - b.no; });
         }
+        /* 복습 3개까지(틀린 순서 문제가 있으면 그것까지 합쳐서) + 처음 보는 문제. 그래서 새 문제가 남아 있으면 날마다 2개는 새 문제다.
+           새 문제가 떨어지면 모두 복습으로, 그래도 모자라면 가장 먼저 돌아올 문제로 채운다 */
         function buildDay() {
-          var rec = load(K.rec), t = today(), items = [], od = dueOrder(), maxRev = MAX_REVIEW - (od ? 1 : 0);
-          var seen = seenList(rec, items), due = seen.filter(function (q) { return rec[q.id].d <= t; });
-          due.slice(0, maxRev).forEach(function (q) { items.push({ t: 'c', q: q, r: 1 }); });
-          var fresh = freshList(rec, items), rest = seen.filter(function (q) { return !items.some(function (it) { return it.q === q; }); });
+          var rec = load(K.rec), t = today(), items = [], od = dueOrders()[0] || null, maxRev = MAX_REVIEW - (od ? 1 : 0);
+          var seen = seenList(rec, items), due = seen.filter(function (q) { return rec[q.id].d <= t; }).sort(function (a, b) { return needFirst(rec[a.id], rec[b.id]); });
+          due.forEach(function (q) { if (items.length < maxRev && fits(items, q)) items.push({ t: 'c', q: q, r: 1 }); });
+          var fresh = freshList(rec, items), rest = due.concat(seen.filter(function (q) { return rec[q.id].d > t; })).filter(function (q) { return !items.some(function (it) { return it.q === q; }); });
           while (items.length < CH && fresh.length) items.push({ t: 'c', q: take(fresh, items), r: 0 });
-          while (items.length < CH && rest.length) items.push({ t: 'c', q: rest.shift(), r: 1 });
+          while (items.length < CH && rest.length) items.push({ t: 'c', q: take(rest, items), r: 1 });
           items.sort(function (a, b) { return a.q.level - b.q.level || hash(t + '#' + a.q.id) - hash(t + '#' + b.q.id); });
           var o = od || makeOrder(items);
           if (o) items.splice(Math.min(items.length, 2), 0, o);
@@ -2687,7 +2715,7 @@ button.dq-item { cursor: pointer; }
         /* 푼 문제 수 = 다음에 풀 자리 */
         function solved(s) { return Math.max(s.i + (s.answered ? 1 : 0), s.next || 0); }
         function advance() { S.i = solved(S); S.next = 0; S.answered = false; S.picks = []; S.pick = null; saveDay(); }
-        function saveDay() { save(K.day, pack(S)); look(); }
+        function saveDay() { if (!S.more) save(K.day, pack(S)); look(); }
         /* 저장한 오늘 문제를 읽는다. 푼 문제(앞의 i개)는 그대로 두고, 안 푼 문제 가운데 더 내지 않는 것만 새 문제로 바꾼다 */
         function readDay(v, rec) {
           if (v.day !== today() || !Array.isArray(v.items) || !v.items.length) return null;
@@ -2708,6 +2736,7 @@ button.dq-item { cursor: pointer; }
         var S = null;
         /* 창을 연 채 자정이 지나도 풀던 퀴즈를 이어 푼다. 새 날 문제는 창을 닫은 뒤에 고른다 */
         function state() {
+          if (S && S.more) return readDay(load(K.day), load(K.rec)) || { items: [], i: 0, right: 0 };  /* 더 푸는 중에는 그 문제(S)를 건드리지 않는다 */
           if (!S || (S.day !== today() && !(isOpen() && drawFn === draw))) {
             var v = load(K.day);
             S = readDay(v, load(K.rec)) || buildDay();
@@ -2732,6 +2761,7 @@ button.dq-item { cursor: pointer; }
           ask: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>',
           done: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
           log: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>',
+          again: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>',
           close: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
           down: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
           go: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
@@ -2777,19 +2807,25 @@ button.dq-item { cursor: pointer; }
         function hide(leaving) {
           if (!isOpen()) return;
           if (S && S.answered) advance();
+          if (S && S.more) S = null;
           box.parentNode.removeChild(box); document.body.classList.remove('dq-open');
           refreshMenu(); look();
           if (!leaving && lastFocus && document.contains(lastFocus)) try { lastFocus.focus(); } catch (e) {}
         }
-        window.addEventListener('popstate', function () { if (isOpen() && !(history.state && history.state.dq)) hide(); });
+        /* 더 풀던 창(dq: 2)에서 뒤로 가면 아래에 있던 퀴즈 기록으로, 퀴즈 창(dq: 1)에서 뒤로 가면 창을 닫는다 */
+        window.addEventListener('popstate', function () {
+          if (!isOpen()) return;
+          var d = history.state && history.state.dq;
+          if (!d) hide(); else if (d === 1 && S && S.more) backToLog();
+        });
         function close() {
           if (!isOpen()) return;
-          if (history.state && history.state.dq) history.back(); else hide();
+          if (history.state && history.state.dq) history.back(); else if (S && S.more) backToLog(); else hide();
         }
         /* 노트로 넘어가기: 풀던 문제는 닫을 때처럼 푼 것으로 적어 두고, 돌아올 때 쓸 것을 p에 담아 cfg.go에 건넨다 */
         function leaveTo(ref) {
           if (!ref || !isOpen()) return;
-          var p = { live: true, log: drawFn === drawLog, box: box, top: box.scrollTop, label: box.getAttribute('aria-label'), fn: drawFn, day: S && S.day };
+          var p = { live: true, log: drawFn === drawLog, box: box, top: box.scrollTop, label: box.getAttribute('aria-label'), fn: drawFn, day: S && S.day, more: S && S.more ? S : null };
           if (drawFn === draw && S.answered) p.at = { i: S.i, it: S.items[S.i], pick: S.pick, picks: S.picks };
           parked.push(p);
           hide(true);
@@ -2801,6 +2837,7 @@ button.dq-item { cursor: pointer; }
         function resume(p) {
           if (!p || !p.live || isOpen()) return;
           p.live = false;
+          if (p.more) S = p.more;  /* 더 풀던 문제는 고른 그대로 */
           if (p.at) {
             state();
             /* 날이 바뀌어 오늘 문제가 달라졌으면 새 문제를 연다 */
@@ -2819,11 +2856,54 @@ button.dq-item { cursor: pointer; }
         }
         function bindClose() { box.querySelector('.dq-close').onclick = function () { close(); }; }
 
+        /* ---------- 더 풀기: 퀴즈 기록 맨 위의 두 버튼에서 새 문제나 복습을 골라 5문제씩 ---------- */
+        var MORE = { 'new': '새 문제', review: '복습' }, logAt = null, older = 0;  /* logAt: 더 풀러 가기 전에 보던 퀴즈 기록의 모습, older: '더 보기'로 더 펼친 날 수 */
+        /* 더 풀 수 있는 문제: 아직 안 푼 문제(new)나 다시 볼 때가 된 문제(review). 오늘의 문제와 오늘 푼 문제는 뺀다 */
+        function morePool(kind) {
+          var rec = load(K.rec), t = today(), on = {};
+          state().items.forEach(function (it) { on[itemName(it)] = 1; });
+          dayLog(t).forEach(function (x) { on[logName(x)] = 1; });
+          var list = OPEN.filter(function (q) { return kind === 'new' ? !rec[q.id] : rec[q.id] && rec[q.id].d <= t; }).map(function (q) { return { t: 'c', q: q, r: 0 }; });
+          if (kind === 'review') list = list.concat(dueOrders().map(function (it) { it.r = 0; return it; }));
+          list = list.filter(function (it) { return !on[itemName(it)]; });
+          function due(it) { return it.t === 'o' ? { b: 0, d: it.d } : rec[it.q.id]; }
+          return kind === 'new' ? list : list.sort(function (a, b) { return needFirst(due(a), due(b)); });
+        }
+        function morePick(kind) {
+          var list = morePool(kind);
+          if (kind === 'review') return list.slice(0, PER_DAY);
+          var items = [], seed = today() + '+' + dayLog(today()).length + ':', fresh = list.map(function (it) { return it.q; }).sort(function (a, b) { return a.level - b.level || hash(seed + a.id) - hash(seed + b.id); });
+          while (items.length < PER_DAY && fresh.length) items.push({ t: 'c', q: take(fresh, items), r: 0 });
+          return items;
+        }
+        function openMore(kind) {
+          var items = morePick(kind);
+          if (!items.length) return;
+          /* 퀴즈 기록 위에 한 칸 더 쌓는다: 닫거나 뒤로 가면 보던 퀴즈 기록으로 */
+          if (drawFn === drawLog) {
+            var st = history.state || {};
+            logAt = seeLog();
+            try { history.pushState({ dq: 2, cl: st.cl || 0, i: (st.i || 0) + 1 }, ''); } catch (e) {}
+          }
+          S = { more: kind, day: today(), items: items, i: 0, right: 0, answered: false, picks: [], pick: null };
+          mount(MORE[kind], draw);
+        }
+        function backToLog() {
+          S = null; drawFn = drawLog; box.setAttribute('aria-label', '퀴즈 기록');
+          putLog(logAt); box.focus({ preventScroll: true }); look();
+        }
+        function moreHtml() {
+          return '<div class="dq-menu">' + [['new', I.ask, '새 문제 풀기', '남음'], ['review', I.again, '복습 풀기', '대기']].map(function (x) {
+            var n = morePool(x[0]).length;
+            return '<button type="button" class="dq-btn" data-more="' + x[0] + '"' + (n ? '' : ' disabled') + '>' + x[1] + '<span class="dq-tx"><span class="dq-t">' + x[2] + '</span><span class="dq-n">' + (n ? n + '개 ' + x[3] : '없음') + '</span></span></button>';
+          }).join('') + '</div>';
+        }
+
         /* ---------- 오늘의 퀴즈 ---------- */
         function open() { state(); if (S.items.length) mount('오늘의 퀴즈', draw); }
         function draw() {
           var done = S.i >= S.items.length, it = S.items[S.i];
-          box.innerHTML = '<div class="dq-in">' + head('오늘의 퀴즈', done ? '' : (S.i + 1) + ' / ' + S.items.length)
+          box.innerHTML = '<div class="dq-in">' + head(S.more ? MORE[S.more] : '오늘의 퀴즈', done ? '' : (S.i + 1) + ' / ' + S.items.length)
             + (done ? resultHtml() : '<div class="dq-card">' + (it.t === 'o' ? orderHtml(it) : choiceHtml(it)) + '</div>') + '</div>';
           box.scrollTop = 0; bindClose();
           if (done) bindResult(); else if (it.t === 'o') bindOrder(it); else bindChoice(it);
@@ -2909,14 +2989,17 @@ button.dq-item { cursor: pointer; }
           bindNext();
         }
         function resultHtml() {
-          var log = load(K.log), a = (log[S.day] && log[S.day].a) || [];
+          var all = dayLog(S.day), a = !S.more ? own({ a: all }) : S.items.map(function (it) { return all.filter(function (x) { return logName(x) === itemName(it); })[0]; }).filter(Boolean);
           return '<p class="dq-res-t">' + S.items.length + '문제 중 ' + S.right + '문제 정답</p>'
             + (a.length ? '<div class="dq-list">' + a.map(function (x) { return logItem(x); }).join('') + '</div>' : '')
+            + (S.more && morePool(S.more).length ? '<button type="button" class="dq-next dq-quiet">더 풀기</button>' : '')
             + '<button type="button" class="dq-next">닫기</button>';
         }
         function bindResult() {
           bindItems();
-          var c = box.querySelector('.dq-next'); c.onclick = function () { close(); }; c.focus({ preventScroll: true });
+          var m = box.querySelector('.dq-quiet'), c = box.querySelector('.dq-next:not(.dq-quiet)');
+          if (m) m.onclick = function () { openMore(S.more); };
+          c.onclick = function () { close(); }; c.focus({ preventScroll: true });
         }
 
         /* ---------- 퀴즈 기록: 숫자 셋 → 분석 → 지난 퀴즈(날짜별) → 틀린 문제 ---------- */
@@ -2933,10 +3016,10 @@ button.dq-item { cursor: pointer; }
             + e.map(function (r) { return '<li><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</li>'; }).join('') + '</ol>'
             + (meta.length ? '<span class="dq-meta">' + esc(meta.join(' · ')) + '</span>' : '') + '</span></div>';
         }
-        function logItem(x) {
-          var mark = x.ok ? I.ok : I.no;
-          if (x.t === 'c') { var q = byId[x.id]; return q ? choiceRow(q, mark, !x.ok && x.p && x.p !== q.ans ? ['고른 답 ' + x.p] : []) : ''; }
-          return x.t === 'o' && Array.isArray(x.e) ? orderRow(x.e, mark, []) : '';
+        function logItem(x, past) {
+          var mark = x.ok ? I.ok : I.no, plus = past && x.x ? ['추가'] : [];
+          if (x.t === 'c') { var q = byId[x.id]; return q ? choiceRow(q, mark, (!x.ok && x.p && x.p !== q.ans ? ['고른 답 ' + x.p] : []).concat(plus)) : ''; }
+          return x.t === 'o' && Array.isArray(x.e) ? orderRow(x.e, mark, plus) : '';
         }
         function dayName(k) {
           if (k === today()) return '오늘';
@@ -2980,7 +3063,7 @@ button.dq-item { cursor: pointer; }
         /* 최근 7일: 그날 퀴즈를 다 풀었으면 채운 동그라미 + ✓, 조금 풀었으면 테두리만 진하게. 연속은 다 푼 날이 이어진 수(오늘 아직이면 어제까지) */
         function weekHtml(log) {
           function cnt(k) { var d = log[k]; return d && Array.isArray(d.a) ? d.a.filter(Boolean).length : 0; }
-          function done(k) { var d = log[k], c = cnt(k); return c > 0 && c >= (d.n || c); }
+          function done(k) { var c = own(log[k]).length; return c > 0 && c >= (log[k].n || c); }
           var t = today(), streak = 0, k = done(t) ? t : addDays(t, -1);
           while (done(k) && streak < LOG_DAYS) { streak++; k = addDays(k, -1); }
           var cells = '';
@@ -2996,21 +3079,24 @@ button.dq-item { cursor: pointer; }
         function logHtml() {
           var c = counts(), log = load(K.log);
           var days = Object.keys(log).filter(function (k) { return log[k] && Array.isArray(log[k].a) && log[k].a.length; }).sort().reverse();
-          var h = '<div class="dq-in">' + head('퀴즈 기록', window.P27cloud ? window.P27cloud() : '');
+          var h = '<div class="dq-in">' + head('퀴즈 기록', window.P27cloud ? window.P27cloud() : '') + moreHtml();
           var move = '<div class="dq-move">' + (c.nSeen || days.length ? '<button type="button" data-move="out">기록 내보내기</button>' : '') + '<button type="button" data-move="in">기록 불러오기</button></div>';
           if (!c.nSeen && !days.length) return h + '<p class="dq-empty">기록 없음</p>' + move + '</div>';
           h += weekHtml(log);
           h += '<div class="dq-sum"><div><b>' + c.nSeen + '</b><span>푼 문제</span></div><div><b>' + c.nRight + '</b><span>맞힌 문제</span></div><div><b>' + c.nWrong + '</b><span>틀린 문제</span></div></div>';
           h += analysisHtml(log, days);
           if (days.length) {
+            /* 최근 2주(그동안 푼 날이 없으면 마지막 날)만 보이고, 그 전은 '더 보기'로 한 달씩. 지우지는 않는다 */
+            var from = addDays(today(), 1 - PAST_DAYS), shown = Math.max(1, days.filter(function (k) { return k >= from; }).length) + older;
             h += '<h3 class="dq-h">지난 퀴즈</h3><div class="dq-list">';
-            days.forEach(function (k, di) {
-              var d = log[k], n = d.n || d.a.length, right = d.a.filter(function (x) { return x.ok; }).length;
+            days.slice(0, shown).forEach(function (k, di) {
+              var d = log[k], mine = own(d), n = Math.max(d.n || 0, mine.length), plus = d.a.filter(Boolean).length - mine.length, right = mine.filter(function (x) { return x.ok; }).length;
+              var sum = (mine.length ? [mine.length >= n ? right + ' / ' + n + ' 정답' : mine.length + ' / ' + n + ' 풀이'] : []).concat(plus ? '추가 ' + plus + '개' : []).join(' · ');
               h += '<button type="button" class="dq-day" aria-expanded="' + (di === 0) + '"><b>' + esc(dayName(k)) + '</b><span>'
-                + (d.a.length >= n ? right + ' / ' + n + ' 정답' : d.a.length + ' / ' + n + ' 풀이') + '</span>' + I.down + '</button><div class="dq-items"' + (di === 0 ? '' : ' hidden') + '>'
-                + d.a.map(logItem).join('') + '</div>';
+                + sum + '</span>' + I.down + '</button><div class="dq-items"' + (di === 0 ? '' : ' hidden') + '>'
+                + d.a.map(function (x) { return x ? logItem(x, true) : ''; }).join('') + '</div>';
             });
-            h += '</div>';
+            h += (days.length > shown ? '<button type="button" class="dq-older">더 보기</button>' : '') + '</div>';
           }
           h += '<h3 class="dq-h">틀린 문제</h3>';
           if (c.nWrong) {
@@ -3036,24 +3122,37 @@ button.dq-item { cursor: pointer; }
           Array.prototype.forEach.call(box.querySelectorAll('.dq-day'), function (b) {
             b.onclick = function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; };
           });
+          Array.prototype.forEach.call(box.querySelectorAll('[data-more]'), function (b) { b.onclick = function () { openMore(b.getAttribute('data-more')); }; });
+          var o = box.querySelector('.dq-older'); if (o) o.onclick = function () { older += PAST_MORE; putLog(seeLog()); };
+        }
+        function openLog() { older = 0; mount('퀴즈 기록', drawLog); }
+        /* 보던 자리와 펼쳐 둔 날을 적어 두었다가(seeLog) 다시 그린 뒤 그대로 되돌린다(putLog) */
+        function days() { return Array.prototype.slice.call(box.querySelectorAll('.dq-day')); }
+        function seeLog() { var on = {}; days().forEach(function (b) { on[b.firstChild.textContent] = b.getAttribute('aria-expanded'); }); return { top: box.scrollTop, on: on }; }
+        function putLog(at) {
+          drawLog();
+          if (!at) return;
+          days().forEach(function (b) { var x = at.on[b.firstChild.textContent]; if (x && x !== b.getAttribute('aria-expanded')) b.click(); });
+          box.scrollTop = at.top;
         }
         /* 펼쳐 둔 날은 그대로 두고 다시 그린다 */
-        function redrawLog() {
-          var on = {};
-          days().forEach(function (b) { on[b.firstChild.textContent] = b.getAttribute('aria-expanded'); });
-          drawLog();
-          days().forEach(function (b) { var x = on[b.firstChild.textContent]; if (x && x !== b.getAttribute('aria-expanded')) b.click(); });
-        }
-        function openLog() { mount('퀴즈 기록', drawLog); }
+        function redrawLog() { putLog(seeLog()); }
 
         /* ---------- 모든 기기에서 같은 기록 ----------
            한자 저장소의 2027/share.js가 다른 기기에서 푼 답을 이 기기의 기록(K)에 합치고 again()을 부른다(2027 계획에 연결한 기기에서만).
            답을 보는 중이거나 순서를 고르는 중(busy)에는 기다린다. 기록의 이름이나 모양을 바꾸면 share.js도 고친다 */
         function look() { if (window.P27look) window.P27look(); }
+        /* 더 푸는 중이면 고른 문제를 그대로 두고, 그사이 다른 기기에서 푼 문제만 뺀다 */
+        function stay(was, top) {
+          var on = {}; dayLog(S.day).forEach(function (x) { on[logName(x)] = 1; });
+          S.items = S.items.filter(function (it, i) { return i < S.i || !on[itemName(it)]; });
+          if (!S.items.length) { close(); return; }
+          draw(); box.scrollTop = S.items[S.i] === was ? top : 0;
+        }
         function busy() { return isOpen() && drawFn === draw && !!S && (S.answered || S.picks.length > 0 || S.day !== today()); }
-        function days() { return Array.prototype.slice.call(box.querySelectorAll('.dq-day')); }
         function again() {
           var was = S && S.items[S.i], top = box ? box.scrollTop : 0;
+          if (S && S.more) { stay(was, top); return; }
           S = null; state(); refreshMenu();
           if (!isOpen()) return;
           if (drawFn === drawLog) redrawLog();
@@ -3063,7 +3162,7 @@ button.dq-item { cursor: pointer; }
           }
           box.scrollTop = top;
         }
-        window.P27quiz = { box: 'c', keys: [K.rec, K.day, K.log, K.ord], today: today, busy: busy, again: again,
+        window.P27quiz = { box: 'c', keys: [K.rec, K.day, K.log, K.ord], today: today, busy: busy, again: again, gaps: GAP, first: FIRST,
           has: function (x) { return x.t === 'o' ? x.s.length === 3 && x.s.every(function (k) { return byEv[k]; }) : !!byId[x.id]; },
           load: function () { var L = {}; Object.keys(K).forEach(function (p) { L[p] = load(K[p]); }); return L; },
           /* 다른 기기와 합친 기록을 적는다. 오늘 문제에 더 내지 않는 문제가 있으면 여기에서도 새 문제로 채운다. 바뀐 것이 있으면 true */
@@ -3112,17 +3211,17 @@ button.dq-item { cursor: pointer; }
           Object.keys(other).forEach(function (k) {
             var b = other[k];
             if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !plain(b) || !Array.isArray(b.a)) return;
-            b = { n: +b.n || b.a.length, a: b.a.filter(function (x) { return plain(x) && ((x.t === 'c' && typeof x.id === 'string') || (x.t === 'o' && Array.isArray(x.e))); }) };
+            b = { n: +b.n || own(b).length || PER_DAY, a: b.a.filter(function (x) { return plain(x) && ((x.t === 'c' && typeof x.id === 'string') || (x.t === 'o' && Array.isArray(x.e))); }) };
             if (!b.a.length) return;
             var a = plain(mine[k]) && Array.isArray(mine[k].a) && mine[k].a.length ? mine[k] : null;
             if (k === today()) {
-              if (!a || b.a.length > a.a.length) { mine[k] = b; took = true; }
+              if (!a || own(b).length > own(a).length || (own(b).length === own(a).length && b.a.length > a.a.length)) { mine[k] = b; took = true; }
               return;
             }
             if (!a) { mine[k] = b; return; }
             var have = a.a.map(sameAnswer), add = b.a.filter(function (x) { return have.indexOf(sameAnswer(x)) === -1; });
             a.a = a.a.concat(add);
-            a.n = Math.max(+a.n || 0, b.n, a.a.length);
+            a.n = Math.max(+a.n || 0, b.n, own(a).length);
           });
           Object.keys(mine).sort().slice(0, -LOG_DAYS).forEach(function (k) { delete mine[k]; });
           return took;
