@@ -901,7 +901,9 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .search-result.is-active { background: var(--accent-soft); }
 .search-result mark { background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 72px; }
-.composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 128px; }
+.composer-card, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 128px; }
+/* 대표곡은 붙은 제목이 하나 더 있다(고르는 단추 60 + 작곡가 52 + 이름 52) */
+.work-row { scroll-margin-top: 180px; }
 .records > .record { scroll-margin-top: 16px; }
 .record > details,
 .fold-card > details { scroll-margin-top: var(--stick); }
@@ -921,9 +923,11 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
 .float-btn { pointer-events: auto; box-shadow: var(--shadow); cursor: pointer; -webkit-tap-highlight-color: transparent; animation: float-in .2s ease; }
 .float-btn[hidden] { display: none; }
 .float-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* 퀴즈로 돌아가기: 먼저 누를 것이라 살구색 알약 */
+.quiz-back { min-height: 44px; padding: 8px 16px; border: 1px solid var(--pick-bg); border-radius: 999px; background: var(--pick-bg); color: var(--pick-text); font: inherit; font-size: var(--fs-m); font-weight: 700; line-height: 1.35; }
 @keyframes float-in { from { opacity: 0; transform: translateY(8px); } }
 @media (hover: hover) {
-  .float-btn:hover { background: var(--disclosure-bg); color: var(--accent); }
+  .float-btn:not(.quiz-back):hover { background: var(--disclosure-bg); color: var(--accent); }
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -965,7 +969,8 @@ a.home-link[target]::after { content: "↗"; color: var(--accent); }
   #performance-view .stat[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--bar); }
 
   .fold-card, [data-era-timeline], .fold-list .term-row { scroll-margin-top: 16px; }
-  .composer-card, .work-row, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 68px; }
+  .composer-card, .term-row, .piece-main, .performer-detail, .track { scroll-margin-top: 68px; }
+  .work-row { scroll-margin-top: 120px; }
   .float-nav { right: 24px; bottom: 24px; }
   .wrap { padding-bottom: 80px; }
   .toast { left: calc(50% + 100px); bottom: 24px; }
@@ -1376,8 +1381,9 @@ button.dq-item { cursor: pointer; }
 
   </main>
 
-  <!-- 떠 있는 버튼(오른쪽 아래): 왼쪽부터 뒤로 · 맨 위로. 홈은 아래 탭 줄에 늘 있어 따로 두지 않는다 -->
+  <!-- 떠 있는 버튼(오른쪽 아래): 왼쪽부터 퀴즈로 돌아가기(퀴즈에서 노트로 왔을 때만) · 뒤로 · 맨 위로. 홈은 아래 탭 줄에 늘 있어 따로 두지 않는다 -->
   <div class="float-nav">
+    <button class="float-btn quiz-back" id="quiz-back" type="button" hidden></button>
     <button class="icon-button float-btn" id="nav-back" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
     <button class="icon-button float-btn" id="to-top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
   </div>
@@ -2674,10 +2680,13 @@ button.dq-item { cursor: pointer; }
           return items;
         }
         function pack(s) {
-          return { day: s.day, i: s.i + (s.answered ? 1 : 0), right: s.right, items: s.items.map(function (it) {
+          return { day: s.day, i: solved(s), right: s.right, items: s.items.map(function (it) {
             return it.t === 'c' ? { t: 'c', id: it.q.id, r: it.r } : { t: 'o', s: it.shown.map(evKey), r: it.r };
           }) };
         }
+        /* 푼 문제 수 = 다음에 풀 자리 */
+        function solved(s) { return Math.max(s.i + (s.answered ? 1 : 0), s.next || 0); }
+        function advance() { S.i = solved(S); S.next = 0; S.answered = false; S.picks = []; S.pick = null; saveDay(); }
         function saveDay() { save(K.day, pack(S)); look(); }
         /* 저장한 오늘 문제를 읽는다. 푼 문제(앞의 i개)는 그대로 두고, 안 푼 문제 가운데 더 내지 않는 것만 새 문제로 바꾼다 */
         function readDay(v, rec) {
@@ -2730,7 +2739,7 @@ button.dq-item { cursor: pointer; }
           no: '<span class="dq-mark" role="img" aria-label="오답"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>'
         };
         function menuHtml() {
-          var t = state(), n = t.items.length, k = t.i + (t.answered ? 1 : 0), done = k >= n, c = counts();
+          var t = state(), n = t.items.length, k = solved(t), done = k >= n, c = counts();
           var sub = done ? t.right + ' / ' + n + ' 정답' : k > 0 ? '이어서 풀기 ' + k + ' / ' + n : n + '문제';
           var logSub = c.left ? '틀린 문제 ' + c.left + '개' : c.nSeen ? '푼 문제 ' + c.nSeen + '개' : '기록 없음';
           return '<button type="button" class="dq-btn' + (done ? ' dq-done' : ' dq-go') + '" data-dq="open">' + (done ? I.done : I.ask)
@@ -2744,10 +2753,13 @@ button.dq-item { cursor: pointer; }
           if (b.getAttribute('data-dq') === 'open') open(); else openLog();
         });
 
-        /* ---------- 전체 화면 창: 뒤로 가기 · Esc · ✕로 닫힌다 ---------- */
-        var box = null, lastFocus = null, after = null, drawFn = null;
+        /* ---------- 전체 화면 창: 뒤로 가기 · Esc · ✕로 닫힌다 ----------
+           노트로 넘어가면(leaveTo) 창을 보던 그대로 치워 두었다가, 돌아오면(resume) 다시 꺼낸다 */
+        var box = null, lastFocus = null, drawFn = null, parked = [];
         function isOpen() { return !!(box && box.parentNode); }
-        function mount(label, fn) {
+        /* back: 뒤로 와서 여는 것이라 브라우저 기록이 이미 창 자리에 있다 */
+        function mount(label, fn, back) {
+          if (!isOpen() && !back) { parked.forEach(function (p) { p.live = false; }); parked = []; }
           if (!box) {
             box = document.createElement('div');
             box.id = 'dq'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.tabIndex = -1;
@@ -2756,26 +2768,51 @@ button.dq-item { cursor: pointer; }
           if (!isOpen()) {
             lastFocus = document.activeElement;
             document.body.appendChild(box); document.body.classList.add('dq-open');
-            try { history.pushState({ dq: 1 }, ''); } catch (e) {}
+            var st = history.state || {}, d = st.cl || 0;
+            if (!back) try { history.pushState({ dq: 1, cl: d, i: (typeof st.i === 'number' ? st.i : d) + 1 }, ''); } catch (e) {}
           }
           box.setAttribute('aria-label', label);
           drawFn = fn; fn(); box.focus();
         }
-        function hide() {
+        function hide(leaving) {
           if (!isOpen()) return;
-          if (S && S.answered) { S.i++; S.answered = false; S.picks = []; S.pick = null; saveDay(); }
+          if (S && S.answered) advance();
           box.parentNode.removeChild(box); document.body.classList.remove('dq-open');
           refreshMenu(); look();
-          if (after) { var f = after; after = null; f(); }
-          else if (lastFocus && document.contains(lastFocus)) try { lastFocus.focus(); } catch (e) {}
+          if (!leaving && lastFocus && document.contains(lastFocus)) try { lastFocus.focus(); } catch (e) {}
         }
-        window.addEventListener('popstate', function () { if (isOpen()) hide(); });
-        function close(fn) {
+        window.addEventListener('popstate', function () { if (isOpen() && !(history.state && history.state.dq)) hide(); });
+        function close() {
           if (!isOpen()) return;
-          after = fn || null;
           if (history.state && history.state.dq) history.back(); else hide();
         }
-        function leaveTo(ref) { if (ref) close(function () { cfg.go(ref); }); }
+        /* 노트로 넘어가기: 풀던 문제는 닫을 때처럼 푼 것으로 적어 두고, 돌아올 때 쓸 것을 p에 담아 cfg.go에 건넨다 */
+        function leaveTo(ref) {
+          if (!ref || !isOpen()) return;
+          var p = { live: true, log: drawFn === drawLog, box: box, top: box.scrollTop, label: box.getAttribute('aria-label'), fn: drawFn, day: S && S.day };
+          if (drawFn === draw && S.answered) p.at = { i: S.i, it: S.items[S.i], pick: S.pick, picks: S.picks };
+          parked.push(p);
+          hide(true);
+          box = null;
+          cfg.go(ref, p);
+        }
+        function sameItem(a, b) { return !!a && !!b && a.t === b.t && (a.t === 'c' ? a.q === b.q : a.right.every(function (x, i) { return x === b.right[i]; })); }
+        /* 돌아오기: 풀이를 보던 문제를 그 자리 그대로. 그 사이 다른 기기에서 더 풀었으면 다음 문제는 거기부터(S.next) */
+        function resume(p) {
+          if (!p || !p.live || isOpen()) return;
+          p.live = false;
+          if (p.at) {
+            state();
+            /* 날이 바뀌어 오늘 문제가 달라졌으면 새 문제를 연다 */
+            if (S.day !== p.day || !sameItem(S.items[p.at.i], p.at.it)) { if (S.items.length) mount('오늘의 퀴즈', draw, true); return; }
+            S.next = S.i; S.i = p.at.i; S.items[S.i] = p.at.it; S.answered = true; S.pick = p.at.pick; S.picks = p.at.picks;
+          }
+          box = p.box;
+          mount(p.label, p.log ? redrawLog : function () {}, true);
+          drawFn = p.fn;
+          box.scrollTop = p.top;
+          look();
+        }
         function head(title, count) {
           return '<div class="dq-head"><span class="dq-title">' + title + '</span>' + (count ? '<span class="dq-count">' + count + '</span>' : '')
             + '<button type="button" class="dq-close" aria-label="닫기">' + I.close + '</button></div>';
@@ -2792,10 +2829,10 @@ button.dq-item { cursor: pointer; }
           if (done) bindResult(); else if (it.t === 'o') bindOrder(it); else bindChoice(it);
           if (!box.contains(document.activeElement)) box.focus({ preventScroll: true });
         }
-        function nextBtn() { return '<div class="dq-foot"><button type="button" class="dq-next">' + (S.i + 1 < S.items.length ? '다음 문제' : '결과 보기') + '</button></div>'; }
+        function nextBtn() { return '<div class="dq-foot"><button type="button" class="dq-next">' + (solved(S) < S.items.length ? '다음 문제' : '결과 보기') + '</button></div>'; }
         function bindNext() {
           var n = box.querySelector('.dq-next');
-          if (n) { n.onclick = function () { S.i++; S.answered = false; S.picks = []; S.pick = null; saveDay(); draw(); }; n.focus({ preventScroll: true }); }
+          if (n) { n.onclick = function () { advance(); draw(); }; n.focus({ preventScroll: true }); }
         }
         function choiceHtml(it) {
           var q = it.q;
@@ -3000,6 +3037,13 @@ button.dq-item { cursor: pointer; }
             b.onclick = function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; };
           });
         }
+        /* 펼쳐 둔 날은 그대로 두고 다시 그린다 */
+        function redrawLog() {
+          var on = {};
+          days().forEach(function (b) { on[b.firstChild.textContent] = b.getAttribute('aria-expanded'); });
+          drawLog();
+          days().forEach(function (b) { var x = on[b.firstChild.textContent]; if (x && x !== b.getAttribute('aria-expanded')) b.click(); });
+        }
         function openLog() { mount('퀴즈 기록', drawLog); }
 
         /* ---------- 모든 기기에서 같은 기록 ----------
@@ -3009,16 +3053,12 @@ button.dq-item { cursor: pointer; }
         function busy() { return isOpen() && drawFn === draw && !!S && (S.answered || S.picks.length > 0 || S.day !== today()); }
         function days() { return Array.prototype.slice.call(box.querySelectorAll('.dq-day')); }
         function again() {
-          var was = S && S.items[S.i], top = box ? box.scrollTop : 0, on = {};
+          var was = S && S.items[S.i], top = box ? box.scrollTop : 0;
           S = null; state(); refreshMenu();
           if (!isOpen()) return;
-          if (drawFn === drawLog) {
-            days().forEach(function (b) { on[b.firstChild.textContent] = b.getAttribute('aria-expanded'); });
-            drawLog();
-            days().forEach(function (b) { var x = on[b.firstChild.textContent]; if (x && x !== b.getAttribute('aria-expanded')) b.click(); });
-          } else {
-            var now = S.items[S.i], same = was && now && was.t === now.t && (was.t === 'c' ? was.q === now.q : was.right.every(function (x, i) { return x === now.right[i]; }));
-            if (same) S.items[S.i] = was; else top = 0;
+          if (drawFn === drawLog) redrawLog();
+          else {
+            if (sameItem(was, S.items[S.i])) S.items[S.i] = was; else top = 0;
             draw();
           }
           box.scrollTop = top;
@@ -3115,7 +3155,7 @@ button.dq-item { cursor: pointer; }
           });
           box.appendChild(input); input.click();
         }
-        return { menuHtml: menuHtml, refresh: refreshMenu, open: open, openLog: openLog, isOpen: isOpen };
+        return { menuHtml: menuHtml, refresh: refreshMenu, open: open, openLog: openLog, isOpen: isOpen, resume: resume };
       }
 
       /* 내는 문제는 quiz-data.js에 사람이 직접 쓴 것(q1, q2 …)뿐이다. see(출처)를 누를 수 있는 이름으로 바꾼다 */
@@ -3184,7 +3224,7 @@ button.dq-item { cursor: pointer; }
         orderName: '음악사 순서',
         orderAsk: '가장 먼저 일어난 일부터 차례로 누르면 어떤 순서가 될까요?',
         weakTitle: '많이 틀린 항목',
-        go: function (ref) { navigateStudy(ref.kind, ref.value); },
+        go: function (ref, quiz) { if (backNav) backNav.push(quiz); goToStudyTarget(ref.kind, ref.value); },
         menu: function () { return document.querySelector('#home-cards .dq-menu'); }
       });
 
@@ -3927,12 +3967,16 @@ button.dq-item { cursor: pointer; }
          한 단계 = 아래 탭을 바꿈 · 시대/사전/듣기의 고르는 단추를 바꿈 · 링크로 옮겨 감(함께 보기, 검색 결과, 홈 카드, 퀴즈 풀이의 함께 보기 등 navigateStudy).
          옮기기 직전의 화면(아래 탭, 고른 단추, 펼쳐 둔 줄, 스크롤 위치, 검색어)을 기억했다가 그대로 되돌린다. 검색 결과에서 글로 갔으면 검색 결과로 돌아온다.
          단계마다 브라우저 기록을 하나씩 쌓아, 휴대폰 뒤로 가기(안드로이드 버튼 · 가장자리 밀기)도 같은 한 단계로 돌아온다.
-         퀴즈 창이 열려 있으면 뒤로 가기는 그 창부터 닫고(퀴즈 쪽 처리), 돌아갈 곳이 없으면 평소처럼 사이트를 나간다. */
+         퀴즈 창이 열려 있으면 뒤로 가기는 그 창부터 닫고(퀴즈 쪽 처리), 돌아갈 곳이 없으면 평소처럼 사이트를 나간다.
+         퀴즈 창에서 노트로 옮겨 간 단계는 뒤로 오면 그 창을 보던 그대로 다시 연다. '퀴즈로 돌아가기'는 여러 단계를 옮겨 다녔어도 그 창까지 한 번에 돌아간다.
+         브라우저 기록 하나 = {cl: 단계 번호, i: 사이트를 연 뒤 몇 번째 기록인지}, 퀴즈 창은 여기에 dq: 1이 붙는다. */
       var backNav = (function () {
         var MAX = 50, stack = [], st0 = history.state, depth = st0 && typeof st0.cl === 'number' ? st0.cl : 0;
-        var navBack = document.getElementById('nav-back');
+        var navBack = document.getElementById('nav-back'), quizBack = document.getElementById('quiz-back'), returning = false;
         var chipNavs = [['era-tabs', selectEraCard], ['dictionary-tabs', selectDictionaryCard], ['book-tabs', selectBookCard]];
-        if (!st0) try { history.replaceState({ cl: 0 }, ''); } catch (e) {}
+        function place(st) { return st && typeof st.i === 'number' ? st.i : st && typeof st.cl === 'number' ? st.cl : 0; }
+        // 퀴즈 창을 연 채 새로 고쳤으면 창은 닫혀 있으니 보통 단계로 바꿔 적는다
+        if (!st0 || st0.dq) try { history.replaceState({ cl: depth, i: place(st0) }, ''); } catch (e) {}
         function snapshot() {
           var tab = document.querySelector('.primary-tab[aria-selected="true"]');
           return {
@@ -3956,36 +4000,61 @@ button.dq-item { cursor: pointer; }
           window.scrollTo({ top: s.y, behavior: 'instant' });
           updateToTop();
         }
-        function update() { navBack.hidden = !stack.length; }
-        function push() {
-          stack.push({ d: ++depth, s: snapshot() });
+        // 돌아갈 퀴즈 창이 있는 가장 가까운 단계
+        function quizStep() {
+          for (var n = stack.length - 1; n >= 0; n--) if (stack[n].quiz && stack[n].quiz.live) return n;
+          return -1;
+        }
+        function update() {
+          var n = quizStep();
+          navBack.hidden = !stack.length;
+          quizBack.hidden = n < 0;
+          if (n >= 0) quizBack.textContent = stack[n].quiz.log ? '기록으로 돌아가기' : '퀴즈로 돌아가기';
+        }
+        function push(quiz) {
+          var i = place(history.state);
+          stack.push({ d: ++depth, s: snapshot(), i: i, quiz: quiz || null });
           if (stack.length > MAX) stack.shift();
-          try { history.pushState({ cl: depth }, ''); } catch (e) {}
+          try { history.pushState({ cl: depth, i: i + 1 }, ''); } catch (e) {}
           update();
         }
         window.addEventListener('popstate', function () {
-          var st = history.state;
-          if (st && st.dq) return;
-          var d = st && typeof st.cl === 'number' ? st.cl : 0, prev = depth, snap = null;
+          var st = history.state, quizPlace = !!(st && st.dq), ours = returning;
+          var d = st && typeof st.cl === 'number' ? st.cl : 0, prev = depth, last = null;
           depth = d;
+          returning = false;
           // 퀴즈 창을 닫아 돌아왔거나(같은 단계) 앞으로 가기를 누른 경우는 화면을 그대로 둔다
-          if (d >= prev) { update(); return; }
-          while (stack.length && stack[stack.length - 1].d > d) snap = stack.pop().s;
-          if (snap) restore(snap);
-          // 기억한 화면이 없는 단계(새로 고침 전에 쌓인 기록, 50단계를 넘은 기록)면 사이트를 나간다
-          else if (!stack.length) try { history.go(-(d + 1)); } catch (e) {}
+          if (d < prev) {
+            while (stack.length && stack[stack.length - 1].d > d) last = stack.pop();
+            if (last) {
+              restore(last.s);
+              if (quizPlace) dailyQuiz.resume(last.quiz);
+            } else if (!stack.length) {
+              // 기억한 화면이 없는 단계(새로 고침 전에 쌓인 기록, 50단계를 넘은 기록)면 사이트를 나간다
+              try { history.go(-(place(st) + 1)); } catch (e) {}
+              update();
+              return;
+            }
+          }
           update();
+          // 퀴즈 창 자리인데 열 창이 없으면(이미 닫은 창) 한 칸 더 물러난다. 단추로 돌아오는 중이면 곧 열린다
+          if (quizPlace && !ours && !dailyQuiz.isOpen()) try { history.back(); } catch (e) {}
         });
-        // 뒤로 단추는 화면을 바로 되돌리고 브라우저 기록도 한 칸 맞춰 물린다(브라우저가 오래된 기록을 지웠어도 50단계를 다 돌아갈 수 있게)
-        navBack.addEventListener('click', function () {
-          var last = stack.pop();
+        // 뒤로 단추는 화면을 바로 되돌리고 브라우저 기록도 그만큼 맞춰 물린다(브라우저가 오래된 기록을 지웠어도 50단계를 다 돌아갈 수 있게)
+        function backTo(n) {
+          var last = stack[n];
           if (!last) return;
+          var hop = last.i - place(history.state);
+          stack.length = n;
           depth = last.d - 1;
+          returning = !!(last.quiz && last.quiz.live);
           update();
           // 이 누름이 끝난 뒤에 되돌린다(바깥을 누르면 검색 결과를 닫는 처리에 되돌린 검색 결과가 닫히지 않게)
-          window.setTimeout(function () { restore(last.s); }, 0);
-          try { history.back(); } catch (e) {}
-        });
+          window.setTimeout(function () { restore(last.s); dailyQuiz.resume(last.quiz); }, 0);
+          if (hop < 0) try { history.go(hop); } catch (e) {}
+        }
+        navBack.addEventListener('click', function () { backTo(stack.length - 1); });
+        quizBack.addEventListener('click', function () { backTo(quizStep()); });
         // 아래 탭 · 고르는 단추는 원래 동작보다 먼저(capture) 지금 화면을 기억한다. 이미 고른 것을 다시 누르면 단계가 아니다
         document.querySelector('.primary-tabs').addEventListener('click', function (event) {
           var tab = event.target.closest('.primary-tab');
