@@ -1013,33 +1013,25 @@ body.dq-open { overflow: hidden; }
 .dq-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--on-bg-muted); cursor: pointer; }
 .dq-card { padding: var(--pad); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); line-height: 1.7; }
 .dq-tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: var(--fs-s); font-weight: 700; }
-.dq-ask { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-s); }
-.dq-sent { margin: 0 0 16px; font-size: var(--fs-m); line-height: 1.9; }
-.dq-blank { display: inline-block; min-width: 3em; padding: 0 8px; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; text-align: center; line-height: 1.6; }
-.dq-img { margin: 0 0 16px; }
-.dq-img img { display: block; width: 100%; max-height: 50vh; object-fit: contain; border-radius: 8px; background: var(--subtle); }
+.dq-ask { margin: 0 0 16px; font-size: var(--fs-l); font-weight: 700; line-height: 1.6; }
+.dq-why { margin: 4px 0 0; }
 .dq-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .dq-opts button, .dq-ord button { min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-m); line-height: 1.5; cursor: pointer; }
 .dq-opts button:disabled, .dq-ord button:disabled { cursor: default; }
 .dq-opts .ok { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .dq-opts .no { color: var(--muted); text-decoration: line-through; }
 .dq-msg { margin: 16px 0 0; font-size: var(--fs-m); font-weight: 700; }
-.dq-note { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-s); }
 .dq-opts.dq-long { grid-template-columns: minmax(0, 1fr); }
 .dq-opts.dq-long button { text-align: left; }
-/* 풀이: 정답 쪽 설명과 고른 답 설명을 회색 판(12px)에 나눠 담는다 */
+/* 고른 답과 다른 보기가 왜 아닌지를 회색 판(12px)에 담는다 */
 .dq-ex { display: grid; gap: 8px; margin-top: 12px; }
 .dq-ex-box { min-width: 0; padding: 12px 16px; border-radius: 12px; background: var(--subtle); font-size: var(--fs-s); line-height: 1.7; }
 .dq-ex-box p { margin: 4px 0 0; }
 .dq-ex-k { display: block; color: var(--muted); font-weight: 700; }
-.dq-ex-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: var(--fs-m); line-height: 1.6; }
-.dq-ex-h b { font-weight: 700; }
-.dq-ex-m { color: var(--muted); font-size: var(--fs-s); }
-.dq-ex-r { margin-top: 12px; }
-.dq-ex-l { display: block; color: var(--muted); font-weight: 700; }
-.dq-ex-ul { margin: 4px 0 0; padding-left: 16px; }
-.dq-ex-ul li + li { margin-top: 4px; }
-.dq-ex-ul li.on { font-weight: 700; }
+.dq-ex-box p + p { margin-top: 8px; }
+.dq-ex-m { color: var(--muted); }
+.dq-about { display: block; color: var(--muted); font-size: var(--fs-s); }
+.dq-no { margin-left: auto; color: var(--muted); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
 .dq-era { margin-left: 8px; color: var(--muted); font-size: var(--fs-s); font-weight: 400; }
 .dq-see { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 .dq-see-l { color: var(--muted); font-size: var(--fs-s); }
@@ -1397,8 +1389,8 @@ button.dq-item { cursor: pointer; }
   <script src="study-data.js?v=14"></script>
   <!-- listening-data.js도 고치면 ?v= 숫자를 올린다. -->
   <script src="listening-data.js?v=5"></script>
-  <!-- 퀴즈 풀이 글. 고치면 ?v= 숫자를 올린다. 풀이를 열 때만 쓰므로 화면이 뜬 뒤에 읽는다(없으면 study-data.js의 설명이 나온다). -->
-  <script src="quiz-data.js?v=5" defer></script>
+  <!-- 퀴즈 문제. 고치면 ?v= 숫자를 올린다. 오늘의 문제를 고를 때 쓰므로 아래 스크립트보다 먼저 읽는다. -->
+  <script src="quiz-data.js?v=6"></script>
   <script>
     (function () {
       var primaryTabs = document.querySelectorAll('.primary-tab');
@@ -2525,12 +2517,14 @@ button.dq-item { cursor: pointer; }
         console.error(error);
       }
 
-      /* ---------- 오늘의 퀴즈 (티노트 '오늘의 퀴즈'와 같은 방식) ----------
-         하루 5문제 = 보기 고르기 4 + 연대기 순서 1. 같은 날에는 같은 문제, 다음 날 새 문제.
-         맞히면 1·3·7·21·60일 뒤에, 틀리면 다음 날 복습으로 다시 나온다(하루 복습 2문제까지).
+      /* ---------- 오늘의 퀴즈 ----------
+         하루 5문제 = 보기 고르기 4 + 순서 맞추기 1(셋째). 같은 날에는 어느 기기에서나 같은 문제, 다음 날 새 문제.
+         새 문제는 쉬운 것(level 1)부터 낸다. 맞히면 1·3·7·21·60일 뒤에, 틀리면 다음 날 복습으로 다시 나온다(하루 복습 2문제까지).
+         closed: true인 문제와 title이 없는 사건은 더 내지 않고 지난 기록을 보여 줄 때만 쓴다.
          기록(문제별 결과, 오늘 문제, 날짜별 기록, 순서 문제 결과)은 localStorage에 두고, 2027 계획에 연결한 기기끼리는 똑같이 맞춘다(아래 '모든 기기에서 같은 기록').
-         cfg: prefix(저장 키 앞머리), today()(YYYY-MM-DD), items([{id, group, unit:{label, ref}, ask, text, ans, opts, img?, after?}]),
-              orderPool([{key, year, text, ref}]), orderName, weakTitle, go(ref), menu(홈 버튼 자리),
+         cfg: prefix(저장 키 앞머리), today()(YYYY-MM-DD),
+              items([{id, no, level, group, unit:{label, ref}, topic:[작곡가], ask, ans, wrong:{보기: 왜 아닌지}, why}], 옛 문제는 {id, group, unit, text, ans, closed}),
+              orderPool([{key, year, text, title, about, topic, ref}]), orderName, orderAsk, weakTitle, go(ref), menu(홈 버튼 자리),
               fileName(내보내는 파일 이름 앞부분), toast(message) */
       function makeDailyQuiz(cfg) {
         var CH = 4, MAX_REVIEW = 2, GAP = [1, 3, 7, 21, 60], LOG_DAYS = 4000, MIN_ANALYSIS = 10;
@@ -2544,12 +2538,32 @@ button.dq-item { cursor: pointer; }
         function save(k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
         function today() { return cfg.today(); }
         function addDays(iso, n) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
-        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function shuffle(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor((rnd || Math.random)() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        /* 글자로 정해지는 수. 날짜와 문제 번호로 고르면 어느 기기에서나 같은 문제가 나온다 */
+        function hash(s) {
+          var h = 2166136261;
+          for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+          h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+          return h >>> 0;
+        }
+        function seeded(s) { var n = 0; return function () { return hash(s + '#' + (n++)) / 4294967296; }; }
+        /* 칸의 차례만 다른 것은 같은 것으로 본다 */
+        function same(a, b) {
+          var f = function (o) {
+            return JSON.stringify(o, function (k, v) {
+              if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+              var r = {}; Object.keys(v).sort().forEach(function (x) { r[x] = v[x]; }); return r;
+            });
+          };
+          return f(a) === f(b);
+        }
         function esc(s) { return glueText(String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
         var ITEMS = cfg.items, POOL = cfg.orderPool || [];
         var byId = {}; ITEMS.forEach(function (q) { byId[q.id] = q; });
         function evKey(x) { return x.year + '|' + x.text; }
         var byEv = {}; POOL.forEach(function (x) { byEv[evKey(x)] = x; });
+        var OPEN = ITEMS.filter(function (q) { return !q.closed; }), EVENTS = POOL.filter(function (x) { return x.title; });
+        function closed(it) { return it.t === 'c' ? !!it.q.closed : it.right.some(function (x) { return !x.title; }); }
 
         /* 문제별 기록 {id: {b: 연달아 맞힌 단계, d: 다시 나올 날, n: 푼 횟수, w: 틀린 횟수}} */
         function record(id, ok) {
@@ -2578,97 +2592,133 @@ button.dq-item { cursor: pointer; }
           save(K.log, log);
         }
 
+        function sortKey(a, b) { return a.key - b.key; }
         function orderItem(right, review) {
-          var shown = shuffle(right.slice());
+          var shown = shuffle(right.slice(), seeded(today() + ':' + right.map(evKey).join('\n')));
           if (shown.every(function (x, i) { return x === right[i]; })) shown = [shown[1], shown[2], shown[0]];
           return { t: 'o', right: right, shown: shown, r: review ? 1 : 0 };
         }
-        function sortKey(a, b) { return a.key - b.key; }
         function dueOrder() {
           var all = load(K.ord), t = today();
-          var keys = Object.keys(all).filter(function (k) { return all[k].d && all[k].d <= t; }).sort(function (a, b) { return all[a].d < all[b].d ? -1 : 1; });
+          var keys = Object.keys(all).filter(function (k) { return all[k].d && all[k].d <= t; }).sort(function (a, b) { return all[a].d < all[b].d || (all[a].d === all[b].d && a < b) ? -1 : 1; });
           for (var i = 0; i < keys.length; i++) {
             var right = (all[keys[i]].e || []).map(function (e) { return byEv[e[0] + '|' + e[1]]; });
-            if (right.length === 3 && right.every(Boolean)) return orderItem(right.sort(sortKey), true);
+            if (right.length === 3 && right.every(function (x) { return x && x.title; })) return orderItem(right.sort(sortKey), true);
           }
           return null;
         }
-        /* 순서 문제: 연대기에서 가까운 줄 셋(앞뒤 30줄 안, 연도가 모두 다르게) */
-        function makeOrder() {
-          if (POOL.length < 3) return null;
-          for (var t = 0; t < 60; t++) {
-            var c = Math.floor(Math.random() * POOL.length), near = [];
-            for (var j = Math.max(0, c - 30); j < Math.min(POOL.length, c + 31); j++) if (j !== c) near.push(POOL[j]);
-            var pick = [POOL[c]].concat(shuffle(near).slice(0, 2));
-            var ks = pick.map(function (x) { return Math.floor(x.key); });
-            if (pick.length < 3 || ks[0] === ks[1] || ks[1] === ks[2] || ks[0] === ks[2]) continue;
-            return orderItem(pick.sort(sortKey), false);
+        /* 하루 안에서 같은 작곡가가 겹치거나, 한 문제의 답이 다른 문제 글에 드러나는 것을 가린다 */
+        function topics(it) { return it.t === 'c' ? it.q.topic || [] : [].concat.apply([], it.right.map(function (x) { return x.topic || []; })); }
+        function overlap(a, b) { return a.some(function (x) { return b.indexOf(x) !== -1; }); }
+        function bare(s) { return String(s).replace(/[\s「」'·,.?]/g, ''); }
+        function tells(p, q) { return !!p.ask && bare(q.ans).length > 1 && bare(p.ask).indexOf(bare(q.ans)) !== -1; }
+        function clash(items, q) {
+          return items.some(function (it) { return overlap(topics(it), q.topic || []) || (it.t === 'c' && (tells(it.q, q) || tells(q, it.q))); });
+        }
+        /* 순서 문제: 20년 넘게 떨어진 세 사건. 사건은 연대기에서 앞뒤 20줄 안에서 고른다 */
+        function makeOrder(items) {
+          var n = EVENTS.length, rnd = seeded(today() + ':order'), used = [].concat.apply([], items.map(topics));
+          if (n < 3) return null;
+          for (var t = 0; t < 300; t++) {
+            var c = Math.floor(rnd() * n), near = [];
+            for (var j = Math.max(0, c - 20); j < Math.min(n, c + 21); j++) if (j !== c) near.push(EVENTS[j]);
+            var pick = [EVENTS[c]].concat(shuffle(near, rnd).slice(0, 2)).sort(sortKey);
+            if (pick.length < 3 || pick[1].key - pick[0].key < 20 || pick[2].key - pick[1].key < 20) continue;
+            var names = [].concat.apply([], pick.map(function (x) { return x.topic || []; }));
+            if (t < 200 && (overlap(names, used) || names.some(function (x, i) { return names.indexOf(x) !== i; }))) continue;
+            return orderItem(pick, false);
           }
           return null;
         }
-        /* 처음 보는 문제는 분야(group)를 돌아가며 고른다 */
-        function freshPick(list, n) {
-          var groups = {}, order = [];
-          shuffle(list.slice()).forEach(function (q) { if (!groups[q.group]) { groups[q.group] = []; order.push(q.group); } groups[q.group].push(q); });
-          shuffle(order);
-          var out = [];
-          while (out.length < n && order.some(function (g) { return groups[g].length; })) {
-            order.forEach(function (g) { if (out.length < n && groups[g].length) out.push(groups[g].shift()); });
-          }
-          return out;
+        /* 하나 꺼내기: 한 분야는 하루 두 문제까지. 맞는 것이 없으면 맨 앞의 것 */
+        function take(list, items) {
+          var at = -1;
+          list.some(function (q, i) {
+            if (items.filter(function (it) { return it.t === 'c' && it.q.group === q.group; }).length >= 2 || clash(items, q)) return false;
+            at = i; return true;
+          });
+          return list.splice(Math.max(0, at), 1)[0];
+        }
+        function freshList(rec, items) {
+          var t = today();
+          return OPEN.filter(function (q) { return !rec[q.id] && !items.some(function (it) { return it.q === q; }); })
+            .sort(function (a, b) { return a.level - b.level || hash(t + ':' + a.id) - hash(t + ':' + b.id); });
+        }
+        function seenList(rec, items) {
+          return OPEN.filter(function (q) { return rec[q.id] && !items.some(function (it) { return it.q === q; }); })
+            .sort(function (a, b) { return rec[a.id].d < rec[b.id].d ? -1 : rec[a.id].d > rec[b.id].d ? 1 : a.no - b.no; });
         }
         function buildDay() {
-          var rec = load(K.rec), t = today();
-          var byDate = function (a, b) { return rec[a.id].d < rec[b.id].d ? -1 : rec[a.id].d > rec[b.id].d ? 1 : 0; };
-          var seen = ITEMS.filter(function (q) { return rec[q.id]; });
-          var due = seen.filter(function (q) { return rec[q.id].d <= t; }).sort(byDate);
-          var later = seen.filter(function (q) { return rec[q.id].d > t; }).sort(byDate);
-          var fresh = ITEMS.filter(function (q) { return !rec[q.id]; });
-          var od = dueOrder(), maxRev = MAX_REVIEW - (od ? 1 : 0);
-          var items = due.slice(0, maxRev).map(function (q) { return { t: 'c', q: q, r: 1 }; });
-          freshPick(fresh, CH - items.length).forEach(function (q) { items.push({ t: 'c', q: q, r: 0 }); });
-          due.slice(maxRev).concat(later).slice(0, Math.max(0, CH - items.length)).forEach(function (q) { items.push({ t: 'c', q: q, r: 1 }); });
-          shuffle(items);
-          var o = od || makeOrder();
+          var rec = load(K.rec), t = today(), items = [], od = dueOrder(), maxRev = MAX_REVIEW - (od ? 1 : 0);
+          var seen = seenList(rec, items), due = seen.filter(function (q) { return rec[q.id].d <= t; });
+          due.slice(0, maxRev).forEach(function (q) { items.push({ t: 'c', q: q, r: 1 }); });
+          var fresh = freshList(rec, items), rest = seen.filter(function (q) { return !items.some(function (it) { return it.q === q; }); });
+          while (items.length < CH && fresh.length) items.push({ t: 'c', q: take(fresh, items), r: 0 });
+          while (items.length < CH && rest.length) items.push({ t: 'c', q: rest.shift(), r: 1 });
+          items.sort(function (a, b) { return a.q.level - b.q.level || hash(t + '#' + a.q.id) - hash(t + '#' + b.q.id); });
+          var o = od || makeOrder(items);
           if (o) items.splice(Math.min(items.length, 2), 0, o);
           return { day: t, items: items, i: 0, right: 0, answered: false, picks: [], pick: null };
         }
-        function saveDay() {
-          var items = S.items.map(function (it) {
-            return it.t === 'c' ? { t: 'c', id: it.q.id, r: it.r } : { t: 'o', s: it.shown.map(evKey), r: it.r };
-          });
-          save(K.day, { day: S.day, i: S.i + (S.answered ? 1 : 0), right: S.right, items: items });
-          look();
+        /* 오늘 문제에 더 내지 않는 문제가 남긴 빈자리를 새 문제로 채운다. 날짜와 앞에 있는 문제만 보고 고르므로,
+           어느 기기에서 언제 채워도 같은 문제가 같은 차례로 나온다 */
+        function fill(items, rec) {
+          var fresh = freshList(rec, items), seen = seenList(rec, items), noOrder = false;
+          while (items.length < CH + 1) {
+            var n = items.filter(function (it) { return it.t === 'c'; }).length;
+            if (n === items.length && !noOrder && (n >= 2 || !(fresh.length + seen.length))) {
+              var o = makeOrder(items);
+              if (o) items.push(o); else noOrder = true;
+            } else if (n < CH && fresh.length) items.push({ t: 'c', q: take(fresh, items), r: 0 });
+            else if (n < CH && seen.length) items.push({ t: 'c', q: seen.shift(), r: 1 });
+            else break;
+          }
+          return items;
         }
-        function loadDay() {
-          var v = load(K.day);
-          if (v.day !== today() || !Array.isArray(v.items)) return null;
-          var items = [];
-          v.items.forEach(function (x) {
-            if (x && x.t === 'c' && byId[x.id]) items.push({ t: 'c', q: byId[x.id], r: x.r ? 1 : 0 });
+        function pack(s) {
+          return { day: s.day, i: s.i + (s.answered ? 1 : 0), right: s.right, items: s.items.map(function (it) {
+            return it.t === 'c' ? { t: 'c', id: it.q.id, r: it.r } : { t: 'o', s: it.shown.map(evKey), r: it.r };
+          }) };
+        }
+        function saveDay() { save(K.day, pack(S)); look(); }
+        /* 저장한 오늘 문제를 읽는다. 푼 문제(앞의 i개)는 그대로 두고, 안 푼 문제 가운데 더 내지 않는 것만 새 문제로 바꾼다 */
+        function readDay(v, rec) {
+          if (v.day !== today() || !Array.isArray(v.items) || !v.items.length) return null;
+          var items = [], n = Math.max(+v.i || 0, 0), done = 0;
+          v.items.forEach(function (x, k) {
+            var it = null;
+            if (x && x.t === 'c' && byId[x.id]) it = { t: 'c', q: byId[x.id], r: x.r ? 1 : 0 };
             else if (x && x.t === 'o' && Array.isArray(x.s)) {
-              var shown = x.s.map(function (k) { return byEv[k]; });
-              if (shown.length === 3 && shown.every(Boolean)) items.push({ t: 'o', shown: shown, right: shown.slice().sort(sortKey), r: x.r ? 1 : 0 });
+              var shown = x.s.map(function (e) { return byEv[e]; });
+              if (shown.length === 3 && shown.every(Boolean)) it = { t: 'o', shown: shown, right: shown.slice().sort(sortKey), r: x.r ? 1 : 0 };
             }
+            if (!it || (k >= n && closed(it))) return;
+            items.push(it); if (k < n) done++;
           });
-          if (!items.length) return null;
-          return { day: v.day, items: items, i: Math.min(Math.max(+v.i || 0, 0), items.length), right: +v.right || 0, answered: false, picks: [], pick: null };
+          if (!fill(items, rec).length) return null;
+          return { day: v.day, items: items, i: done, right: +v.right || 0, answered: false, picks: [], pick: null };
         }
         var S = null;
         /* 창을 연 채 자정이 지나도 풀던 퀴즈를 이어 푼다. 새 날 문제는 창을 닫은 뒤에 고른다 */
         function state() {
-          if (!S || (S.day !== today() && !(isOpen() && drawFn === draw))) { S = loadDay(); if (!S) { S = buildDay(); saveDay(); } }
+          if (!S || (S.day !== today() && !(isOpen() && drawFn === draw))) {
+            var v = load(K.day);
+            S = readDay(v, load(K.rec)) || buildDay();
+            if (S.items.length && !same(pack(S), v)) saveDay();
+          }
           return S;
         }
-        /* 푼 문제 수: 보기 문제는 문제마다, 순서 문제는 세 사건 묶음마다 마지막 결과로 센다 */
+        /* 푼 문제 수: 보기 문제는 문제마다, 순서 문제는 세 사건 묶음마다 마지막 결과로 센다. left: 틀린 문제 가운데 앞으로 다시 나올 수 있는 것 */
         function counts() {
           var rec = load(K.rec), ord = load(K.ord);
           var seen = ITEMS.filter(function (q) { return rec[q.id]; });
-          var wrong = seen.filter(function (q) { return !(rec[q.id].b > 0); });
+          var wrong = seen.filter(function (q) { return !(rec[q.id].b > 0); }).map(function (q) { return { w: rec[q.id].w || 1, q: q, closed: !!q.closed }; });
           var ords = Object.keys(ord).map(function (k) { return ord[k]; }).filter(function (r) { return r && Array.isArray(r.e); });
-          var ordWrong = ords.filter(function (r) { return !r.ok; });
-          return { rec: rec, wrong: wrong, ordWrong: ordWrong, nSeen: seen.length + ords.length, nWrong: wrong.length + ordWrong.length, nRight: seen.length - wrong.length + ords.length - ordWrong.length };
+          var ordWrong = ords.filter(function (r) { return !r.ok; }).map(function (r) { return { w: r.w || 1, r: r, closed: oldOrder(r.e) }; });
+          var all = wrong.concat(ordWrong), nSeen = seen.length + ords.length;
+          return { wrong: all, left: all.filter(function (x) { return !x.closed; }).length, nSeen: nSeen, nWrong: all.length, nRight: nSeen - all.length };
         }
+        function oldOrder(e) { return e.some(function (r) { var x = byEv[r[0] + '|' + r[1]]; return !x || !x.title; }); }
 
         /* ---------- 홈 버튼 둘(반씩): 오늘의 퀴즈 · 퀴즈 기록 ---------- */
         var I = {
@@ -2684,7 +2734,7 @@ button.dq-item { cursor: pointer; }
         function menuHtml() {
           var t = state(), n = t.items.length, k = t.i + (t.answered ? 1 : 0), done = k >= n, c = counts();
           var sub = done ? t.right + ' / ' + n + ' 정답' : k > 0 ? '이어서 풀기 ' + k + ' / ' + n : n + '문제';
-          var logSub = c.nWrong ? '틀린 문제 ' + c.nWrong + '개' : c.nSeen ? '푼 문제 ' + c.nSeen + '개' : '기록 없음';
+          var logSub = c.left ? '틀린 문제 ' + c.left + '개' : c.nSeen ? '푼 문제 ' + c.nSeen + '개' : '기록 없음';
           return '<button type="button" class="dq-btn' + (done ? ' dq-done' : ' dq-go') + '" data-dq="open">' + (done ? I.done : I.ask)
             + '<span class="dq-tx"><span class="dq-t">오늘의 퀴즈</span><span class="dq-n">' + esc(sub) + '</span></span></button>'
             + '<button type="button" class="dq-btn" data-dq="log">' + I.log + '<span class="dq-tx"><span class="dq-t">퀴즈 기록</span><span class="dq-n">' + esc(logSub) + '</span></span></button>';
@@ -2742,27 +2792,19 @@ button.dq-item { cursor: pointer; }
             + (done ? resultHtml() : '<div class="dq-card">' + (it.t === 'o' ? orderHtml(it) : choiceHtml(it)) + '</div>') + '</div>';
           box.scrollTop = 0; bindClose();
           if (done) bindResult(); else if (it.t === 'o') bindOrder(it); else bindChoice(it);
+          if (!box.contains(document.activeElement)) box.focus({ preventScroll: true });
         }
         function nextBtn() { return '<div class="dq-foot"><button type="button" class="dq-next">' + (S.i + 1 < S.items.length ? '다음 문제' : '결과 보기') + '</button></div>'; }
         function bindNext() {
           var n = box.querySelector('.dq-next');
           if (n) { n.onclick = function () { S.i++; S.answered = false; S.picks = []; S.pick = null; saveDay(); draw(); }; n.focus({ preventScroll: true }); }
         }
-        function sentHtml(q, filled) {
-          var at = q.text.indexOf('____');
-          if (at < 0) return esc(q.text);
-          return esc(q.text.slice(0, at)) + '<span class="dq-blank">' + (filled ? esc(q.ans) : '?') + '</span>' + esc(q.text.slice(at + 4));
-        }
         function choiceHtml(it) {
           var q = it.q;
-          if (!it.order) it.order = shuffle(q.opts.slice());
-          var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">' + esc(q.ask) + '</p>';
-          if (q.img) h += '<figure class="dq-img"><img src="' + esc(q.img.src) + '" alt=""' + (q.img.w ? ' width="' + q.img.w + '" height="' + q.img.h + '"' : '') + '>'
-            + (q.img.credit ? '<figcaption><a href="' + esc(q.img.page || '') + '" target="_blank" rel="noopener">출처: ' + esc(q.img.credit) + '</a></figcaption>' : '') + '</figure>';
-          var long = q.opts.some(function (o) { return o.length > 16; });
-          h += '<p class="dq-sent">' + sentHtml(q, false) + '</p><div class="dq-opts' + (long ? ' dq-long' : '') + '">'
+          if (!it.order) it.order = shuffle([q.ans].concat(Object.keys(q.wrong)));
+          var long = it.order.some(function (o) { return o.length > 10; });
+          return (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">' + esc(q.ask) + '</p><div class="dq-opts' + (long ? ' dq-long' : '') + '">'
             + it.order.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><div class="dq-after"></div>';
-          return h;
         }
         function bindChoice(it) {
           var q = it.q;
@@ -2776,42 +2818,40 @@ button.dq-item { cursor: pointer; }
             };
           });
         }
-        function seeLinks(list) {
-          return list.length ? '<div class="dq-see"><span class="dq-see-l">함께 보기</span>'
-            + list.map(function (u) { return '<button type="button" class="dq-ref">' + esc(u.label) + '</button>'; }).join('') + '</div>' : '';
-        }
+        /* 풀이: 왜 그 답인지 → 고른 답(틀렸을 때) → 다른 보기가 왜 아닌지 → 출처(누르면 그 노트로) · 문제 번호 */
         function showChoice(it) {
           var q = it.q, ok = S.pick === q.ans;
           Array.prototype.forEach.call(box.querySelectorAll('.dq-opts button'), function (x) {
             var o = it.order[+x.getAttribute('data-i')]; x.disabled = true;
-            if (o === q.ans) { x.classList.add('ok'); x.textContent = '✓ ' + o; }
+            if (o === q.ans) { x.classList.add('ok'); x.innerHTML = '✓ ' + esc(o); }
             else if (o === S.pick) x.classList.add('no');
           });
-          var bl = box.querySelector('.dq-blank'); if (bl) bl.textContent = q.ans;
-          /* 풀이: cfg.explain(q, 고른 답, esc) → {html, see: [{label, ref}]}. 함께 보기는 정답 → 고른 답 차례 */
-          var ex = cfg.explain ? cfg.explain(q, S.pick, esc) : null;
-          var see = [q.unit].concat(ex && ex.see || []).filter(function (u) { return u && u.ref; });
-          box.querySelector('.dq-after').innerHTML = '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>'
-            + (ex ? ex.html : q.after ? '<p class="dq-note">' + esc(q.after) + '</p>' : '') + seeLinks(see);
+          function reasons(label, list) {
+            return list.length ? '<div class="dq-ex-box"><span class="dq-ex-k">' + label + '</span>' + list.map(function (o) { return '<p><b>' + esc(o) + '</b><br>' + esc(q.wrong[o]) + '</p>'; }).join('') + '</div>' : '';
+          }
+          var others = it.order.filter(function (o) { return o !== q.ans && o !== S.pick; });
+          box.querySelector('.dq-after').innerHTML = '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p><p class="dq-why">' + esc(q.why) + '</p>'
+            + '<div class="dq-ex">' + (ok ? '' : reasons('고른 답', [S.pick])) + reasons('다른 보기', others) + '</div>'
+            + '<div class="dq-see"><span class="dq-see-l">출처</span><button type="button" class="dq-ref">' + esc(q.unit.label) + '</button><span class="dq-no">문제 ' + q.no + '번</span></div>';
           /* 단추는 풀이 묶음이 아니라 카드에 바로 넣는다. 그래야 풀이가 화면 아래에서 시작해도 단추가 화면 끝에 붙는다 */
           box.querySelector('.dq-card').insertAdjacentHTML('beforeend', nextBtn());
-          Array.prototype.forEach.call(box.querySelectorAll('.dq-ref'), function (b, i) { b.onclick = function () { leaveTo(see[i].ref); }; });
+          box.querySelector('.dq-ref').onclick = function () { leaveTo(q.unit.ref); };
           bindNext();
         }
         function orderHtml(it) {
           var done = S.answered, list = done ? it.right : it.shown;
-          var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">오래된 순서</p><div class="dq-ord">';
+          var h = (it.r ? '<span class="dq-tag">복습</span>' : '') + '<p class="dq-ask">' + esc(cfg.orderAsk) + '</p><div class="dq-ord">';
           h += list.map(function (x) {
             var n = done ? it.right.indexOf(x) : S.picks.indexOf(x);
             return '<button type="button" class="' + (n >= 0 ? 'on' : '') + '" data-k="' + it.shown.indexOf(x) + '"><span class="dq-num">' + (n >= 0 ? n + 1 : '') + '</span><span class="dq-ord-t">'
-              + (done ? '<span class="dq-yr">' + esc(x.year) + (x.era ? '<span class="dq-era">' + esc(x.era) + '</span>' : '') + '</span>' : '') + esc(x.text) + '</span>' + (done && x.ref ? I.go : '') + '</button>';
+              + (done ? '<span class="dq-yr">' + esc(x.year) + (x.era ? '<span class="dq-era">' + esc(x.era) + '</span>' : '') + '</span>' : '') + '<b>' + esc(x.title) + '</b><span class="dq-about">' + esc(x.about) + '</span></span>' + (done && x.ref ? I.go : '') + '</button>';
           }).join('') + '</div>';
           if (done) {
             var ok = S.picks.every(function (x, i) { return x === it.right[i]; });
             h += '<p class="dq-msg" role="status">' + (ok ? '정답' : '오답') + '</p>';
             /* 틀리면 내가 누른 차례를 바른 차례 아래에 둔다 */
             if (!ok) h += '<div class="dq-ex"><div class="dq-ex-box"><span class="dq-ex-k">고른 순서</span><ol class="dq-ol">'
-              + S.picks.map(function (x) { return '<li>' + esc(x.text) + ' <span class="dq-ex-m">' + esc(x.year) + '</span></li>'; }).join('') + '</ol></div></div>';
+              + S.picks.map(function (x) { return '<li>' + esc(x.title) + ' <span class="dq-ex-m">' + esc(x.year) + '</span></li>'; }).join('') + '</ol></div></div>';
             h += nextBtn();
           }
           return h;
@@ -2845,19 +2885,18 @@ button.dq-item { cursor: pointer; }
         }
 
         /* ---------- 퀴즈 기록: 숫자 셋 → 분석 → 지난 퀴즈(날짜별) → 틀린 문제 ---------- */
-        function qLine(q) {
-          var at = q.text.indexOf('____');
-          return at < 0 ? esc(q.text) + ' · <b>' + esc(q.ans) + '</b>' : esc(q.text.slice(0, at)) + '<b>' + esc(q.ans) + '</b>' + esc(q.text.slice(at + 4));
-        }
+        var CLOSED = '더 내지 않음';
+        function qLine(q) { return esc(q.ask || q.text + ' ·') + ' <b>' + esc(q.ans) + '</b>'; }
         function choiceRow(q, mark, extra) {
-          var meta = [q.unit.label].concat(extra || []).join(' · ');
+          var meta = [q.unit.label].concat(extra || [], q.closed ? CLOSED : []).join(' · ');
           return '<button type="button" class="dq-item" data-q="' + esc(q.id) + '">' + mark + '<span class="dq-body">' + qLine(q)
             + '<span class="dq-meta">' + esc(meta) + '</span></span>' + (q.unit.ref ? I.go : '') + '</button>';
         }
         function orderRow(e, mark, extra) {
+          var meta = (extra || []).concat(oldOrder(e) ? CLOSED : []);
           return '<div class="dq-item">' + mark + '<span class="dq-body">' + esc(cfg.orderName) + '<ol class="dq-ol">'
             + e.map(function (r) { return '<li><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</li>'; }).join('') + '</ol>'
-            + (extra && extra.length ? '<span class="dq-meta">' + esc(extra.join(' · ')) + '</span>' : '') + '</span></div>';
+            + (meta.length ? '<span class="dq-meta">' + esc(meta.join(' · ')) + '</span>' : '') + '</span></div>';
         }
         function logItem(x) {
           var mark = x.ok ? I.ok : I.no;
@@ -2940,9 +2979,8 @@ button.dq-item { cursor: pointer; }
           }
           h += '<h3 class="dq-h">틀린 문제</h3>';
           if (c.nWrong) {
-            var list = c.wrong.map(function (q) { return { w: c.rec[q.id].w || 1, q: q }; })
-              .concat(c.ordWrong.map(function (r) { return { w: r.w || 1, r: r }; }))
-              .sort(function (a, b) { return b.w - a.w; });
+            /* 다시 나올 수 있는 문제가 위, 더 내지 않는 문제가 아래 */
+            var list = c.wrong.sort(function (a, b) { return a.closed - b.closed || b.w - a.w; });
             h += '<div class="dq-list">' + list.map(function (x) {
               var times = x.w > 1 ? [x.w + '번 오답'] : [];
               return x.q ? choiceRow(x.q, '', times) : orderRow(x.r.e, '', times);
@@ -2988,7 +3026,18 @@ button.dq-item { cursor: pointer; }
           box.scrollTop = top;
         }
         window.P27quiz = { box: 'c', keys: [K.rec, K.day, K.log, K.ord], today: today, busy: busy, again: again,
-          has: function (x) { return x.t === 'o' ? x.s.length === 3 && x.s.every(function (k) { return byEv[k]; }) : !!byId[x.id]; } };
+          has: function (x) { return x.t === 'o' ? x.s.length === 3 && x.s.every(function (k) { return byEv[k]; }) : !!byId[x.id]; },
+          load: function () { var L = {}; Object.keys(K).forEach(function (p) { L[p] = load(K[p]); }); return L; },
+          /* 다른 기기와 합친 기록을 적는다. 오늘 문제에 더 내지 않는 문제가 있으면 여기에서도 새 문제로 채운다. 바뀐 것이 있으면 true */
+          save: function (N) {
+            var day = readDay(N.day || {}, N.rec), changed = false;
+            Object.keys(K).forEach(function (p) {
+              var v = p === 'day' && day ? pack(day) : N[p];
+              if (same(load(K[p]), v)) return;
+              save(K[p], v); changed = true;
+            });
+            return changed;
+          } };
 
         /* ---------- 기록 옮기기: 파일 하나로 내보내고, 다른 기기에서 불러와 그 기기의 기록에 합친다 ---------- */
         function plain(v) { return v && typeof v === 'object' && !Array.isArray(v); }
@@ -3071,210 +3120,62 @@ button.dq-item { cursor: pointer; }
         return { menuHtml: menuHtml, refresh: refreshMenu, open: open, openLog: openLog, isOpen: isOpen };
       }
 
-      /* 보기 고르기(문제와 보기는 모두 study-data.js에서 가져오고, 풀이 글은 quiz-data.js의 쉬운 설명을 쓴다)
-         대표곡 → 작곡가 / 작곡가 소개 · 생애 한 줄 → 작곡가 / 시대 특징 · 작곡가 → 시대 / 사전 정의 ↔ 용어, 작품 번호 / 악기 · 편성 · 성부 설명 → 이름.
-         작곡가 보기는 같은 시대 → 다른 작곡가 차례로 고르되, 같은 이름의 곡(교향곡 9번 · 레퀴엠 등)이 있는 작곡가는 뺀다.
-         also는 대표곡 목록에는 없지만 그 작곡가도 쓴 같은 이름의 곡이다.
-         시대 보기는 이웃 시대 → 다른 시대 차례. 문제마다 늘 같은 보기다 */
-      function quizSeeded(s) {
-        var h = 2166136261;
-        for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-        return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
-      }
+      /* 내는 문제는 quiz-data.js에 사람이 직접 쓴 것(q1, q2 …)뿐이다. see(출처)를 누를 수 있는 이름으로 바꾼다 */
+      var quizData = window.CLASSIC_QUIZ || { items: [], order: [] };
+      var composerOf = {};
+      studyData.composers.forEach(function (c) { composerOf[c.short] = c; });
       function quizBare(x) { return x.replace(/\s*\(.*?\)/g, ''); }
-      /* inText(보기, 문제 글): 문제 글에 이미 나온 보기는 뺀다 */
-      function quizInText(x, text) { return text.indexOf(quizBare(x)) !== -1; }
-      function quizPick(id, ans, tiers, text, inText) {
-        var rnd = quizSeeded(id), have = [ans], hit = inText || quizInText;
-        tiers.forEach(function (list) {
-          var c = list.filter(function (x, i) { return have.indexOf(x) === -1 && list.indexOf(x) === i && !hit(x, text); }).sort();
-          while (c.length && have.length < 4) have.push(c.splice(Math.floor(rnd() * c.length), 1)[0]);
-        });
-        return have;
+      function quizUnit(see) {
+        var at = see.indexOf(':'), kind = see.slice(0, at), value = see.slice(at + 1), p = value.split('::'), label = value;
+        if (kind === 'work') label = p[0] + ' · ' + quizBare(composerOf[p[0]].works[p[1]].split(' — ')[0]);
+        if (kind === 'dictionary-item') label = p[1];
+        return { label: label, ref: { kind: kind, value: value } };
       }
-      function workBase(title) { return title.replace(/\s*\(.*$/, '').replace(/\s*[A-G][♭♯]?(장조|단조)/, '').trim(); }
-      function composerOpts(id, c, base, text) {
-        var ok = function (b) { return !base || !b.works.some(function (w) { return workBase(w.split(' — ')[0]) === base; }) && (b.also || []).indexOf(base) === -1; };
-        return quizPick(id, c.short, [
-          studyData.composers.filter(function (b) { return b.era === c.era && ok(b); }).map(function (b) { return b.short; }),
-          studyData.composers.filter(ok).map(function (b) { return b.short; })
-        ], text);
+      var quizItems = quizData.items.map(function (q) {
+        return { id: q.id, no: Number(q.id.slice(1)), level: q.level, group: q.group, closed: !!q.closed, unit: quizUnit(q.see),
+          topic: [q.see.replace(/^(composer|work):/, '').split('::')[0]], ask: q.ask, ans: q.answer, wrong: q.wrong, why: q.why };
+      });
+      /* 2026-12-30까지 노트 문장으로 저절로 만들던 문제(w: · a: · l: · ce: · ep: · t: · d: · k: · i:).
+         더 내지 않는다. 그때 푼 기록을 보여 줄 때만 쓰므로 번호 · 글 · 답만 둔다 */
+      function oldQuiz(id, group, label, kind, value, text, ans) {
+        quizItems.push({ id: id, group: group, closed: true, unit: { label: label, ref: { kind: kind, value: value } }, text: text, ans: ans });
       }
-      var quizComposer = {}, quizEra = {}, quizTerm = {}, quizDict = {};
-      studyData.composers.forEach(function (c) { quizComposer[c.short] = c; });
-      studyData.eras.forEach(function (e) { quizEra[e.name] = e; });
-      studyData.terms.forEach(function (t) { quizTerm[t.name] = t; });
-      /* 시대 이름은 낱말로 나눠 본다('빈 고전파'에는 '고전'이, '르네상스(약 1400–1600)'에는 '중세 · 르네상스'가 든 셈) */
-      function eraWords(name) { return name.split(/\s*·\s*|\s+/).filter(function (w) { return w.length > 1 && w !== '전기' && w !== '후기'; }); }
-      function eraInText(name, text) { return eraWords(name).some(function (w) { return text.indexOf(w) !== -1; }); }
-      function eraOpts(id, name, text) {
-        var names = studyData.eras.map(function (e) { return e.name; }), at = names.indexOf(name);
-        return quizPick(id, name, [names.filter(function (n, i) { return Math.abs(i - at) === 1; }), names], text, eraInText);
-      }
-      function composerYears(c) { var m = /\), ([^,]+), (.+)$/.exec(c.full); return m ? { years: m[1], nation: m[2] } : { years: '', nation: '' }; }
-
-      var quizItems = [];
       studyData.composers.forEach(function (c) {
-        c.works.forEach(function (w, wi) {
-          var parts = w.split(' — '), title = parts[0];
-          if (title.indexOf(c.short) !== -1) return;
-          var id = 'w:' + c.id + ':' + wi;
-          quizItems.push({ id: id, kind: 'work', c: c, wi: wi, group: '대표곡', unit: { label: c.short, ref: { kind: 'work', value: c.short + '::' + wi } },
-            ask: '이 곡의 작곡가', text: title, ans: c.short, opts: composerOpts(id, c, workBase(title), title), after: parts.slice(1).join(' — ') });
-        });
-        if (c.summary && c.summary.indexOf(c.short) === -1) {
-          var id = 'a:' + c.id;
-          quizItems.push({ id: id, kind: 'about', c: c, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
-            ask: '이 설명에 맞는 작곡가', text: c.summary, ans: c.short, opts: composerOpts(id, c, '', c.summary) });
-        }
-        /* 생애 한 줄: 이름이 든 줄, 출생 · 사망만 적은 짧은 줄은 뺀다 */
-        var names = [c.short].concat(c.full.split('(')[0].split(' ').filter(function (w) { return w.length > 1; }));
-        (c.life || []).forEach(function (line, li) {
-          if (line.length < 20 || /(출생|세상을 떠남)$/.test(line) && line.length < 30) return;
-          if (names.some(function (n) { return line.indexOf(n) !== -1; })) return;
-          var id = 'l:' + c.id + ':' + li;
-          quizItems.push({ id: id, kind: 'life', c: c, li: li, group: '작곡가', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
-            ask: '이 생애 이야기에 맞는 작곡가', text: line, ans: c.short, opts: composerOpts(id, c, '', line) });
-        });
-        if (quizEra[c.era]) {
-          var id = 'ce:' + c.id;
-          quizItems.push({ id: id, kind: 'composer-era', c: c, group: '시대', unit: { label: c.short, ref: { kind: 'composer', value: c.short } },
-            ask: '이 작곡가가 속한 시대', text: c.short, ans: c.era, opts: eraOpts(id, c.era, c.short) });
-        }
+        c.works.forEach(function (w, wi) { oldQuiz('w:' + c.id + ':' + wi, '대표곡', c.short, 'work', c.short + '::' + wi, w.split(' — ')[0], c.short); });
+        oldQuiz('a:' + c.id, '작곡가', c.short, 'composer', c.short, c.summary, c.short);
+        (c.life || []).forEach(function (line, li) { oldQuiz('l:' + c.id + ':' + li, '작곡가', c.short, 'composer', c.short, line, c.short); });
+        oldQuiz('ce:' + c.id, '시대', c.short, 'composer', c.short, c.short, c.era);
       });
       studyData.eras.forEach(function (e) {
-        e.points.forEach(function (p, pi) {
-          if (eraInText(e.name, p)) return;
-          var id = 'ep:' + e.name + ':' + pi;
-          quizItems.push({ id: id, kind: 'era-point', e: e, pi: pi, group: '시대', unit: { label: e.name, ref: { kind: 'era', value: e.name } },
-            ask: '이 특징이 나타난 시대', text: p, ans: e.name, opts: eraOpts(id, e.name, p) });
-        });
+        e.points.forEach(function (p, pi) { oldQuiz('ep:' + e.name + ':' + pi, '시대', e.name, 'era', e.name, p, e.name); });
       });
       studyData.terms.forEach(function (t) {
-        if (t.description.indexOf(quizBare(t.name)) !== -1) return;
-        var id = 't:' + t.name;
-        quizItems.push({ id: id, kind: 'term', t: t, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
-          ask: '이 설명에 맞는 용어', text: t.description, ans: t.name,
-          opts: quizPick(id, t.name, [studyData.terms.filter(function (x) { return x.category === t.category; }).map(function (x) { return x.name; }), studyData.terms.map(function (x) { return x.name; })], t.description) });
-        /* 거꾸로: 용어 → 뜻. 다른 보기의 뜻에 이 용어 이름이 들어 있으면 뺀다 */
-        var did = 'd:' + t.name, bare = quizBare(t.name);
-        var ownDesc = function (list) { return list.filter(function (x) { return x.description.indexOf(bare) === -1; }).map(function (x) { return x.description; }); };
-        quizItems.push({ id: did, kind: 'term-meaning', t: t, group: '용어', unit: { label: t.name, ref: { kind: 'term', value: t.name } },
-          ask: '이 용어의 뜻', text: t.name, ans: t.description,
-          opts: quizPick(did, t.description, [ownDesc(studyData.terms.filter(function (x) { return x.category === t.category; })), ownDesc(studyData.terms)], t.name) });
+        oldQuiz('t:' + t.name, '용어', t.name, 'term', t.name, t.description, t.name);
+        oldQuiz('d:' + t.name, '용어', t.name, 'term', t.name, t.name, t.description);
       });
-      /* 사전의 작품 번호(Op. · BWV · K. …)와 악기 · 편성 · 성부. 문제 글에서는 괄호 속 덧말(예 · 원어)을 빼 답이 드러나지 않게 한다 */
-      var catNames = studyData.reading.catalogues.map(function (x) { return x[0]; });
-      studyData.reading.catalogues.forEach(function (x) {
-        var text = quizBare(x[1]);
-        quizDict[x[0]] = { name: x[0], def: x[1], detail: x[2] || '', where: '작품 번호' };
-        if (text.indexOf(quizBare(x[0])) !== -1) return;
-        var id = 'k:' + x[0];
-        quizItems.push({ id: id, kind: 'dict', d: quizDict[x[0]], group: '용어', unit: { label: x[0], ref: { kind: 'dictionary-item', value: '읽는 법 · 기타::' + x[0] } },
-          ask: '이 설명에 맞는 작품 번호', text: text, ans: x[0], opts: quizPick(id, x[0], [catNames], text) });
-      });
-      var instAsk = { '오케스트라의 네 무리': '이 설명에 맞는 악기군', '편성 이름': '이 설명에 맞는 편성', '성악 성부': '이 설명에 맞는 성부' };
-      var instSections = studyData.instruments.sections.filter(function (s) { return s.title !== '시대별 오케스트라 규모'; });
-      var instAll = [].concat.apply([], instSections.map(function (s) { return s.items.map(function (x) { return x[0]; }); }));
-      instSections.forEach(function (s) {
-        var same = s.items.map(function (x) { return x[0]; });
-        s.items.forEach(function (x) {
-          var text = quizBare(x[1]);
-          quizDict[x[0]] = { name: x[0], def: x[1], detail: x[2] || '', where: s.title };
-          if (text.indexOf(quizBare(x[0])) !== -1) return;
-          var id = 'i:' + x[0];
-          quizItems.push({ id: id, kind: 'dict', d: quizDict[x[0]], group: '악기 · 편성', unit: { label: x[0], ref: { kind: 'dictionary-item', value: '연주와 편성::' + x[0] } },
-            ask: instAsk[s.title] || '이 설명에 맞는 악기', text: text, ans: x[0], opts: quizPick(id, x[0], [same, instAll], text) });
-        });
+      studyData.reading.catalogues.forEach(function (x) { oldQuiz('k:' + x[0], '용어', x[0], 'dictionary-item', '읽는 법 · 기타::' + x[0], quizBare(x[1]), x[0]); });
+      studyData.instruments.sections.forEach(function (s) {
+        s.items.forEach(function (x) { oldQuiz('i:' + x[0], '악기 · 편성', x[0], 'dictionary-item', '연주와 편성::' + x[0], quizBare(x[1]), x[0]); });
       });
 
-      /* 풀이 글: quiz-data.js의 쉬운 설명을 쓰고, 거기에 없으면 study-data.js의 설명을 그대로 쓴다 */
-      function quizText(kind, name) { var T = window.CLASSIC_QUIZ_TEXT; return (T && T[kind] && T[kind][name]) || null; }
-      function easyComposer(c) { return (quizText('composers', c.short) || {}).about || c.summary; }
-      function easyWork(c, w) { var p = w.split(' — '), x = quizText('composers', c.short); return (x && x.works && x.works[p[0]]) || p.slice(1).join(' — '); }
-      function easyEra(e) { return (quizText('eras', e.name) || {}).about || e.summary; }
-      function easyPoint(e, text) { var x = quizText('eras', e.name); return (x && x.points && x.points[text]) || ''; }
-      /* 문제 글에 나온 어려운 말을 나온 차례로 셋까지 고른다. 긴 이름부터 찾아 '연가곡' 속의 '가곡'을 따로 세지 않는다 */
-      function quizWords(text, skip) {
-        var words = (window.CLASSIC_QUIZ_TEXT || {}).words || {}, rest = text, found = [];
-        var names = Object.keys(words).concat(studyData.terms.map(function (t) { return quizBare(t.name); }))
-          .filter(function (n, i, all) { return all.indexOf(n) === i; }).sort(function (x, y) { return y.length - x.length; });
-        names.forEach(function (n) {
-          var at = rest.indexOf(n);
-          if (at === -1) return;
-          rest = rest.split(n).join(new Array(n.length + 1).join('_'));
-          if (words[n] && n !== skip) found.push({ at: at, name: n, text: words[n] });
-        });
-        return found.sort(function (x, y) { return x.at - y.at; }).slice(0, 3);
-      }
-
-      /* 풀이: 답을 고르면 정답 쪽 설명(풀이)과, 틀렸으면 고른 답의 설명을 회색 판에 나란히 보여 준다 */
-      function quizExplain(q, pick, esc) {
-        function who(name, meta) { return '<p class="dq-ex-h"><b>' + esc(name) + '</b>' + (meta ? '<span class="dq-ex-m">' + esc(meta) + '</span>' : '') + '</p>'; }
-        function row(label, body) { return body ? '<div class="dq-ex-r"><span class="dq-ex-l">' + esc(label) + '</span>' + body + '</div>' : ''; }
-        function para(s) { return s ? '<p>' + esc(s) + '</p>' : ''; }
-        function list(items, on) { return items.length ? '<ul class="dq-ex-ul">' + items.map(function (s) { return '<li' + (s === on ? ' class="on"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ul>' : ''; }
-        function words(text, skip) { return row('낱말 풀이', quizWords(text, skip).map(function (w) { return '<p><b>' + esc(w.name) + '</b>: ' + esc(w.text) + '</p>'; }).join('')); }
-        function box(label, inner) { return '<div class="dq-ex-box"><span class="dq-ex-k">' + esc(label) + '</span>' + inner + '</div>'; }
-        function cMeta(c) { var y = composerYears(c); return [c.era, y.years, y.nation].filter(Boolean).join(' · '); }
-        function titles(c, n) { return c.works.slice(0, n).map(function (w) { return w.split(' — ')[0]; }); }
-        function composerCard(c, more) { return who(c.short, cMeta(c)) + para(easyComposer(c)) + (more || ''); }
-        function eraCard(e) { return who(e.name, e.years) + para(easyEra(e)); }
-        function termCard(t) { return who(t.name, t.category) + para(quizText('terms', t.name) || t.description); }
-        function dictCard(d) { return who(d.name, d.where) + para(quizText('dict', d.name) || d.def); }
-        var main = '', other = '', see = [];
-        if (q.kind === 'work') {
-          main = who(q.c.short, cMeta(q.c)) + row('이 곡', para(easyWork(q.c, q.c.works[q.wi]))) + row('작곡가', para(easyComposer(q.c))) + words(q.text);
-        } else if (q.kind === 'about') {
-          main = composerCard(q.c, words(q.text) + row('대표곡', list(titles(q.c, 3))) + row('생애', list(q.c.life || [])));
-        } else if (q.kind === 'life') {
-          main = composerCard(q.c, words(q.text) + row('생애', list(q.c.life || [], q.text)));
-        } else if (q.kind === 'composer-era') {
-          var e = quizEra[q.ans], y = composerYears(q.c);
-          main = eraCard(e)
-            + row(q.c.short + (y.years ? ' (' + y.years + ')' : ''), para(easyComposer(q.c)))
-            + row('이 시대 작곡가', '<p>' + e.composers.map(function (n) { return n === q.c.short ? '<b>' + esc(n) + '</b>' : esc(n); }).join(', ') + '</p>');
-        } else if (q.kind === 'era-point') {
-          main = eraCard(q.e) + (row('이 특징', para(easyPoint(q.e, q.text))) || words(q.text)) + row('이 시대의 특징', list(q.e.points, q.text)) + row('장르', para(q.e.genres));
-        } else if (q.kind === 'term' || q.kind === 'term-meaning') {
-          main = termCard(q.t) + words(q.t.description, quizBare(q.t.name)) + row('들어 볼 곡', para(q.t.listen));
-        } else if (q.kind === 'dict') {
-          main = dictCard(q.d) + words(q.text, quizBare(q.d.name));
-        }
-        if (pick && pick !== q.ans) {
-          if (quizComposer[pick] && (q.kind === 'work' || q.kind === 'about' || q.kind === 'life')) {
-            var pc = quizComposer[pick];
-            other = composerCard(pc, row('대표곡', list(titles(pc, 2))));
-            see.push({ label: pick, ref: { kind: 'composer', value: pick } });
-          } else if (quizEra[pick]) {
-            other = eraCard(quizEra[pick]);
-            see.push({ label: pick, ref: { kind: 'era', value: pick } });
-          } else if (q.kind === 'term') {
-            var pt = quizTerm[pick];
-            if (pt) { other = termCard(pt); see.push({ label: pick, ref: { kind: 'term', value: pick } }); }
-          } else if (q.kind === 'term-meaning') {
-            var pm = studyData.terms.filter(function (x) { return x.description === pick; })[0];
-            if (pm) { other = termCard(pm); see.push({ label: pm.name, ref: { kind: 'term', value: pm.name } }); }
-          } else if (quizDict[pick]) {
-            var pd = quizDict[pick];
-            other = dictCard(pd);
-            see.push({ label: pick, ref: { kind: 'dictionary-item', value: (pd.where === '작품 번호' ? '읽는 법 · 기타::' : '연주와 편성::') + pick } });
-          }
-        }
-        return { html: '<div class="dq-ex">' + (main ? box('풀이', main) : '') + (other ? box('고른 답', other) : '') + '</div>', see: see };
-      }
-
-      /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄 + 작곡가가 태어난 해. 해 차례로 늘어놓는다 */
-      var quizOrderPool = [];
+      /* 순서 문제: 음악사 연표에서 해가 하나로 적힌 줄 + 작곡가가 태어난 해. 해 차례로 늘어놓는다.
+         quiz-data.js의 order에 이름과 설명을 써 둔 사건만 낸다. 나머지는 지난 기록에만 쓴다 */
+      var quizOrderPool = [], composerYears = function (c) { return (/\), ([^,]+), /.exec(c.full) || ['', ''])[1]; };
       studyData.timeline.forEach(function (t) {
         var m = /^(\d{3,4})(경)?$/.exec(String(t[0]));
         if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: t[1], era: t[2], ref: { kind: 'era-timeline', value: t[2] } });
       });
       studyData.composers.forEach(function (c) {
-        var m = /^(\d{3,4})(경)?–/.exec(composerYears(c).years);
+        var m = /^(\d{3,4})(경)?–/.exec(composerYears(c));
         if (m) quizOrderPool.push({ key: Number(m[1]), year: m[1] + '년' + (m[2] || ''), text: c.short + ' 출생', era: c.era, ref: { kind: 'composer', value: c.short } });
       });
       quizOrderPool.sort(function (a, b) { return a.key - b.key; });
+      quizOrderPool.forEach(function (x) {
+        var o = quizData.order.filter(function (y) { return y.event === x.text; })[0];
+        if (!o) return;
+        x.title = o.title; x.about = o.about;
+        x.topic = studyData.composers.map(function (c) { return c.short; }).filter(function (n) { return x.text.indexOf(n) !== -1; });
+      });
       var dailyQuiz = makeDailyQuiz({
         prefix: 'classic-quiz',
         fileName: '클래식-퀴즈-기록',
@@ -3283,8 +3184,8 @@ button.dq-item { cursor: pointer; }
         items: quizItems,
         orderPool: quizOrderPool,
         orderName: '음악사 순서',
+        orderAsk: '가장 먼저 일어난 일부터 차례로 누르면 어떤 순서가 될까요?',
         weakTitle: '많이 틀린 항목',
-        explain: quizExplain,
         go: function (ref) { navigateStudy(ref.kind, ref.value); },
         menu: function () { return document.querySelector('#home-cards .dq-menu'); }
       });
