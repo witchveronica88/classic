@@ -554,7 +554,6 @@ details:not([open]) > :not(summary) { display: none; }
   text-decoration: none;
 }
 .home-link::after { content: "→"; color: var(--muted); font-weight: 400; }
-a.home-link[target]::after { content: "↗"; color: var(--accent); }
 /* 카드 머리: 시대 · 사전 카드의 제목 줄 (공연 카드의 record-top에 해당) */
 .fold-head { padding: var(--pad); border-bottom: 1px solid var(--line); }
 .fold-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
@@ -3435,8 +3434,8 @@ button.dq-item { cursor: pointer; }
       });
 
       // 홈: 맨 위 오늘의 퀴즈 버튼 둘, 그 아래 Today’s Classic 카드 한 장. 한국 날짜로 고르고, 같은 날에는 늘 같은 것이 나온다.
-      // 종류는 요일로 정한다(일요일부터). 여섯뿐인 시대는 한 주에 한 번, 나머지는 두 번 나온다.
-      var HOME_KINDS = ['era', 'composer', 'music', 'term', 'composer', 'music', 'term'];
+      // '시대' 탭(시대 · 작곡가)과 '사전' 탭에서만 고른다. 종류는 요일로 정한다(일요일부터). 여섯뿐인 시대는 한 주에 한 번, 나머지는 세 번 나온다.
+      var HOME_KINDS = ['era', 'composer', 'term', 'composer', 'term', 'composer', 'term'];
       var homeDate = '';
 
       function gcd(a, b) { return b ? gcd(b, a % b) : a; }
@@ -3515,16 +3514,6 @@ button.dq-item { cursor: pointer; }
         return card;
       }
 
-      function createHomeMusicCard(pick) {
-        var card = createHomeCard('음악');
-        card.appendChild(createHomeBody(trackTitle(pick.track), '난처한 클래식 ' + pick.book.number + '권 ' + pick.book.name + ' · ' + pick.track.label + (pick.track.page ? ' · ' + pick.track.page : ''), ''));
-        card.appendChild(createExternalLink('home-link', '유튜브에서 듣기', pick.track.url));
-        var trackIndex = -1;
-        pick.book.tracks.forEach(function (track, index) { if (trackIndex === -1 && track.no === pick.track.no) trackIndex = index; });
-        card.appendChild(trackIndex === -1 ? createHomeLink('듣기 탭에서 보기', 'book', pick.book.id) : createHomeLink('듣기 탭에서 보기', 'track', trackElementId(pick.book, trackIndex)));
-        return card;
-      }
-
       function createHomeTermCard(term) {
         var card = createHomeCard('사전');
         card.appendChild(createHomeBody(term.name, dictionaryCategoryForTerm(term.category), term.description));
@@ -3549,7 +3538,7 @@ button.dq-item { cursor: pointer; }
         var weekday = date.getUTCDay();
         var week = Math.floor((day + 4) / 7);
         var kind = HOME_KINDS[weekday];
-        var turn = week * 2 + (weekday > 3 ? 1 : 0); // 한 주에 두 번 나오는 종류의 차례
+        var turn = week * 3 + Math.floor((weekday - 1) / 2); // 한 주에 세 번 나오는 종류의 차례
         var homeCards = document.getElementById('home-cards');
         homeCards.textContent = '';
         var quizMenu = createElement('div', 'dq-menu');
@@ -3559,16 +3548,8 @@ button.dq-item { cursor: pointer; }
           homeCards.appendChild(createHomeEraCard(studyData.eras[week % studyData.eras.length]));
         } else if (kind === 'composer') {
           homeCards.appendChild(createHomeComposerCard(studyData.composers[rotateIndex(turn, studyData.composers.length)]));
-        } else if (kind === 'term') {
-          homeCards.appendChild(createHomeTermCard(studyData.terms[rotateIndex(turn, studyData.terms.length)]));
         } else {
-          // 음악은 난처한 클래식 클래식 권(비틀스 권 제외)의 핵심 곡에서 고른다
-          var pool = [];
-          listeningData.books.forEach(function (book) {
-            if (book.name === '비틀스') return;
-            (book.key || []).forEach(function (track) { if (track.url) pool.push({ book: book, track: track }); });
-          });
-          homeCards.appendChild(createHomeMusicCard(pool[rotateIndex(turn, pool.length)]));
+          homeCards.appendChild(createHomeTermCard(studyData.terms[rotateIndex(turn, studyData.terms.length)]));
         }
       }
 
